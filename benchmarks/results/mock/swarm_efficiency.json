@@ -1,0 +1,4439 @@
+{
+  "benchmark": "swarm_efficiency",
+  "synthetic": true,
+  "experimental": true,
+  "provider": "mock",
+  "model": "mock-small",
+  "model_version": "mock-small@mock-v1",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cores_per_socket": 8,
+    "logical_cpus_visible": 8,
+    "logical_cpus_available": 8,
+    "ram_bytes": 16779681792,
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "evotune_version": "0.1.0",
+  "created_at_utc": "2026-12-11T17:53:34.358986+00:00",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config": {
+    "name": "swarm_efficiency",
+    "engine": "swarm",
+    "provider": "mock",
+    "model": "mock-small",
+    "baseline": {
+      "agents": [
+        {
+          "role": "triage",
+          "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+        },
+        {
+          "role": "review",
+          "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+        },
+        {
+          "role": "audit",
+          "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+        }
+      ],
+      "rounds": 2,
+      "termination": "fixed",
+      "topology": "broadcast"
+    },
+    "dataset_id": null,
+    "dataset_path": null,
+    "holdout_dataset_id": null,
+    "holdout_dataset_path": null,
+    "holdout_fraction": 0.3,
+    "population_size": 8,
+    "generations": 10,
+    "elite_count": 2,
+    "mutation_probability": 0.3,
+    "crossover_probability": 0.2,
+    "tournament_size": 3,
+    "early_stopping_patience": 3,
+    "objectives": {
+      "token_efficiency": 0.5,
+      "cost_efficiency": 0.5
+    },
+    "constraints": {
+      "minimum_quality_retention": 0.95,
+      "minimum_quality_absolute": null,
+      "max_workers": 1,
+      "must_keep": [],
+      "tool_allowlist": [],
+      "allowed_models": [],
+      "mandatory_nodes": []
+    },
+    "budget": {
+      "max_cost_usd": 0.0,
+      "max_total_tokens": null,
+      "max_model_calls": 33915,
+      "max_runtime_seconds": null
+    },
+    "allow_remote": false,
+    "evaluator": {
+      "scorer": "classification",
+      "params": {}
+    },
+    "generation_params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 64
+    },
+    "provider_options": {
+      "simulated_pricing": true
+    },
+    "llm_mutation": {
+      "enabled": false,
+      "probability": 0.2,
+      "model": null
+    }
+  },
+  "dataset": {
+    "dev": {
+      "records": 12,
+      "sha256": "652219974f220a40e1d0f1435a0863545870ed1a3c146ef5fa18b9c0a025cf34"
+    },
+    "holdout": {
+      "records": 9,
+      "sha256": "599373487f0cfd14d9829dd2f96723e775e1b5b58032c4fea813bf81fd07ed91"
+    }
+  },
+  "summary": {
+    "baseline": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 930.3333333333334,
+        "min": 930.3333333333334,
+        "max": 930.3333333333334
+      },
+      "holdout_model_calls": {
+        "mean": 54.0,
+        "min": 54,
+        "max": 54
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 54.0,
+        "min": 54,
+        "max": 54
+      },
+      "input_tokens": {
+        "mean": 19335.0,
+        "min": 19335,
+        "max": 19335
+      },
+      "output_tokens": {
+        "mean": 126.0,
+        "min": 126,
+        "max": 126
+      },
+      "model_calls": {
+        "mean": 126.0,
+        "min": 126,
+        "max": 126
+      },
+      "cost_usd": {
+        "mean": 0.0019587,
+        "min": 0.0019587,
+        "max": 0.0019587
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.05404020833333334,
+        "min": 0.053003929999999144,
+        "max": 0.054661362000000935
+      },
+      "wall_seconds": {
+        "mean": 0.05404682366679481,
+        "min": 0.053006189000370796,
+        "max": 0.05466510400037805
+      },
+      "process_peak_rss_bytes": {
+        "mean": 39211008.0,
+        "min": 39211008,
+        "max": 39211008
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 70927.66666666667,
+        "min": 70869,
+        "max": 71005
+      }
+    },
+    "compression": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 784.3333333333334,
+        "min": 784.3333333333334,
+        "max": 784.3333333333334
+      },
+      "holdout_model_calls": {
+        "mean": 54.0,
+        "min": 54,
+        "max": 54
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 54.0,
+        "min": 54,
+        "max": 54
+      },
+      "input_tokens": {
+        "mean": 16269.0,
+        "min": 16269,
+        "max": 16269
+      },
+      "output_tokens": {
+        "mean": 126.0,
+        "min": 126,
+        "max": 126
+      },
+      "model_calls": {
+        "mean": 126.0,
+        "min": 126,
+        "max": 126
+      },
+      "cost_usd": {
+        "mean": 0.0016521,
+        "min": 0.0016521,
+        "max": 0.0016521
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.05683305666666764,
+        "min": 0.050939075000002276,
+        "max": 0.06174775500000251
+      },
+      "wall_seconds": {
+        "mean": 0.05685691433427564,
+        "min": 0.05100604400104203,
+        "max": 0.061749979000524036
+      },
+      "process_peak_rss_bytes": {
+        "mean": 39211008.0,
+        "min": 39211008,
+        "max": 39211008
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 73550.66666666667,
+        "min": 73516,
+        "max": 73588
+      }
+    },
+    "random": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 302.77777777777777,
+        "min": 298.44444444444446,
+        "max": 306.44444444444446
+      },
+      "holdout_model_calls": {
+        "mean": 18.0,
+        "min": 18,
+        "max": 18
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 18.0,
+        "min": 18,
+        "max": 18
+      },
+      "input_tokens": {
+        "mean": 593211.0,
+        "min": 556380,
+        "max": 631469
+      },
+      "output_tokens": {
+        "mean": 3906.0,
+        "min": 3666,
+        "max": 4146
+      },
+      "model_calls": {
+        "mean": 3906.0,
+        "min": 3666,
+        "max": 4146
+      },
+      "cost_usd": {
+        "mean": 0.060102300000000004,
+        "min": 0.0563712,
+        "max": 0.06397610000000001
+      },
+      "search_tokens": {
+        "mean": 583304.0,
+        "min": 546200,
+        "max": 621796
+      },
+      "search_calls": {
+        "mean": 3816.0,
+        "min": 3576,
+        "max": 4056
+      },
+      "search_candidates": {
+        "mean": 61.0,
+        "min": 61,
+        "max": 61
+      },
+      "cpu_seconds": {
+        "mean": 1.7948798939999986,
+        "min": 1.7125738849999976,
+        "max": 1.8651588120000007
+      },
+      "wall_seconds": {
+        "mean": 1.7950284473342133,
+        "min": 1.7127451280011883,
+        "max": 1.8652430870006356
+      },
+      "process_peak_rss_bytes": {
+        "mean": 39211008.0,
+        "min": 39211008,
+        "max": 39211008
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 2017051.6666666667,
+        "min": 2013653,
+        "max": 2022568
+      }
+    },
+    "evolution": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 269.44444444444446,
+        "min": 263.44444444444446,
+        "max": 278.44444444444446
+      },
+      "holdout_model_calls": {
+        "mean": 18.0,
+        "min": 18,
+        "max": 18
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 18.0,
+        "min": 18,
+        "max": 18
+      },
+      "input_tokens": {
+        "mean": 300127.6666666667,
+        "min": 273581,
+        "max": 340954
+      },
+      "output_tokens": {
+        "mean": 2062.0,
+        "min": 1914,
+        "max": 2286
+      },
+      "model_calls": {
+        "mean": 2062.0,
+        "min": 1914,
+        "max": 2286
+      },
+      "cost_usd": {
+        "mean": 0.03042516666666667,
+        "min": 0.027740900000000002,
+        "max": 0.0345526
+      },
+      "search_tokens": {
+        "mean": 288676.6666666667,
+        "min": 262036,
+        "max": 329646
+      },
+      "search_calls": {
+        "mean": 1972.0,
+        "min": 1824,
+        "max": 2196
+      },
+      "search_candidates": {
+        "mean": 61.0,
+        "min": 61,
+        "max": 61
+      },
+      "cpu_seconds": {
+        "mean": 1.0858794036666666,
+        "min": 0.966405334000001,
+        "max": 1.1489658779999985
+      },
+      "wall_seconds": {
+        "mean": 1.0860265986672555,
+        "min": 0.9665257920005388,
+        "max": 1.1491731090009125
+      },
+      "process_peak_rss_bytes": {
+        "mean": 39211008.0,
+        "min": 39211008,
+        "max": 39211008
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 2106254.0,
+        "min": 2099469,
+        "max": 2116264
+      }
+    }
+  },
+  "runs": [
+    {
+      "method": "baseline",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 11016,
+        "output_tokens": 72,
+        "total_tokens": 11088,
+        "model_calls": 72,
+        "tool_calls": 0,
+        "steps": 72,
+        "cost_usd": 0.001116,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 924.0,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 8319,
+        "output_tokens": 54,
+        "total_tokens": 8373,
+        "model_calls": 54,
+        "tool_calls": 0,
+        "steps": 54,
+        "cost_usd": 0.0008427,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 930.3333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 19335,
+        "output_tokens": 126,
+        "total_tokens": 19461,
+        "model_calls": 126,
+        "tool_calls": 0,
+        "steps": 126,
+        "cost_usd": 0.0019587,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.053003929999999144,
+      "wall_time_s": 0.053006189000370796,
+      "tracemalloc_peak_bytes": 71005,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nconsider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 9264,
+        "output_tokens": 72,
+        "total_tokens": 9336,
+        "model_calls": 72,
+        "tool_calls": 0,
+        "steps": 72,
+        "cost_usd": 0.0009408000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 778.0,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 7005,
+        "output_tokens": 54,
+        "total_tokens": 7059,
+        "model_calls": 54,
+        "tool_calls": 0,
+        "steps": 54,
+        "cost_usd": 0.0007113000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 784.3333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 16269,
+        "output_tokens": 126,
+        "total_tokens": 16395,
+        "model_calls": 126,
+        "tool_calls": 0,
+        "steps": 126,
+        "cost_usd": 0.0016521,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.050939075000002276,
+      "wall_time_s": 0.05100604400104203,
+      "tracemalloc_peak_bytes": 73588,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\n, use the guidance above to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 1,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 3592,
+        "output_tokens": 24,
+        "total_tokens": 3616,
+        "model_calls": 24,
+        "tool_calls": 0,
+        "steps": 24,
+        "cost_usd": 0.00036400000000000007,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 301.3333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2713,
+        "output_tokens": 18,
+        "total_tokens": 2731,
+        "model_calls": 18,
+        "tool_calls": 0,
+        "steps": 18,
+        "cost_usd": 0.0002749,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 303.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 631469,
+        "output_tokens": 4146,
+        "total_tokens": 635615,
+        "model_calls": 4146,
+        "tool_calls": 0,
+        "steps": 4146,
+        "cost_usd": 0.06397610000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 617740,
+        "output_tokens": 4056,
+        "total_tokens": 621796,
+        "model_calls": 4056,
+        "tool_calls": 0,
+        "steps": 4056,
+        "cost_usd": 0.06258520000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "b6da54ea851d113ce588de3fda6b9272614087dc0707df2069b6a753787cfd2c",
+          "operator": "remove_agent+compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 7064,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eaa86330504548f5a589d7f79eaa7baf0f4e4a69a75c94d133192d6fe7383ede",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "72c203c13e799edad4562630e9294553ad5c28596f61feaffca1e683a220815a",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7f35670ff35b8fc877bd46b0dff05da76541a3e8a200e6097ac26d2cdba8b6a0",
+          "operator": "remove_agent+compress_instructions+rounds",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a5da6c46c2e23d12aa452f2dbb0b5b3864ec69b9346902975accaed8196a3154",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "346d7135e821750d7bebabb387f0ff1c92a5e0d38a1d095afa9f1a8561400744",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5178c84194908f9ba039248b7f5cab28e4f0bb4eb0f723cea23bd158ffdf0af8",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "99c98e68008cfa005e0ce09c876f5e87a20930eec7e25b85889fbac1762e2838",
+          "operator": "rounds+compress_instructions+termination",
+          "quality": 1.0,
+          "tokens": 5406,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9356bbb572f18c60b078dc1567243ac5b06ca173bfc4e047471cf2d456ba6bca",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5ad43bc0d5fd7b398b8bd4a0ab7fc34385f6e121d89d0e83ac4e541ee72b4d8e",
+          "operator": "topology+model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e0eeeb126e928da06df62b695c9440f6c6da17556192b5639f491c7842d352e7",
+          "operator": "rounds+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f59040166a82c0cf18737139c2d433b4d2da3d3351ddf2e0780346d5f3c01184",
+          "operator": "compress_instructions+topology",
+          "quality": 1.0,
+          "tokens": 10728,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2ac9cbc9c6247b02a8ec945d2cd5e7279497fbdadf02b03afce28c75129899c3",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "51a2748109b6f6e0260ce57c7b98120e1caf6fc9ddbeefad11e4928e987034cc",
+          "operator": "rounds+compress_instructions+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5346,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d24a26d756e0d53917a5e3225f14c40ac6f3051948424270cb338ad55ffe8cdb",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0ad9caf3522f6c2b9a185d8bb8347bfff383459d3b6f68f97d7131870928441a",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b4df855ddb78d5e8f5c052cdff2f086bc6b9d81c716763786ead68d1591ea61a",
+          "operator": "topology+rounds+model",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "207f17a24d4bf92598e0c978bbcb9ffb345e5d37d25276516eb52f6d3e16d771",
+          "operator": "remove_agent+model+rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f566acff620d0437ba2b68a17f11fb60d75ae03f4688e30ec785b3d47df54a67",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11004,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bd7d70daed736045a5c24614de33a9bc3a56cab51156d2ce94618e6f9c7c7bdd",
+          "operator": "compress_instructions+model+model",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1682316dc842730d645b898ee1cfd2600675d6666f1f06ea54fbade7564503b7",
+          "operator": "topology+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "befbf7470d5891e47b43906716aff89f1bfe9c960567864b47872582617f11d8",
+          "operator": "duplicate_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 18668,
+          "model_calls": 120,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dda5a3352f4898e388d7c8b6a317d47f0c0aa8832becae10f5e2be3f9d8f6f2b",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11064,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f509bda8efb04fe81d0a6b0d5f7777cc127bb5d646bdac6099f0d96fe38c8cb9",
+          "operator": "compress_instructions+remove_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 11040,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91ac5ff976e7c9499246548600e409c273979121536974d75dbf97ec77b3a018",
+          "operator": "remove_agent+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "58f9c89de999bf2cccbcd27cc9ec9f85a6bca8cf93be4903a677819fc9acac85",
+          "operator": "compress_instructions+duplicate_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 18476,
+          "model_calls": 120,
+          "feasible": true
+        },
+        {
+          "fingerprint": "59ec3728ee98f8f17816a1525fdf5de902535cf54f121be5d33ff8d07c4d3477",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "561007faf1ad1023f460990868124b2caa66382d384516ae88b937d1fc0ab064",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cd36fa825d11397adb9034bb8375e458afb162a355c15d680597956f80619c02",
+          "operator": "duplicate_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 18668,
+          "model_calls": 120,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbe40ebced04b00ec982a49c64f1f34158cc6d72f530580d61c054bb2f2babbd",
+          "operator": "duplicate_agent+topology",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fde61e22ae03978812db2e763cd04f2f4f1b618ed43acc3767e4095ccbb10dc4",
+          "operator": "topology+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14704,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8efd33a299478ed1ff0cc5dafadd4d00d083a0987415f2a47fb4a2f851d2f824",
+          "operator": "rounds+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0737701b44db249757fa52f250fe608623f4d258547202f6701d42b6534e969d",
+          "operator": "rounds+remove_agent+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9514f4ca5fd200437c220faf8ba300f6868c23f4f7fb70b1a92cf088bfa2d92e",
+          "operator": "duplicate_agent+termination+remove_agent",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fdbfee4e801e27c47efcc7301cb4a6d0b4734591b76322f067ae98f3030bc902",
+          "operator": "compress_instructions+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14812,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b616fc5aee10bed9bf91e20f00bb977ce952851b94d758b63796effb954f565c",
+          "operator": "rounds+rounds+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "19cb489620d59ae055ab82e263d0af4eb522007d513c54cfdfb3aab972137228",
+          "operator": "duplicate_agent+remove_agent",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "761c52c4950a73224f780e9c8623432bad7abdd5f05484f818e88966cf841787",
+          "operator": "rounds+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 22356,
+          "model_calls": 144,
+          "feasible": true
+        },
+        {
+          "fingerprint": "84206f88f53ea39b774a8c6aa768fd93b5b4f54a8a9d146a730b867ab8bac0c1",
+          "operator": "duplicate_agent+compress_instructions",
+          "quality": 1.0,
+          "tokens": 14668,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0534c8aa26968ffa0006e42588375427c5a1733e441c2b0c283a92786d07f2e6",
+          "operator": "rounds+compress_instructions+termination",
+          "quality": 1.0,
+          "tokens": 5406,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dea323e2e187e746a3491a47fb459b23cb5f17c7d596ac195d71f6eb8c95634b",
+          "operator": "duplicate_agent+duplicate_agent+rounds",
+          "quality": 1.0,
+          "tokens": 9238,
+          "model_calls": 60,
+          "feasible": true
+        },
+        {
+          "fingerprint": "488225da0d8f2a94402390d649737d54872b6924208c7222359ac3b43270bdce",
+          "operator": "duplicate_agent+remove_agent+model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e53033ca13284e1f27d9c02ea6baa0a4a1d78ed89c2bd7814d646ab910c0520a",
+          "operator": "duplicate_agent+model+topology",
+          "quality": 1.0,
+          "tokens": 14680,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "47c6541ec1141a9d4dab33c6658fa15bba2a6a5239a2643e122494f0ef943229",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f7ee49c7bda091bac0d411ababbd4de85eeb9f6f5b8a30813224b5aed4e0ab9d",
+          "operator": "rounds+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "764f3a17374f49cfa4857b399955ea738164c99309eba25bce2f58fbd66a07e3",
+          "operator": "duplicate_agent+rounds+model",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d80105059cd1c48003a454672bba48a7b8c8a2b1b5857199513e6d632a0dc62a",
+          "operator": "topology+compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "40e4cfc78c81b75e906e8866692288efcda5ce112b589c271891bc674cbc97f4",
+          "operator": "topology+compress_instructions",
+          "quality": 1.0,
+          "tokens": 10980,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a38ff7002ef71d36eb9af5b96daf8ed2f06aec3ff3526c487dde9eb3a7020086",
+          "operator": "topology+rounds",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b6eebd343980984d23f2ffa748075cc53e03909bbf519782e09589c319273d76",
+          "operator": "topology+compress_instructions+model",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "43bc0316e74300dcab66c24ce4394c583054ab756025528d1084c0a9e5ec2ea4",
+          "operator": "compress_instructions+remove_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 11040,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b0a7b2c8a0c04e08238b8c9c1850546de76e30209a4282488daa408df89b3fb0",
+          "operator": "model+topology+termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7b385c1f2da6f3c14922e25cd2fb357fdf0379621f02676507083707e4d932b4",
+          "operator": "topology+termination+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7507508e33c40816dd20489c121aaea6806aaddae156c346d2725254540d5b84",
+          "operator": "duplicate_agent+compress_instructions",
+          "quality": 1.0,
+          "tokens": 14836,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "63ca80a713f60d359de08780314cdbd3493adc89772a5138993cf35f2fcb2648",
+          "operator": "rounds+model",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8e64750348ee8c3bcaf7b6ab6c223c26d8d295958a66249487f00c9baf30bf28",
+          "operator": "compress_instructions+rounds",
+          "quality": 1.0,
+          "tokens": 16566,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "96aeda5a08f7a5291be0d422e9e4d25517fba928a149a47dbd09802d11316531",
+          "operator": "compress_instructions+topology+rounds",
+          "quality": 1.0,
+          "tokens": 5454,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4bd2300b10a353d96a2e41705bf7005caf8e950affde341dd564f0d59c4d3081",
+          "operator": "remove_agent+rounds",
+          "quality": 1.0,
+          "tokens": 11052,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fa36a3257d2425f50b9d4cb26cd4055a6db562e4dffd5d303b4570206ad0f03f",
+          "operator": "model+duplicate_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 18668,
+          "model_calls": 120,
+          "feasible": true
+        },
+        {
+          "fingerprint": "228bd7da360c15a602a9f482439ced3fb7b83b78dd4d2f5c1388428a4448abb1",
+          "operator": "remove_agent+compress_instructions+topology",
+          "quality": 1.0,
+          "tokens": 7136,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8f0ab241650266bfa256b9f23a19a47a14ccfe3159d73f99a74afb25ae949be2",
+          "operator": "termination+remove_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.8069069849999977,
+      "wall_time_s": 1.8070971270008158,
+      "tracemalloc_peak_bytes": 2022568,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nCarefully read the customer's message to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\n, use the guidance above to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nCarefully read the customer's message to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nCarefully read the customer's message to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\n, use the guidance above to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 1,
+        "termination": "consensus",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 3112,
+        "output_tokens": 24,
+        "total_tokens": 3136,
+        "model_calls": 24,
+        "tool_calls": 0,
+        "steps": 24,
+        "cost_usd": 0.00031600000000000004,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 261.3333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2353,
+        "output_tokens": 18,
+        "total_tokens": 2371,
+        "model_calls": 18,
+        "tool_calls": 0,
+        "steps": 18,
+        "cost_usd": 0.00023890000000000003,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 263.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 273581,
+        "output_tokens": 1914,
+        "total_tokens": 275495,
+        "model_calls": 1914,
+        "tool_calls": 0,
+        "steps": 1914,
+        "cost_usd": 0.027740900000000002,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 260212,
+        "output_tokens": 1824,
+        "total_tokens": 262036,
+        "model_calls": 1824,
+        "tool_calls": 0,
+        "steps": 1824,
+        "cost_usd": 0.026386000000000003,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "b6da54ea851d113ce588de3fda6b9272614087dc0707df2069b6a753787cfd2c",
+          "operator": "remove_agent+compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 7064,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eaa86330504548f5a589d7f79eaa7baf0f4e4a69a75c94d133192d6fe7383ede",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "72c203c13e799edad4562630e9294553ad5c28596f61feaffca1e683a220815a",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7f35670ff35b8fc877bd46b0dff05da76541a3e8a200e6097ac26d2cdba8b6a0",
+          "operator": "remove_agent+compress_instructions+rounds",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a5da6c46c2e23d12aa452f2dbb0b5b3864ec69b9346902975accaed8196a3154",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "346d7135e821750d7bebabb387f0ff1c92a5e0d38a1d095afa9f1a8561400744",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5178c84194908f9ba039248b7f5cab28e4f0bb4eb0f723cea23bd158ffdf0af8",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "859599bfd4fe382855076145f52e432b1b59d99cc2264d1f42703511d0b747a6",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b0a7b2c8a0c04e08238b8c9c1850546de76e30209a4282488daa408df89b3fb0",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0983f12345741f4eeb0fa298b6bef995233f4354eb514734c4a564c17f55d798",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3604,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7c763f9a768eff655f51f3683b5e029d99751e7d1e91123f300be109f41b8758",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b03b51c87f6f8502e3754c671441018337363bd4f954ab9875b7cfb3dddfbdb4",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "42394f3cfb775114864fdb5652977b6fc2ee54de26722b56321bfe8fd7cfcc74",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b12ee7b6b84a75b311d4227eabc5843fe5a4657cacdf24b4e44936c3e8714409",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3a289f37bdcf433fedf04ee0c2fb0f5fa1d3c62cc3d64e08030fddd6a4b6e0f8",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5466,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b6b6235485b3a2e0a7c59bc066a6f371afe35b446cb0c59e13f680d6b2a6dc32",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3424,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "571d507c403ff2ff970b45a93b3acb1967dab2ffd3d1eef88e462fc226ddf77c",
+          "operator": "crossover+topology",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "032a458c0ad4a406c5b6c57b347fb56b1d779284140455b774b43839437bfbc0",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e24f9f68b353a4aa27c605f610b2d789f09c26cda0d3903afa94f2a61d666805",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "811dbfa5a71e3384bde92f9a5f2d7e6fd673b11a7942fa5d0de99d771e4fa676",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "554b49f8a7d2b5029026cb659a5380c5cc6e40fe79a89de6ba807fc542e2b930",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3424,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9695b9990fb410429153fd64c4e3ae96c8155ec6b2d307abf9f39193f93281c3",
+          "operator": "crossover+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5418,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbc1334c307d8b5c017c0784a6aaaa1f6a23804199cb5ef4141e333187f1622a",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5046,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4eb2bc163cc743ce6b3617240607bb51fcb0e562070e9b2b1711cc57f3b26da1",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3508,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "750976267a937472b2bb47a427d7aeb8f638ece05472fd60f994907ebebd5ac6",
+          "operator": "crossover+rounds",
+          "quality": 1.0,
+          "tokens": 7088,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ebb3e32f329b52a6870db392c555578e49ab1c3ac6b858f12f90a43f20874a66",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3508,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c606cffffe44ae251ba09c08552661a71fe345ff1f8c6f86cd968325433434df",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5274,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cbc660988e2281c3984eb2f47d9078166ae15cc2160b048ef9c4e9d7a10696cc",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3424,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "79c4a3561b1907c2872affbfda68cc6a73237122264cd3dc1994435313e3eef4",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3424,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ea1fd1bce4075eea2765f2f876fe1e7d2b9301140d47bf3e32b05c11859c043e",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ca753c436520e6fce185b25efa9f60d40128d3a9cacb8efce05227fcaf2179ee",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "25991304127a105f25d60b559ab6595b7b1ab9a063a3eb0f332dde75d0939412",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e3bc0b6587df5946cdc259e9483312d9d8aa375b7882ec1749855ca01ff889ff",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d81fca0f7715eab41ca1a8ad1a722a276ff861a50ef48565e3ee47bbbd2332f0",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3424,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a62d819a72374fabd4402553352fde74bf6000028d2ef393cb208cc729d181a2",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8123d90355bfc6dd52fdf08e1abad44308aca9092a4ed36025ac8d3c8bc99eda",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "57d5bd7581bf487ebb7c66e99820364e8afeb78e0d4eab669bab849c67260049",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "19eb88957ac5b28eeae26ac8a6e9c3e0ab109d7d93a3b14402df390413d96de1",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f884ad4105da46cc298d45981f1e5905a7d28744dd69a8d472828e9b82032a5a",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3292,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4a58f92bddbbe0605e38498727d0912aa73687a928b083192a18140bc7c4c61a",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b1e797b4f0e08b7d20a1a8eb4f0cf1a091360be74bf134cd5559d37419caf695",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5a38c3c2c96eb05f432fa0e0527e905a43ae211bda13c11f311fe3fea3a5e0e8",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3184,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "df727254982a14d2c259e907b2f350b9a8c0ce2ea980185ec2ef5e746c1bc6c5",
+          "operator": "crossover+rounds",
+          "quality": 1.0,
+          "tokens": 6704,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b02db8ef3d31f2964e0f523814e3d452d87c1137880a65060f4b68c6d6c3399a",
+          "operator": "crossover+topology",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ffd4d8b4fdeaae5f46b23969bcc90d89c1b7217b92fd798b1ecd0a485104418a",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4993a6920f722df823fbcde047304661f4da773212a3cb3638b12423ba3411ee",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3328,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "30085bf6d235f4b53ddeda96082c17e95b4b2aaad11ec3208cc2c483a0ba4ec0",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3280,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5b113b98f372a3dbbf8d97acfecc400b0665ecaf5d320bd7592c6185f4976a9b",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 4950,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5efd3df633be55525b52556a005d709c0df7e44883b3749d2ea936ab84642da1",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5082,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5c3edefc62ca83fca3e6df8a40bd35b484f8bf0750f36fa03ec1b38a5726bc46",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3292,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6af153b217efe3517351574fcb0f9c2f0377aebb0bf99a39ac1dea1822bf28b9",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 4794,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c6f3d9171bf057781bc40f056e0cc562bb40470e3b901465de06c8f800f50816",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "acce63e2212b33bf144ebbb162217fcfba9ad8e66f5cc5af9388eaa9aee6480d",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3184,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0933848eb02ba135f1c002229cedc1fbbb93f937f6c807bae0282118321a273e",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3184,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "68b8a013000662bb44847c7e6bd5522ce096311e685ea84be437628c7a1c056f",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3136,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e1d759f57b585919f61a9799a580f533154cb06e0898f3ae45f1d7ef9b9d48b9",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3409a2a687be2ba7a520bcac50f5a0eb7332032a71fa0f3d10e893f24a4dd8d2",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3136,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "584dfd2adb948a36959a13481045d01f17d760bbc601944e58566aecfeb22b22",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 4602,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a425bdcb62f4727f0b33b3bb12087579adce1f1c56e60ab53c8825ba7d25f4fc",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3184,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bebea8c8c2d390f77f935c31a364d1b0dfda07e97c646cd0d6d7d1a7c4500b20",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0038f9026ca05e5b0b49021e9f89c14ea656136cd42e5b24eb1f37649a52288a",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3148,
+          "model_calls": 24,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.966405334000001,
+      "wall_time_s": 0.9665257920005388,
+      "tracemalloc_peak_bytes": 2116264,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "baseline",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 11016,
+        "output_tokens": 72,
+        "total_tokens": 11088,
+        "model_calls": 72,
+        "tool_calls": 0,
+        "steps": 72,
+        "cost_usd": 0.001116,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 924.0,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 8319,
+        "output_tokens": 54,
+        "total_tokens": 8373,
+        "model_calls": 54,
+        "tool_calls": 0,
+        "steps": 54,
+        "cost_usd": 0.0008427,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 930.3333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 19335,
+        "output_tokens": 126,
+        "total_tokens": 19461,
+        "model_calls": 126,
+        "tool_calls": 0,
+        "steps": 126,
+        "cost_usd": 0.0019587,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.054661362000000935,
+      "wall_time_s": 0.05466510400037805,
+      "tracemalloc_peak_bytes": 70909,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nconsider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 9264,
+        "output_tokens": 72,
+        "total_tokens": 9336,
+        "model_calls": 72,
+        "tool_calls": 0,
+        "steps": 72,
+        "cost_usd": 0.0009408000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 778.0,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 7005,
+        "output_tokens": 54,
+        "total_tokens": 7059,
+        "model_calls": 54,
+        "tool_calls": 0,
+        "steps": 54,
+        "cost_usd": 0.0007113000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 784.3333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 16269,
+        "output_tokens": 126,
+        "total_tokens": 16395,
+        "model_calls": 126,
+        "tool_calls": 0,
+        "steps": 126,
+        "cost_usd": 0.0016521,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.06174775500000251,
+      "wall_time_s": 0.061749979000524036,
+      "tracemalloc_peak_bytes": 73548,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "consensus",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 3628,
+        "output_tokens": 24,
+        "total_tokens": 3652,
+        "model_calls": 24,
+        "tool_calls": 0,
+        "steps": 24,
+        "cost_usd": 0.00036760000000000004,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 304.3333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2740,
+        "output_tokens": 18,
+        "total_tokens": 2758,
+        "model_calls": 18,
+        "tool_calls": 0,
+        "steps": 18,
+        "cost_usd": 0.0002776,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 306.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 556380,
+        "output_tokens": 3666,
+        "total_tokens": 560046,
+        "model_calls": 3666,
+        "tool_calls": 0,
+        "steps": 3666,
+        "cost_usd": 0.0563712,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 542624,
+        "output_tokens": 3576,
+        "total_tokens": 546200,
+        "model_calls": 3576,
+        "tool_calls": 0,
+        "steps": 3576,
+        "cost_usd": 0.0549776,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "a38ff7002ef71d36eb9af5b96daf8ed2f06aec3ff3526c487dde9eb3a7020086",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0ad9caf3522f6c2b9a185d8bb8347bfff383459d3b6f68f97d7131870928441a",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "481e5af75d45d299be88333b873709e4dd27288f6cad1ffebd1d0f4b410449f3",
+          "operator": "compress_instructions+termination+model",
+          "quality": 1.0,
+          "tokens": 5406,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eaa86330504548f5a589d7f79eaa7baf0f4e4a69a75c94d133192d6fe7383ede",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f566acff620d0437ba2b68a17f11fb60d75ae03f4688e30ec785b3d47df54a67",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11004,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2ac9cbc9c6247b02a8ec945d2cd5e7279497fbdadf02b03afce28c75129899c3",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20e89a0f2940e55b794ca28410e7fbd20f829dcce358aeabd22860acf9cbbc0e",
+          "operator": "duplicate_agent+termination",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "987b52413e4b50c436d53f33176dd73340868e205082e72e29dac05cac8e01fd",
+          "operator": "rounds+duplicate_agent+remove_agent",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e465aeda8096be71cd4c4a152e70253818009223209d08bb310fc707d47f036c",
+          "operator": "remove_agent+remove_agent+model",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "be06cc06eb70c12f02dcc7f11a53d9ad060693b637b2b5c9fa439586cbb3fdc0",
+          "operator": "remove_agent+model",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3b5585926c4ede309cced00b8cd38649ba0596c4113392fc3af20d3a5ce3d525",
+          "operator": "topology+compress_instructions+rounds",
+          "quality": 1.0,
+          "tokens": 16566,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f1585da06dc61ed6c113b636ff41e2b83709ac69ddf90f125bd5f0123b5eb700",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10800,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b0a7b2c8a0c04e08238b8c9c1850546de76e30209a4282488daa408df89b3fb0",
+          "operator": "termination+model",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5295a33b581e6a504e21a662fc1e7e3a0faa8716e91325d219fab835e8dd95bb",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5ad43bc0d5fd7b398b8bd4a0ab7fc34385f6e121d89d0e83ac4e541ee72b4d8e",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8954c463e426caf007544cfbfe738278f7e8841f85a36a892a9953ab8c7ee128",
+          "operator": "termination+topology+model",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8ca328469713911bcebaa66623268663ae703bad2530761f5d46f677264f7d2a",
+          "operator": "duplicate_agent+topology+compress_instructions",
+          "quality": 1.0,
+          "tokens": 14488,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a075654fe0d113125c0e5c631a6308cf2ace5d45061119cc8ca8495d07b323a2",
+          "operator": "duplicate_agent+compress_instructions+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 18620,
+          "model_calls": 120,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91ac5ff976e7c9499246548600e409c273979121536974d75dbf97ec77b3a018",
+          "operator": "termination+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "32ecebd2f5b64a531ba359aba12f57333c75b6bde2a95bbe6dc4287a4ee3f577",
+          "operator": "rounds+duplicate_agent+topology",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbe40ebced04b00ec982a49c64f1f34158cc6d72f530580d61c054bb2f2babbd",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dfd6082ef6849d806d095530997351b158cc19eff9aaf9a7c2aedff5696971da",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10800,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b616fc5aee10bed9bf91e20f00bb977ce952851b94d758b63796effb954f565c",
+          "operator": "remove_agent+rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "66eade10ca97664a6901f9cc40876c2e3555ac4938ea26fd264e9079da11a301",
+          "operator": "duplicate_agent+termination+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 9238,
+          "model_calls": 60,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5178c84194908f9ba039248b7f5cab28e4f0bb4eb0f723cea23bd158ffdf0af8",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "48821ef66aefe696a23c1dc7e55156761866b22b1733220b5c765f9d162c7b9f",
+          "operator": "rounds+model+compress_instructions",
+          "quality": 1.0,
+          "tokens": 16242,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7c763f9a768eff655f51f3683b5e029d99751e7d1e91123f300be109f41b8758",
+          "operator": "termination+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8b8b483d420a08fa881c47ab96e80f81678761a414b113a4611d60beaa9a025e",
+          "operator": "topology+model+termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "25c3c11fd1127c141875ae7f5683f5eb11edb41a3f1806e2034a0d03df2e865a",
+          "operator": "compress_instructions+termination+model",
+          "quality": 1.0,
+          "tokens": 5466,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "477873e3c61cac12fcc91403ec66a66f55672105ff93dd1a2ec770045f65c2bc",
+          "operator": "compress_instructions+model",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "59118f79e86ab4972d95964d62ac562c6f662acd2fc319329206c3921dd42a05",
+          "operator": "rounds+model",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "41dc7f8d2efc91a275c35bd57725bd6943c3da35cc9e824146ee2e2ac1d2d1ff",
+          "operator": "duplicate_agent+rounds",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d24a26d756e0d53917a5e3225f14c40ac6f3051948424270cb338ad55ffe8cdb",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8c36b9531486610f2e1786b43abd2556a9271f516c548d1ddccbf646a32d1966",
+          "operator": "remove_agent+rounds+model",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "510092a2f29cf027e16f6a243d20e271183872fd85c082a732005170a13b9ebe",
+          "operator": "termination+termination+compress_instructions",
+          "quality": 1.0,
+          "tokens": 11064,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0737701b44db249757fa52f250fe608623f4d258547202f6701d42b6534e969d",
+          "operator": "termination+rounds+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "72c203c13e799edad4562630e9294553ad5c28596f61feaffca1e683a220815a",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "42341d80760c640f92587380428ac9b1ee1de976765297674ae53f846a19efb3",
+          "operator": "compress_instructions+topology",
+          "quality": 1.0,
+          "tokens": 10812,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "346d7135e821750d7bebabb387f0ff1c92a5e0d38a1d095afa9f1a8561400744",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e889d729f40450e39fb399a2acd03bcbd454aef4a89ab0cea90025b54ab270a4",
+          "operator": "topology+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "282403e67a977d306bc51704ef41e2f021ac9e3480734edc26fa511527a97f5f",
+          "operator": "duplicate_agent+remove_agent+remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "921fe3255928e0e024a561b51ad81e8d23f06e1a4365e1fab3c8d439f6077f80",
+          "operator": "compress_instructions+topology+topology",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7a37292ed5a84e6ca87b93396355a73c6e1499a9360c0fa1182378bcfef8c19e",
+          "operator": "duplicate_agent+topology+model",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e31b6cdf4ba25d0af91ae604a5a627d8216cd14fe57814c699e52fa2003a7a72",
+          "operator": "remove_agent+remove_agent+compress_instructions",
+          "quality": 1.0,
+          "tokens": 7160,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d80105059cd1c48003a454672bba48a7b8c8a2b1b5857199513e6d632a0dc62a",
+          "operator": "topology+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8346b65e5de9ee40840815f5d7627213fdb42ffe8b283a91fb6c9aa27ea029dc",
+          "operator": "topology+model+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "06b880f9b91a274a481697e5017ccf329af15dd3fb0ab16fcd2c4eeb8bfad615",
+          "operator": "termination+topology",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "69c266c1d301d82b6c9d19cebdc42b2376e4ff4f3649e6c723a5777ecdb732c7",
+          "operator": "duplicate_agent+topology+topology",
+          "quality": 1.0,
+          "tokens": 14704,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9eb1e12f8fbdcb03e679506cac5b6a2334fe899978abf583312c2afd51cf9df7",
+          "operator": "compress_instructions+remove_agent+model",
+          "quality": 1.0,
+          "tokens": 7280,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "31f407599c05e85c2c44c77b856f070c0e720716ec1df2f86c38a1e401fb9a8d",
+          "operator": "model+model+compress_instructions",
+          "quality": 1.0,
+          "tokens": 11064,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d8447f8b5f865b7ae94e6c45b94f408b1ad3343f79fee4deb0da84411f575f44",
+          "operator": "termination+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d418442d1e4009edefd5b37e407ab9fd548b77249c59757d3340fcad3ecc5a48",
+          "operator": "duplicate_agent+rounds+termination",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c55f00e884ca36f7e18d3869d8289cc5028b6ad28394ee0fafbcf0316673247a",
+          "operator": "compress_instructions+rounds+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5370,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5c91ecfe0c81f61bd0762c5fb0531407293cdc5c4a030e0c3e265809203aa5aa",
+          "operator": "termination+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5358,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dda5a3352f4898e388d7c8b6a317d47f0c0aa8832becae10f5e2be3f9d8f6f2b",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11064,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5f5ffbaf89793b5a685d41ef9fd184670db629df521ca34ecd8a78d35c59421c",
+          "operator": "remove_agent+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "15e57c1739cb92b0f96fdb8203472fcd4d811b4848b12722083ade30f8d5ae30",
+          "operator": "compress_instructions+duplicate_agent+rounds",
+          "quality": 1.0,
+          "tokens": 7172,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e9a7c34444ae2c229b6ae553e9b207087e782a25869ee4d99fc18b846c1230ae",
+          "operator": "termination+model+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5466,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "242724df55ed18ad0f2c7bd8cdb79fc9e5db84e38f8bed90584bbef548b0da74",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "587e056294b0112987fd3c0ba2a667b4f58cb1504df2f694eb5ce78d234de291",
+          "operator": "rounds+topology+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ca1061a68115a294267acea58d2617f4a9b44857f50faf1b17546db49426d0e2",
+          "operator": "duplicate_agent+remove_agent",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.7125738849999976,
+      "wall_time_s": 1.7127451280011883,
+      "tracemalloc_peak_bytes": 2014934,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nCarefully read the customer's message to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nCarefully read the customer's message to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 1,
+        "termination": "consensus",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 3292,
+        "output_tokens": 24,
+        "total_tokens": 3316,
+        "model_calls": 24,
+        "tool_calls": 0,
+        "steps": 24,
+        "cost_usd": 0.00033400000000000004,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 276.3333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2488,
+        "output_tokens": 18,
+        "total_tokens": 2506,
+        "model_calls": 18,
+        "tool_calls": 0,
+        "steps": 18,
+        "cost_usd": 0.0002524,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 278.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 340954,
+        "output_tokens": 2286,
+        "total_tokens": 343240,
+        "model_calls": 2286,
+        "tool_calls": 0,
+        "steps": 2286,
+        "cost_usd": 0.0345526,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 327450,
+        "output_tokens": 2196,
+        "total_tokens": 329646,
+        "model_calls": 2196,
+        "tool_calls": 0,
+        "steps": 2196,
+        "cost_usd": 0.033184200000000004,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "a38ff7002ef71d36eb9af5b96daf8ed2f06aec3ff3526c487dde9eb3a7020086",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0ad9caf3522f6c2b9a185d8bb8347bfff383459d3b6f68f97d7131870928441a",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "481e5af75d45d299be88333b873709e4dd27288f6cad1ffebd1d0f4b410449f3",
+          "operator": "compress_instructions+termination+model",
+          "quality": 1.0,
+          "tokens": 5406,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eaa86330504548f5a589d7f79eaa7baf0f4e4a69a75c94d133192d6fe7383ede",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f566acff620d0437ba2b68a17f11fb60d75ae03f4688e30ec785b3d47df54a67",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11004,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2ac9cbc9c6247b02a8ec945d2cd5e7279497fbdadf02b03afce28c75129899c3",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20e89a0f2940e55b794ca28410e7fbd20f829dcce358aeabd22860acf9cbbc0e",
+          "operator": "duplicate_agent+termination",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91ac5ff976e7c9499246548600e409c273979121536974d75dbf97ec77b3a018",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbe40ebced04b00ec982a49c64f1f34158cc6d72f530580d61c054bb2f2babbd",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "14881763ed59102cc4263d0d5f81b56d9cb3f547ea1b84e2716163cebe4f42a5",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e465aeda8096be71cd4c4a152e70253818009223209d08bb310fc707d47f036c",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d80105059cd1c48003a454672bba48a7b8c8a2b1b5857199513e6d632a0dc62a",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7e0021764020e75890cc48943157d236d25abe5f4ab3463368575bd8ed895027",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10992,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a8d958d48a744c9978f93dae509fa7a3da6f10aa00375dd24af145f86086913d",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5478,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "988ad8c86f7bfafed40f45ee4c62e0d0ebb3958f33851936b05bd0cf5fbf7c92",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9aaa8ec81241ebd1b9061d146fd81a92cfc883844fbe58ca91e2f2eed844f113",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6dd489e32918219de9972006a0fe9f06f8aaf231ca08855096539f2eb8905cdc",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "aebf0e2fb979ceef01eb7a09e80996fecd2475e28809f1e84c9cde595e32950d",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7c9cc48b9845b4bdc951f7bb0a7153d0ca020aeda37ebbac3d74a854aebc40c0",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 11052,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d4067d9d9d07040778d85dfc5c85d20160d0f38ba98c38c3b9c21812ecbc405b",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dd72aad6999f4cdb7904242ad09c7f13cd9aa8f0a874450de446170b59d8981f",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "75141437fe7282b10f7cc7399dc3d8016fede45fa31c30437274dda1925ba031",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "093c6488a75a2df2fbdae7eccae70b1b615e67331a78acea3cfb889223511499",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a22d989ba63ff88fed866e09938aaafcccd7b234f14729803ad225fd900e4926",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c07f1a4cef506ad3c5ae5b14c52ba2a0e42654a3b19eb46a6064b0f86cee27fe",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3640,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f2feee2694019f8fce9afb87914317e016b81a91e2665df6877aa4da83cc7bb5",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "13b32185704eee32725d160837e9eeea86b7ba4090688c3668f8205d56f76209",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0656691f5ba63592969aa4cd09860c7bbef6e7c9c2fba8bad335d594214c190d",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c6c51e4eaa73ad1c4b419b3b17ba74763bf0c6402333add914a6f7a610546bc0",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3640,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f2402542d797b5d9c53a1a3224c7e6eb4f2bfdd21846ae87edc943f38f489d52",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3604,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e889d729f40450e39fb399a2acd03bcbd454aef4a89ab0cea90025b54ab270a4",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8f4606bc8863d06c6a06550c12cb32a68412e3dd654eaab4961a020692f90572",
+          "operator": "crossover+rounds",
+          "quality": 1.0,
+          "tokens": 3604,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "aba37cb6e5b5c83f0cc48eab2b1aa337dfd36efc56440fed6f29a5570f77cd0f",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3640,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4c1be3732ad2125c65ffcd452e76a4895c48a935e86f2b6f771af0b878a5f90a",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "11974d815262cded6f9802ac4cb045d726f6592daf8f3856140cc4c616bc0c62",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 7256,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f3e557baa1b92c54441f6960613d6ffb60bc4eb4ffc27248c0acc8758274a47b",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7dcfd7e44a270a08204443b75d4c57e506ebcfa89f8c19af59a9bbd3b0fcd64b",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "808720e272794fbc273895b1016f1285918c539f2311aa5c58675d1c2b15df74",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ef7b287616a92a6e18910352d27564a4ee9bd8dc8bfa1329b0ad1b17861b67d0",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ad92b50fb2c781157d198556ce72f488cf975f72d7ac4625afcbe7c6349f99d9",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "92ddd3b8a78991ec0dae15adf4028afa9929ed9be3633607b28e47ce996eddef",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3460,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "580ad4ed6c683f3ad88e8a1c848e2096b5d7dc9d8ba35ce89cff58945bfe08ac",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1236c214227a10465bcfaffa532b616fcffcc858f278553e4c41914d7319cb3f",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5406,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8edbf9827caa706d3a27472c920f377ea280bad0da4f89321b038a89047054de",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3460,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3427ef4ed4f2d2d0bc831e54fdb3803255c7885d062769cb3ba1fcefa93b7261",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dd2c03923e3bf138e45d9595abaf84f49459f9de49559e744c036ee323c2d45f",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "88f1782cb175ed565cd64e3cdefd0ef0648e0f7fadf03b2ecf1bc43686cd91c1",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3460,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e655a3bce31e90259816643af359808070886b4f1e7a666de01bf7acbbc9a527",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3544,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9856d888dbcebfe18d57e58fe8870ac88876f0516716caf1f76db9e882723e15",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3460,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d434bfbe6952ef759358038a98bd313bc556810bb9d7c4e1149a583c97532377",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3316,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91013d9af333fb364cf621ff637c7782603a547cded6c20a659e624506c3f388",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "57f45a14aecd3fe20e68b0b0ce1da533bfa2948e98abaa813205125386bb00e7",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cf4ca6073e895644d1667ba031bbb782fdc1215353a2d3e45e4b2111f8ed6c75",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1b11655b120a85e612559414577713ee51cc2508d1a02c93ac0e4600510440f3",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5216853c3ef1d7ca87c122935f7c32cae073d0323f77420a8fa82205b11e2b83",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 3460,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "aa6af35f7852dc0c4bf8f0937ed97cfb06efa90dfed7c70ca9ceec453da184d5",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5118,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "65768b55238227403947448393b7e54b44d48d7a127d2e8438362c6a36532522",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5106,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e998e1fb631f963fa399398bfa55d77d2a91fbf0a6f75a4e5d95554ee1bfea2d",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 3316,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0426351eed5e5f889196310faef20e744cb12043876fc8e9709e3c94592b60a7",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3316,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cae379f239d300a461054dfd67587c88ca079c28064e021f0d4e65db180d4e8d",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3400,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a2f9bc904fd5044fb537a3f5e93d09dee13d22fc796e7a4d56853956dab46d13",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3412,
+          "model_calls": 24,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.1489658779999985,
+      "wall_time_s": 1.1491731090009125,
+      "tracemalloc_peak_bytes": 2103029,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "baseline",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 11016,
+        "output_tokens": 72,
+        "total_tokens": 11088,
+        "model_calls": 72,
+        "tool_calls": 0,
+        "steps": 72,
+        "cost_usd": 0.001116,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 924.0,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 8319,
+        "output_tokens": 54,
+        "total_tokens": 8373,
+        "model_calls": 54,
+        "tool_calls": 0,
+        "steps": 54,
+        "cost_usd": 0.0008427,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 930.3333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 19335,
+        "output_tokens": 126,
+        "total_tokens": 19461,
+        "model_calls": 126,
+        "tool_calls": 0,
+        "steps": 126,
+        "cost_usd": 0.0019587,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.05445533299999994,
+      "wall_time_s": 0.054469177999635576,
+      "tracemalloc_peak_bytes": 70869,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nconsider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task consistent."
+          },
+          {
+            "role": "audit",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 2,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 9264,
+        "output_tokens": 72,
+        "total_tokens": 9336,
+        "model_calls": 72,
+        "tool_calls": 0,
+        "steps": 72,
+        "cost_usd": 0.0009408000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 778.0,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 7005,
+        "output_tokens": 54,
+        "total_tokens": 7059,
+        "model_calls": 54,
+        "tool_calls": 0,
+        "steps": 54,
+        "cost_usd": 0.0007113000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 784.3333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 16269,
+        "output_tokens": 126,
+        "total_tokens": 16395,
+        "model_calls": 126,
+        "tool_calls": 0,
+        "steps": 126,
+        "cost_usd": 0.0016521,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.05781233999999813,
+      "wall_time_s": 0.057814720001260866,
+      "tracemalloc_peak_bytes": 73516,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          },
+          {
+            "role": "review",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nCarefully read the customer's message to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 1,
+        "termination": "fixed",
+        "topology": "broadcast"
+      },
+      "dev": {
+        "input_tokens": 3532,
+        "output_tokens": 24,
+        "total_tokens": 3556,
+        "model_calls": 24,
+        "tool_calls": 0,
+        "steps": 24,
+        "cost_usd": 0.00035800000000000003,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 296.3333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2668,
+        "output_tokens": 18,
+        "total_tokens": 2686,
+        "model_calls": 18,
+        "tool_calls": 0,
+        "steps": 18,
+        "cost_usd": 0.0002704,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 298.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 591784,
+        "output_tokens": 3906,
+        "total_tokens": 595690,
+        "model_calls": 3906,
+        "tool_calls": 0,
+        "steps": 3906,
+        "cost_usd": 0.0599596,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 578100,
+        "output_tokens": 3816,
+        "total_tokens": 581916,
+        "model_calls": 3816,
+        "tool_calls": 0,
+        "steps": 3816,
+        "cost_usd": 0.0585732,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "233bc69561bf545ec6d3b1b87b747c9336eec5dddfc1b9f8f5a6f51d1e110fe2",
+          "operator": "model+topology+rounds",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eaa86330504548f5a589d7f79eaa7baf0f4e4a69a75c94d133192d6fe7383ede",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2ac9cbc9c6247b02a8ec945d2cd5e7279497fbdadf02b03afce28c75129899c3",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7c9cc48b9845b4bdc951f7bb0a7153d0ca020aeda37ebbac3d74a854aebc40c0",
+          "operator": "rounds+compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 11052,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0907344539d889133c491fe5300f3b0a296665ea4c1e1703bc6b8e5a16a787ce",
+          "operator": "remove_agent+rounds+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a38ff7002ef71d36eb9af5b96daf8ed2f06aec3ff3526c487dde9eb3a7020086",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5ad43bc0d5fd7b398b8bd4a0ab7fc34385f6e121d89d0e83ac4e541ee72b4d8e",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b616fc5aee10bed9bf91e20f00bb977ce952851b94d758b63796effb954f565c",
+          "operator": "model+remove_agent+rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f4d0e38ddbaae2b3fac5812aa2e7afcbc5261c04012d9183f1a54b358832ee5c",
+          "operator": "topology+model+topology",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8d8fcefd2d8ddb5c2be8e722fe0ca3634d538ef6549292856eb67c0e531cfad1",
+          "operator": "compress_instructions+rounds+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 21492,
+          "model_calls": 144,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5178c84194908f9ba039248b7f5cab28e4f0bb4eb0f723cea23bd158ffdf0af8",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d24a26d756e0d53917a5e3225f14c40ac6f3051948424270cb338ad55ffe8cdb",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "46144e3b4dc835e17b48fa2855cfdf7feeb1875fb57925d58551ed4ce444ec8d",
+          "operator": "remove_agent+model+remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "381f5946995f9eace7fe9860ff86fc3538bc2ef5e19701bae6f473c0ca9a6e2b",
+          "operator": "model+compress_instructions+model",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4c3cebb96de2c82094ad9c92f73548f9af9fa6ddbd4be3b48ca4d2af9b586ba5",
+          "operator": "rounds+termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8a57936cb75c82fe45e77d013c1a2691ef9f07fab3ecec9783896a983e5d337c",
+          "operator": "topology+rounds",
+          "quality": 1.0,
+          "tokens": 16542,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5295a33b581e6a504e21a662fc1e7e3a0faa8716e91325d219fab835e8dd95bb",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f2541abc4dc43c22bef86e63003f4dcc9eb0e1f16b763f64f59b4dd31a9ce49d",
+          "operator": "model+compress_instructions+model",
+          "quality": 1.0,
+          "tokens": 10800,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0ad9caf3522f6c2b9a185d8bb8347bfff383459d3b6f68f97d7131870928441a",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d8447f8b5f865b7ae94e6c45b94f408b1ad3343f79fee4deb0da84411f575f44",
+          "operator": "termination+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e889d729f40450e39fb399a2acd03bcbd454aef4a89ab0cea90025b54ab270a4",
+          "operator": "topology+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "efda52fcaf9b1527a0a72150d5aacb93975bb7adb6d1084f24fa32428c74ee65",
+          "operator": "compress_instructions+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14476,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "47c6541ec1141a9d4dab33c6658fa15bba2a6a5239a2643e122494f0ef943229",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6c7cb8d7be5664adaf443eb221bda2b29702e8c388d37debed6e6ddb4e30868c",
+          "operator": "termination+model+remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbe40ebced04b00ec982a49c64f1f34158cc6d72f530580d61c054bb2f2babbd",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "79d57d8021fb78fd59613801b41868503a0951ddb252168c895540a9c623f1e2",
+          "operator": "remove_agent+topology+rounds",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b6ab48896b9a142d1f235017bfbcf35f51fc04366728ba9113fcdd1493750054",
+          "operator": "duplicate_agent+rounds",
+          "quality": 1.0,
+          "tokens": 7364,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "63ca80a713f60d359de08780314cdbd3493adc89772a5138993cf35f2fcb2648",
+          "operator": "rounds+model",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f566acff620d0437ba2b68a17f11fb60d75ae03f4688e30ec785b3d47df54a67",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 11004,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20fed222986e36b10cba19703d51b6ebd37bd714dee07f8cdf1919bd31051a01",
+          "operator": "compress_instructions+termination",
+          "quality": 1.0,
+          "tokens": 5406,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9b61d1a98fcfa03ab6c5588bc93c152f780e848ace68099e1a0405a9fede2066",
+          "operator": "compress_instructions+rounds",
+          "quality": 1.0,
+          "tokens": 16242,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "729b40815a7a4ccc5a73c389fb80f80ed12e3b17e3cd9fae2361323d14f46df6",
+          "operator": "topology+remove_agent+model",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "264dbe3f26407b0d7ff438b0bb6d345f29b3dc5d72f33cbac676c06cfff1d301",
+          "operator": "rounds+compress_instructions+compress_instructions",
+          "quality": 1.0,
+          "tokens": 16278,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "63dfd8a33b0d6d30c73306cefc7c6e47cf02ead989c223a8f3f805e04c5d1caa",
+          "operator": "topology+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14680,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91ac5ff976e7c9499246548600e409c273979121536974d75dbf97ec77b3a018",
+          "operator": "remove_agent+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e4fb74b3ce5cc01e4d792715ed07c7dd29d586103b6e478bf9d86da681068a77",
+          "operator": "model+topology+termination",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "569352b8fbe63cf12784ef95753b81376d1f874a8e2f768e6f665e5ee6ff40e4",
+          "operator": "topology+model",
+          "quality": 1.0,
+          "tokens": 11004,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "346d7135e821750d7bebabb387f0ff1c92a5e0d38a1d095afa9f1a8561400744",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dc92fd7dfe838ad9fa18a2121d33f6d43d1d6a64417ff921d31e76be9364b1fc",
+          "operator": "topology+compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "59118f79e86ab4972d95964d62ac562c6f662acd2fc319329206c3921dd42a05",
+          "operator": "rounds+model",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1682316dc842730d645b898ee1cfd2600675d6666f1f06ea54fbade7564503b7",
+          "operator": "remove_agent+topology",
+          "quality": 1.0,
+          "tokens": 7328,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "814a314f2e6139e45d16c9561acfdcd0a283f128bba7259a7318fb0fe2502592",
+          "operator": "compress_instructions+compress_instructions",
+          "quality": 1.0,
+          "tokens": 10608,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ea84c7f72614443e306ad70c692acf8cfb65307a4da57b2f0352d00864c8ac16",
+          "operator": "remove_agent+topology+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "19cb489620d59ae055ab82e263d0af4eb522007d513c54cfdfb3aab972137228",
+          "operator": "duplicate_agent+remove_agent",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b03b51c87f6f8502e3754c671441018337363bd4f954ab9875b7cfb3dddfbdb4",
+          "operator": "remove_agent+topology+model",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c87abe16717e18ef7f199187b92321cbc93809bbe7f2433cd8c5b5ae9e32e3ed",
+          "operator": "termination+model+rounds",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3b1fdaa4d1df20617f3b6405fcc534103de60aa6516241020657a7d8602370c9",
+          "operator": "duplicate_agent+rounds",
+          "quality": 1.0,
+          "tokens": 22356,
+          "model_calls": 144,
+          "feasible": true
+        },
+        {
+          "fingerprint": "666071f16188a2a8db83c122e2caa67045a49a82d716e9c2d1558b0d63a430c7",
+          "operator": "rounds+remove_agent+termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9a2eb64f88b645120093825ccddf98145b0fea9ff1e48022a4c6aec025a6d001",
+          "operator": "compress_instructions+remove_agent+termination",
+          "quality": 1.0,
+          "tokens": 3616,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "43314b649da0a93f1ac9286dd6103d569ccfb552c903d0cfb91acbbd2d46aa9d",
+          "operator": "compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 7280,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4927fcccbf14e7c60bde4127ec4dff8730d8a046fdef86f627419c26716f706d",
+          "operator": "model+compress_instructions",
+          "quality": 1.0,
+          "tokens": 11064,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ba6432e016bf463e49dfb0a20adc2e6d873d520c66521d6ad3bad198d27d7576",
+          "operator": "model+rounds",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "14881763ed59102cc4263d0d5f81b56d9cb3f547ea1b84e2716163cebe4f42a5",
+          "operator": "topology+termination+topology",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9356bbb572f18c60b078dc1567243ac5b06ca173bfc4e047471cf2d456ba6bca",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10896,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dfd6082ef6849d806d095530997351b158cc19eff9aaf9a7c2aedff5696971da",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 10800,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f1585da06dc61ed6c113b636ff41e2b83709ac69ddf90f125bd5f0123b5eb700",
+          "operator": "topology+compress_instructions",
+          "quality": 1.0,
+          "tokens": 10800,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "afa13c5efe0cb3c39651ec8c0a8026fa62079d761fa6d481c89e2af9d2e4ac31",
+          "operator": "duplicate_agent+compress_instructions",
+          "quality": 1.0,
+          "tokens": 14788,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "72c203c13e799edad4562630e9294553ad5c28596f61feaffca1e683a220815a",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 5502,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2cb2751c23826beeab19b3ba4b484e855820c79ef0f69675a1d729ce9f97c028",
+          "operator": "compress_instructions+duplicate_agent+remove_agent",
+          "quality": 1.0,
+          "tokens": 10800,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "838b92022d41062ab8010a4d9820bd398d3d51726cfcf1ad61889b7f12a30923",
+          "operator": "compress_instructions+rounds+compress_instructions",
+          "quality": 1.0,
+          "tokens": 5454,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eba25dee6bd5db57f911239b8c0b0d5f92d340023b166f418405b2bb97758be1",
+          "operator": "compress_instructions+model",
+          "quality": 1.0,
+          "tokens": 11016,
+          "model_calls": 72,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.8651588120000007,
+      "wall_time_s": 1.8652430870006356,
+      "tracemalloc_peak_bytes": 2013653,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 33915,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "agents": [
+          {
+            "role": "triage",
+            "instructions": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nCarefully read the customer's message to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+            "model": "mock-small"
+          },
+          {
+            "role": "review",
+            "instructions": "You are a helpful, friendly, professional assistant whose job is to review each synthetic message.\nCarefully read the customer's message to provide an answer.\n[MANDATORY] Answer with only the label audio, display, or power.\nIf the message mentions \"speaker\" or \"microphone\" or \"headphones\", answer \"audio\".\nIf the message mentions \"screen\" or \"projector\" or \"display\", answer \"display\".\nOtherwise answer \"power\" for charging and battery faults.\nCarefully read the customer's message to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\n, use the guidance above to complete the task in a manner that is consistent."
+          }
+        ],
+        "rounds": 1,
+        "termination": "fixed",
+        "topology": "star"
+      },
+      "dev": {
+        "input_tokens": 3148,
+        "output_tokens": 24,
+        "total_tokens": 3172,
+        "model_calls": 24,
+        "tool_calls": 0,
+        "steps": 24,
+        "cost_usd": 0.0003196,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 264.3333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2380,
+        "output_tokens": 18,
+        "total_tokens": 2398,
+        "model_calls": 18,
+        "tool_calls": 0,
+        "steps": 18,
+        "cost_usd": 0.00024160000000000002,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 266.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 285848,
+        "output_tokens": 1986,
+        "total_tokens": 287834,
+        "model_calls": 1986,
+        "tool_calls": 0,
+        "steps": 1986,
+        "cost_usd": 0.028982000000000004,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 272452,
+        "output_tokens": 1896,
+        "total_tokens": 274348,
+        "model_calls": 1896,
+        "tool_calls": 0,
+        "steps": 1896,
+        "cost_usd": 0.027624400000000004,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "233bc69561bf545ec6d3b1b87b747c9336eec5dddfc1b9f8f5a6f51d1e110fe2",
+          "operator": "model+topology+rounds",
+          "quality": 1.0,
+          "tokens": 5490,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eaa86330504548f5a589d7f79eaa7baf0f4e4a69a75c94d133192d6fe7383ede",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 7352,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2ac9cbc9c6247b02a8ec945d2cd5e7279497fbdadf02b03afce28c75129899c3",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 14860,
+          "model_calls": 96,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7c9cc48b9845b4bdc951f7bb0a7153d0ca020aeda37ebbac3d74a854aebc40c0",
+          "operator": "rounds+compress_instructions+remove_agent",
+          "quality": 1.0,
+          "tokens": 11052,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0907344539d889133c491fe5300f3b0a296665ea4c1e1703bc6b8e5a16a787ce",
+          "operator": "remove_agent+rounds+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a38ff7002ef71d36eb9af5b96daf8ed2f06aec3ff3526c487dde9eb3a7020086",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 16674,
+          "model_calls": 108,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5ad43bc0d5fd7b398b8bd4a0ab7fc34385f6e121d89d0e83ac4e541ee72b4d8e",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 11088,
+          "model_calls": 72,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a99191627d76c7405d6951c24c72ac7a13606795cced64a29d9a33cd6aa08cc3",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5310,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cd8a2e75c5813ddb6e06d6517340040405f52bbbeec3b9b11ac9a8557107b3e1",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f842f2b204c94cad0e0a6793311152d9c5bc4cdea1c7fffea04cb1ba21d44f31",
+          "operator": "remove_agent",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cf1a4518e665c6a49b617d432ccd4e36fcf960ff87c39b7069fa4de318a770dc",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 5394,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "aebf0e2fb979ceef01eb7a09e80996fecd2475e28809f1e84c9cde595e32950d",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3652,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e1e2cc87133c5c72d5775f867f101166bc1e431adfd53726224399bebfe295ad",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0df9be862e3d495d7a4f980e14e4a160005db8102a8fc494b1c764847d61e723",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8f2c76174bda6047b72f80b52fbd69c0771e78a50690bafd26dfb8a14d06a6a6",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3544,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0837fe47d05e78540269fb165d44130272eb59b12b3dee8eb3fd7c87aac2d091",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "83adc928f98fe581c72c1e1c3f4a16bcbe073baaa5accc944e5424f5120ba008",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c2327c5cd88e82a9b118044787f8bfeafa02d06f5f4de40f3cb994c9848b0193",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "49a0b795d25f1704b8f28ae7ca55ed0698a2035b9152d5e8fa1e203352118dca",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5298,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dcb627b698b17011a7deb65d49c5b158a0d6693d81934cc8aa63b86fe7f2607e",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3448,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "49d5428fbfc576e21a6e10f5d0753bcafe11d4435b8ea73ed9b19ee2b8381142",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e0218fa38bfb67055103b8fc358777c8ea40464bf8da56de93c77317d274ed70",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5238,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6d22e53403fca92e4f079ef7f0029f0e505f13a355b7338e554630a298150a71",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ae0f2646773c69b608e3a1fe1b99e8cfe35c11bd30b4f1a8120000846692825a",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3544,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d76013241c6d08b41010c57f264a1666824f4de88a7a62d773fbb0ed113cf1a1",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a6e0572966d8bea9f09a2b5db9ff30a1e9ba0a048c0d9d529bf575562899c5d1",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 6920,
+          "model_calls": 48,
+          "feasible": true
+        },
+        {
+          "fingerprint": "728c2e797fb6c81896e64349775e30534da5f21e0dd82281a4d1e44ad568a954",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3304,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b67c1aa549eedf440a3fa1b4fe766658a4bb97707d064f0cbdca7514d190a9eb",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "098149bb23bf114ce8d783ae6b95ef8f9d47bea1c840b547a80284f17c32cb2d",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3556,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c0ce42f8cf0415fc3e58d8ddad9edd0e1edd0e0e54b4d28fb710b232c4fd106f",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5a124c46942bdf01fe5d5d85eae85ff6d5ca350a6b1738f1f1e426e440fff5a4",
+          "operator": "crossover+termination",
+          "quality": 1.0,
+          "tokens": 3520,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "282b7cdc7c1cf9b5969c3e21dd47af8e98d2b4e614e754c54667f24e75d05983",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3448,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20a39ceddb5282a438d9975335344c99e977c0df2503575ac422b3d3bb7b1fa2",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 3304,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3718cc13fcafe91a761908fbc2c410cc312970414c297e38bf947928bb4b7548",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3448,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c7b8b74ba1f94a10c99ba552d1bc394eaccc25da0f2dfd5fccd19f493f3f5e68",
+          "operator": "crossover+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 4794,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bcfd17c3e76a21274c0461b629fb7fce6930e69d032394795f706e2876cb85b2",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3508,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e2e75fd3c06213a39c88a08a63c402b2910511f51ed582c110927a199859fd56",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5394,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5fdafa7a5170d7a17aea584eca0c7eea7c5cdb5acf020b174d44fe0f3a5ad08c",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3304,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "17c75081517ff144e94eeb0341a7030075eb0edcb17568ccfa2ff278f6178979",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3292,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9a86f4344005841ebbd7cbf7f5b9c83ff9de44eb1fd2a2f4cc1946802326afe5",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3448,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c399d03f926f3e9dc4e0b10b3635953e0df79f638439adc40a86b8f91fd3a6e6",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3304,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b1d427a0c734b60852630fafba9ca96e45fc374d85549abf7ac29f5abe0ddab1",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3304,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8c96422ea7a5da99936f3bee2526a4bf7eca188c651048e37678bbf6f9478aad",
+          "operator": "crossover+compress_instructions",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e867626937ef3ba521376121c8a49bdd9dc1b7b49f2f4a62face969cd80693f9",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3304,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0b2c0e71aa65c043371e4ecc8fa748a513bbe3de38225032504f5ea697fb1e81",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "06333dabe9b96bca1ebd8bfb3da753fa55222ed71728eb42cdc8c1861dcc1afb",
+          "operator": "crossover+duplicate_agent",
+          "quality": 1.0,
+          "tokens": 4722,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cd66ff3494726e47bc7b4fcdb094c8a29d1dda0582bc24a3ee6274bb44ec720b",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d7abafbcac8341a5c322be7593c53bc8a6bca130444835700f2b591b55ae4d7b",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3292,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "26f283b719ae81d041ccbab1ef1f82a5b896082875f10a08ee02159190d314ba",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f97f648f1678072c61d0031cd5587d7b52b1be5517258ec26daf37f3e5b1ae2a",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d28bdb36343107343c3daa44deb7803043c6ba7487a27f935f6e6f7e8177e548",
+          "operator": "crossover+topology",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "11d5f2c7d74cb99531f42b7f01c541949f222ed69b23c6aee3dc0efd4df26484",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dcff0bf88f28341b28887388ac1c7d46026e7e89b85b87c1bafb4fc6d7447d0e",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3292,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6349fcfe1d1443dd587aebebc6857bf31c4907b67dc037b98972efd2d2fba2a3",
+          "operator": "compress_instructions",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f3d911a3b9cf16ac26893d84ff31d45a5c7dbaf87f84e02d8cfe427f947fe7f5",
+          "operator": "duplicate_agent",
+          "quality": 1.0,
+          "tokens": 5106,
+          "model_calls": 36,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8e91b74edf88b7597be038d9269d629c63ecddc0d972e227666bbc02502b05e3",
+          "operator": "topology",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "828e79758fc67a41d95911237ed3fc9341318b26514c9a36b0c9f72d8ed7d143",
+          "operator": "crossover+remove_agent",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "07a2b034b74964145735f49be59482624deab3351e641ff8ebfc9bb9d8336fd5",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c50de64454971ba04c8043580f1516843458967b2823b4f4cc0a73ef56092fce",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3172,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7049b51e4cfba3e667c4d1d0ee52c02bc8f36c1ceba8da4c8d4ad7e8574dee12",
+          "operator": "termination",
+          "quality": 1.0,
+          "tokens": 3268,
+          "model_calls": 24,
+          "feasible": true
+        },
+        {
+          "fingerprint": "187dbbfb8b3a7c945740750638595fed577bd6911c2b065a0146e78bde55faba",
+          "operator": "rounds",
+          "quality": 1.0,
+          "tokens": 6584,
+          "model_calls": 48,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.1422669990000003,
+      "wall_time_s": 1.142380895000315,
+      "tracemalloc_peak_bytes": 2099469,
+      "process_peak_rss_bytes": 39211008,
+      "model_version": "mock-small@mock-v1"
+    }
+  ]
+}

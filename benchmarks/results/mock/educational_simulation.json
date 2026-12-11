@@ -1,0 +1,4238 @@
+{
+  "benchmark": "educational_simulation",
+  "synthetic": true,
+  "experimental": false,
+  "provider": "mock",
+  "model": "mock-small",
+  "model_version": "mock-small@mock-v1",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cores_per_socket": 8,
+    "logical_cpus_visible": 8,
+    "logical_cpus_available": 8,
+    "ram_bytes": 16779681792,
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "evotune_version": "0.1.0",
+  "created_at_utc": "2026-12-11T17:53:20.946381+00:00",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config": {
+    "name": "educational_simulation",
+    "engine": "prompt",
+    "provider": "mock",
+    "model": "mock-small",
+    "baseline": {
+      "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+    },
+    "dataset_id": null,
+    "dataset_path": null,
+    "holdout_dataset_id": null,
+    "holdout_dataset_path": null,
+    "holdout_fraction": 0.3,
+    "population_size": 8,
+    "generations": 10,
+    "elite_count": 2,
+    "mutation_probability": 0.3,
+    "crossover_probability": 0.2,
+    "tournament_size": 3,
+    "early_stopping_patience": 3,
+    "objectives": {
+      "token_efficiency": 0.5,
+      "cost_efficiency": 0.5
+    },
+    "constraints": {
+      "minimum_quality_retention": 0.95,
+      "minimum_quality_absolute": null,
+      "max_workers": 1,
+      "must_keep": [],
+      "tool_allowlist": [],
+      "allowed_models": [],
+      "mandatory_nodes": []
+    },
+    "budget": {
+      "max_cost_usd": 0.0,
+      "max_total_tokens": null,
+      "max_model_calls": 969,
+      "max_runtime_seconds": null
+    },
+    "allow_remote": false,
+    "evaluator": {
+      "scorer": "keyword",
+      "params": {}
+    },
+    "generation_params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 64
+    },
+    "provider_options": {
+      "simulated_pricing": true
+    },
+    "llm_mutation": {
+      "enabled": false,
+      "probability": 0.2,
+      "model": null
+    }
+  },
+  "dataset": {
+    "dev": {
+      "records": 12,
+      "sha256": "c9229ed8be2561913561646e2bbd52587f3cbfdbe27b8687ce876c8ab9648ef7"
+    },
+    "holdout": {
+      "records": 9,
+      "sha256": "37af7caafd8cefab222f6e7eca9525371cb9cd80e1978d7141352f2fa7248c16"
+    }
+  },
+  "summary": {
+    "baseline": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 157.44444444444446,
+        "min": 157.44444444444446,
+        "max": 157.44444444444446
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 3228.0,
+        "min": 3228,
+        "max": 3228
+      },
+      "output_tokens": {
+        "mean": 63.0,
+        "min": 63,
+        "max": 63
+      },
+      "model_calls": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "cost_usd": {
+        "mean": 0.0003354,
+        "min": 0.0003354,
+        "max": 0.0003354
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.013683102999999974,
+        "min": 0.011437023000000934,
+        "max": 0.018154091999999622
+      },
+      "wall_seconds": {
+        "mean": 0.013684898334152725,
+        "min": 0.011438462001024163,
+        "max": 0.01815656800135912
+      },
+      "process_peak_rss_bytes": {
+        "mean": 38905173.333333336,
+        "min": 38555648,
+        "max": 39079936
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 63148.0,
+        "min": 63148,
+        "max": 63148
+      }
+    },
+    "compression": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 124.44444444444444,
+        "min": 124.44444444444444,
+        "max": 124.44444444444444
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 2535.0,
+        "min": 2535,
+        "max": 2535
+      },
+      "output_tokens": {
+        "mean": 63.0,
+        "min": 63,
+        "max": 63
+      },
+      "model_calls": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "cost_usd": {
+        "mean": 0.0002661,
+        "min": 0.0002661,
+        "max": 0.0002661
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.013731803000000061,
+        "min": 0.011294769999999232,
+        "max": 0.018594226000001157
+      },
+      "wall_seconds": {
+        "mean": 0.013733335667590532,
+        "min": 0.011296116001176415,
+        "max": 0.018596241001432645
+      },
+      "process_peak_rss_bytes": {
+        "mean": 38905173.333333336,
+        "min": 38555648,
+        "max": 39079936
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 62752.0,
+        "min": 62752,
+        "max": 62752
+      }
+    },
+    "random": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 112.1111111111111,
+        "min": 103.44444444444444,
+        "max": 117.44444444444444
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 102689.33333333333,
+        "min": 101526,
+        "max": 104228
+      },
+      "output_tokens": {
+        "mean": 2176.3333333333335,
+        "min": 2159,
+        "max": 2203
+      },
+      "model_calls": {
+        "mean": 749.0,
+        "min": 741,
+        "max": 753
+      },
+      "cost_usd": {
+        "mean": 0.010704200000000002,
+        "min": 0.0105844,
+        "max": 0.0108634
+      },
+      "search_tokens": {
+        "mean": 101982.66666666667,
+        "min": 100880,
+        "max": 103518
+      },
+      "search_calls": {
+        "mean": 728.0,
+        "min": 720,
+        "max": 732
+      },
+      "search_candidates": {
+        "mean": 60.666666666666664,
+        "min": 60,
+        "max": 61
+      },
+      "cpu_seconds": {
+        "mean": 0.5225956673333331,
+        "min": 0.4745540619999993,
+        "max": 0.6135063450000011
+      },
+      "wall_seconds": {
+        "mean": 0.5226702743329952,
+        "min": 0.4746438459987985,
+        "max": 0.6136018079996575
+      },
+      "process_peak_rss_bytes": {
+        "mean": 39079936.0,
+        "min": 39079936,
+        "max": 39079936
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 2012482.0,
+        "min": 1992013,
+        "max": 2024548
+      }
+    },
+    "evolution": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 51.11111111111111,
+        "min": 48.44444444444444,
+        "max": 52.44444444444444
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 68316.33333333333,
+        "min": 63531,
+        "max": 72545
+      },
+      "output_tokens": {
+        "mean": 2171.0,
+        "min": 2135,
+        "max": 2215
+      },
+      "model_calls": {
+        "mean": 749.0,
+        "min": 741,
+        "max": 753
+      },
+      "cost_usd": {
+        "mean": 0.007265833333333333,
+        "min": 0.0067801,
+        "max": 0.0076871000000000005
+      },
+      "search_tokens": {
+        "mean": 68153.33333333333,
+        "min": 63356,
+        "max": 72362
+      },
+      "search_calls": {
+        "mean": 728.0,
+        "min": 720,
+        "max": 732
+      },
+      "search_candidates": {
+        "mean": 60.666666666666664,
+        "min": 60,
+        "max": 61
+      },
+      "cpu_seconds": {
+        "mean": 0.4567140890000001,
+        "min": 0.401259099999999,
+        "max": 0.523191155000001
+      },
+      "wall_seconds": {
+        "mean": 0.45677868766688334,
+        "min": 0.40132698900015384,
+        "max": 0.5232367290009279
+      },
+      "process_peak_rss_bytes": {
+        "mean": 38905173.333333336,
+        "min": 38555648,
+        "max": 39079936
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 2104932.0,
+        "min": 2080956,
+        "max": 2121376
+      }
+    }
+  },
+  "runs": [
+    {
+      "method": "baseline",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1838,
+        "output_tokens": 36,
+        "total_tokens": 1874,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.000191,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 156.16666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1390,
+        "output_tokens": 27,
+        "total_tokens": 1417,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.00014439999999999999,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 157.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 3228,
+        "output_tokens": 63,
+        "total_tokens": 3291,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0003354,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.018154091999999622,
+      "wall_time_s": 0.01815656800135912,
+      "tracemalloc_peak_bytes": 63148,
+      "process_peak_rss_bytes": 38555648,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\ncareful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1442,
+        "output_tokens": 36,
+        "total_tokens": 1478,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0001514,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 123.16666666666667,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1093,
+        "output_tokens": 27,
+        "total_tokens": 1120,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.00011470000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 124.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 2535,
+        "output_tokens": 63,
+        "total_tokens": 2598,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0002661,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.018594226000001157,
+      "wall_time_s": 0.018596241001432645,
+      "tracemalloc_peak_bytes": 62752,
+      "process_peak_rss_bytes": 38555648,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "Please make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nCarefully read the customer's message to provide an answer.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1358,
+        "output_tokens": 36,
+        "total_tokens": 1394,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.000143,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 116.16666666666667,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1030,
+        "output_tokens": 27,
+        "total_tokens": 1057,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.0001084,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 117.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 102314,
+        "output_tokens": 2167,
+        "total_tokens": 104481,
+        "model_calls": 753,
+        "tool_calls": 0,
+        "steps": 753,
+        "cost_usd": 0.0106648,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 99446,
+        "output_tokens": 2104,
+        "total_tokens": 101550,
+        "model_calls": 732,
+        "tool_calls": 0,
+        "steps": 732,
+        "cost_usd": 0.0103654,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "d127d722950c10af062a14ddd53b2d9657cee9b9dbd72144835c8b5a1601eed2",
+          "operator": "drop_line+drop_line+reordering",
+          "quality": 0.4444444444444444,
+          "tokens": 1626,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4ffadd123720600f6025e7db0ece72d3f75fa15073ba83a6ecf263a84997d129",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1454,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eef75c4812a9c855c8d99d12c5d64d9c82e201a8eae3bf1027ab41d7f52fe2ae",
+          "operator": "drop_line+reordering+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1710,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0882ffd952fec3c3b05e971b48f291a4c124c587b9413f98c5383f9c71eab500",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fe2836bea97ba64535aefc89106055375cca51ea97e547b1a83188e0c8dc3241",
+          "operator": "drop_line+semantic_rewrite",
+          "quality": 0.6666666666666666,
+          "tokens": 1702,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "904b8ad1b9a4da1e6835e30661fc7b0a9bdc10e7735c8d054e11e0f2b11ef21e",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f6f96b71af4764d59f7d89941dd837c116c85a5ba53d17b491e1fa348dc77972",
+          "operator": "drop_line+example_reduction",
+          "quality": 0.7777777777777778,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "666938957fcdec1778570c48dd235eaabb8b05670cd575d95c8f929cd9703882",
+          "operator": "semantic_rewrite+semantic_rewrite+restructuring",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "478e9a469266d58d5065edd6f02d049787121e9202d3cacef84099e0088bc518",
+          "operator": "semantic_rewrite+restructuring+example_reduction",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4d24462b3d6d088d106caa1560c6637aac135f73de9e124ac1bdabb6f6e498a4",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1682,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3622b104bf6505b4cbb2613e5203af77a4377483734cd68586bd16a6f350b833",
+          "operator": "compression+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1726,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ea0cd615c6e4f5e903822fa61098b8403ae24153503d597483a239ac6ceb6181",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "861e929781866e2ad8aa8718939a2a20143e12d0db1fa9b4ca391b34fc961ec1",
+          "operator": "redundancy_elimination+semantic_rewrite+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1634,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f7c229f3c840407216440587e2a5e17ed10b109cd03888c631b1446838a30765",
+          "operator": "semantic_rewrite+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbfbc9ff73cb3cb6d87ca2b1c0280c75e8581251aca86d43005039a72a01df23",
+          "operator": "semantic_rewrite+reordering+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1850,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6d108bde0e1743d7cd0567768d90584c5ef309bbfe97163140d185268ec4a8a2",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1850,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b27d4144c3281f6458b467adb2e2586bd51f8a9132b3a38b5f58ad549151479f",
+          "operator": "drop_line+semantic_rewrite+compression",
+          "quality": 1.0,
+          "tokens": 1454,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8354a9e9efa4c52447581f72a1ebb4f9761a26a0744fb51f0579c33b22b6a690",
+          "operator": "redundancy_elimination+redundancy_elimination+drop_line",
+          "quality": 1.0,
+          "tokens": 1478,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f2a517e92e1e7ec9e5a436a7071543e7dfac3789b069eb63a07117a44b00822c",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1510,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ebe62032a4fc4924005976942a102c0bcfd8cf3800a1e71982ef63c29fe10cd3",
+          "operator": "redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "efa5e269bc2fc3fff4a742f55aeb2475bbb0aa03c037f3b5ec051a5334a0a226",
+          "operator": "semantic_rewrite+restructuring+compression",
+          "quality": 1.0,
+          "tokens": 1706,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4cbc611cc9410127733a22027ccaa397ee4d9a51847727d2a179b442e6283bab",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "397a78c6280d2d979aad152e6bc7727773995e904641968a488107a778836c3a",
+          "operator": "compression+drop_line+example_reduction",
+          "quality": 1.0,
+          "tokens": 1622,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "780804e7febb54fc9f08451fd03103500f6238d9cb2e8db4ddff97e9b0522c1f",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c85c228cbf3c6371ceaa2ef26596cc6f5475b0be0a54b5b4bdba6f742215e29e",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8ba65b3fa237ebc7bec01d3203be029292e7a49fc31ae95d77371849e9cf6508",
+          "operator": "compression+restructuring+drop_line",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c9251e156e5a3d06d2d6d4e1845de78600c7fa3258748ec660ac2f9dff7a5e06",
+          "operator": "drop_line+drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1442,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3ece0a039e2b47c5eb493ec3978741b5ff6dcdc8cb2a07f6700f22c920b6b1a5",
+          "operator": "compression+compression",
+          "quality": 1.0,
+          "tokens": 1826,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "76a09d8f0cfb38c306b65f78db0754a8ff1b72225e789cceafa91b597981e409",
+          "operator": "semantic_rewrite+reordering+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1714,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "9810b89921b0edbcce2d966ac3664fa213d779064e242eea0c5e29a2c36731c3",
+          "operator": "compression+drop_line+restructuring",
+          "quality": 0.6666666666666666,
+          "tokens": 1642,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "837a031edd836e312f1f314c559e1e35f3cc0603c34920786ad39eb194782543",
+          "operator": "drop_line+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1478,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "40770d2aff7cc80079a0d1028b435476c90814cd830a5f9296b0b9498d619731",
+          "operator": "redundancy_elimination+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1534,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5ea44804f257c210e83583638a734900742412a14d6f508104ffe9eacb530110",
+          "operator": "drop_line+redundancy_elimination+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1482,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "61ee043c2564d883096b49dd9d136510c4d7de90dbf753dd522a3f2520865394",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "092908a33c081fe5461a43b76ef48988de01fc626a059019177248b215b0567e",
+          "operator": "reordering+semantic_rewrite+drop_line",
+          "quality": 1.0,
+          "tokens": 1646,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "539322514ed4ab9281c10724557dde6ddd00575494a4357100371ad7335be85a",
+          "operator": "semantic_rewrite+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1750,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4b6147b18bd98ae09d873b75bc179bb136e900833bc7c78a7995a5f1eee233ab",
+          "operator": "compression+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1814,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "625f148cccf99cf90e0ab0a8e2ec8f1a900bf08e23ef9a7f8cea7d53cb00b1f1",
+          "operator": "redundancy_elimination+compression",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "42c7698f0a7852c5c6e64b2faa59a6f948c5a20dc6a55c9444cb67cf571a141f",
+          "operator": "redundancy_elimination+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1558,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "41ea577b7ed6ef606bea99c4da8a8b2df797c7f57e0b7317f465213f8b4954a8",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20b9174dd603a89554526c2d50064eb7db0656b942b429775dfaf48733f4ccd3",
+          "operator": "redundancy_elimination+reordering",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a557d4ebd130e681387ecd3f6d364a66e793ec1a7b3764ec269e9f9381f3d579",
+          "operator": "redundancy_elimination+reordering+compression",
+          "quality": 1.0,
+          "tokens": 1634,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9d39387e027a99605cffecb9d07520d95c59b4768b53997bea02ad2dd21bc624",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7adc2ced571c532de800bf3de658e699d10265479496ba9bcef99a863b9f9796",
+          "operator": "reordering+compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a0bfea732640d8eeee1e7fe93e9a450fbd47fef34f26e7e9001e350aae78d272",
+          "operator": "semantic_rewrite+compression",
+          "quality": 1.0,
+          "tokens": 1790,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d8b69293178b76d62f692be098ce342a2bd145078aab3858c905fe3ee454a17c",
+          "operator": "compression+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1598,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2f3fb84e631b73afd053c15a7b8b22b8e3c366a59362aab376fddb0a0197f535",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1466,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a006d29e5982c85aefa494c1174895c3fe37ddf453b55bf87cfc9776ead66965",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3db1f770c9445b68a2c159ffd2b6b027fd4d18f48c1c67f76e4daffae488cb96",
+          "operator": "drop_line+semantic_rewrite+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1454,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b5a59572ad226b276784cd48f0b3ac0d98eef6b5a6360c7a0f7ec6022d1841bc",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1730,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bf5f3026a352c9eb6abbec1e6cf7f044d077d1dc044c6fe88795c7c12745f252",
+          "operator": "drop_line+redundancy_elimination+semantic_rewrite",
+          "quality": 0.7777777777777778,
+          "tokens": 1498,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "6b1166e6658714d2ce34f79e8f9800208fe81eee523b5413dc780fee1591f5cd",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0438e2d710685debbc1f39dd31624c65985ccebe381cec2e6bc6fd59b036dec4",
+          "operator": "example_reduction+compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1790,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7c81e18ea5f4d9097d71848f0505ca91804e4ef9c19deac23e948fba96dd708d",
+          "operator": "semantic_rewrite+compression+reordering",
+          "quality": 1.0,
+          "tokens": 1658,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "94c158b6b391232c628807708db534a65ab62f98e7e5a63d24ee6b34492b5221",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1710,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "b2c91c5959efde5f3c91483f974f49f10aefa8722ed508f32162af416216c216",
+          "operator": "reordering+drop_line+compression",
+          "quality": 0.6666666666666666,
+          "tokens": 1666,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "a68040f64744756b8163f93253db51e180e35f9dd3204f72d5611a5dc610772d",
+          "operator": "semantic_rewrite+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1750,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "99bc4e65443cd526c6412ac05d326d7219932fb5402a646e0640877d47a782b5",
+          "operator": "drop_line+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1550,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "46a5923ceb5d505803048ca7ca6f2d59cdbe8abbf8d81ac7328087c401c3e732",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1522,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "045697b51d07b92a0ba3ae7f4408b92efe454a5a545dc913335c8e369584fed3",
+          "operator": "drop_line+restructuring+reordering",
+          "quality": 0.6666666666666666,
+          "tokens": 1738,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ac06f7304117ad27b46460f599979380c2015cb514e3ef18023c6aa1ba6e83a7",
+          "operator": "drop_line+compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1394,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.6135063450000011,
+      "wall_time_s": 0.6136018079996575,
+      "tracemalloc_peak_bytes": 2020885,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "system_prompt": "[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\"."
+      },
+      "dev": {
+        "input_tokens": 578,
+        "output_tokens": 36,
+        "total_tokens": 614,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 6.5e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 51.166666666666664,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 445,
+        "output_tokens": 27,
+        "total_tokens": 472,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 4.99e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 52.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 72545,
+        "output_tokens": 2163,
+        "total_tokens": 74708,
+        "model_calls": 753,
+        "tool_calls": 0,
+        "steps": 753,
+        "cost_usd": 0.0076871000000000005,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 70262,
+        "output_tokens": 2100,
+        "total_tokens": 72362,
+        "model_calls": 732,
+        "tool_calls": 0,
+        "steps": 732,
+        "cost_usd": 0.0074462,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "d127d722950c10af062a14ddd53b2d9657cee9b9dbd72144835c8b5a1601eed2",
+          "operator": "drop_line+drop_line+reordering",
+          "quality": 0.4444444444444444,
+          "tokens": 1626,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4ffadd123720600f6025e7db0ece72d3f75fa15073ba83a6ecf263a84997d129",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1454,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "eef75c4812a9c855c8d99d12c5d64d9c82e201a8eae3bf1027ab41d7f52fe2ae",
+          "operator": "drop_line+reordering+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1710,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0882ffd952fec3c3b05e971b48f291a4c124c587b9413f98c5383f9c71eab500",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fe2836bea97ba64535aefc89106055375cca51ea97e547b1a83188e0c8dc3241",
+          "operator": "drop_line+semantic_rewrite",
+          "quality": 0.6666666666666666,
+          "tokens": 1702,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "904b8ad1b9a4da1e6835e30661fc7b0a9bdc10e7735c8d054e11e0f2b11ef21e",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f6f96b71af4764d59f7d89941dd837c116c85a5ba53d17b491e1fa348dc77972",
+          "operator": "drop_line+example_reduction",
+          "quality": 0.7777777777777778,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "235076c574695d4c1c3b1ccbb8ef4788087af6384a474684b3e7f1817f7dd59b",
+          "operator": "semantic_rewrite",
+          "quality": 0.6666666666666666,
+          "tokens": 1630,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "383af3b35e661088d563ad407e81d6ada3fa5502b1c876eb816662b91752290f",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1814,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "007131a072119eaa932f37bc2b35187850a36eb2d865e4906200fce51e5ef061",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2dd3ad5d33b58fa847306e2369c888d5d221d98a371e589de017a8f0809dc845",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1738,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "fc0a50c54287179db3eead69c3ee34b7b7f4fe78bb2042635d1b26ecb5612955",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1622,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "adbc764ace5aadcea09af0fc2ff33e24e29c96936ccbfc9f17af0b3db2327e81",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2610687bf00535444b2bd7bb3b778276f50966e00d8fb792f0858b310db3883f",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1430,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b77406b58f950882605825b65d6c904fc2ab38936c3f2014277cd2af5d5a39ba",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1718,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e113a81b34cf370812b0731fea2e615d638ad1c0d294d3b60c471748b29cde66",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1202,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b2cee9bc20ff9d20a7a41ec652c0f1060a1dc5ebc763e43e17a3ec3306c8de80",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2030,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2b01bb4795bf17bffe580f7eba3e743b1f48c9f012fdfebc5065e0b51cd7ed45",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1358,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "578e8ea1ca3a27f68e53e13b645f54ff9137ceee7f6f49f8ba77fa356375fce0",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1406,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c3cd5969e71d1ba8882f19211fb6874353b41c7ff05256ac763a74758d145186",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1202,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e66cee23ae6fd4a353a20e17e49606ff504b4069e5125599f3df11a674bfd0bf",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1318,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5ba67789dce780f7ad405c5173597341e46931602fe2b7fae826f6b811b435fb",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1346,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a17c7e6456ba2a1739166ef47260fde29b6e41907d6d143eed35121af647ee50",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1190,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f224f7299f1015005aa8f79595273cdc7d93bf3e93c4e6521af507f6a2560a3d",
+          "operator": "redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bf479ae9420904e46ece62217f7b0fb8172494f15084d88b87ba6df7ce82a0e5",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1090,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "6048548e28ca3f855444504e8508f1f15186ee2ed3418d1940e6a5bf64430572",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1078,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "babd4222cae4a49f7ff4e541e040c21c1d3e4888095b6cff0a74c54053ae5503",
+          "operator": "crossover+drop_line",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cf4bb93545a309e322650178c17343083c6daad6e5e84c218095260e1ad48ccb",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1078,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "42a55581093a3cc5984628a034a1b8639abfb09aae52578467502d0844082fe5",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1246,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "6463d4865fc2ee7781ea1bfe6a1ce497b609119812772a9b965dd1f4bcf1d94f",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1010,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c7ab144c5daeb923fd0e0fd1b5fdf8fd5c0f0fcb6fd0891105ffb373eab0cea9",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1010,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4ce2b7e3922c8d035ea9ee95cf3907937d36c6a8eadd6bddda3c3f2622ca0a64",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 886,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "737ab9f2550210d3b26b7eedae49df949a31d3888a772735342f3f3104e9507c",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7babddb547b7ffa8739a7526006de08936faba425ec9e7f988fe787459f9281b",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 926,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "28ea2a1cedef6c49ebb668d9f5f862c4953d6fcd7ccfb91f55731f3e81659b1f",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1202,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20245dd22a45c887c0cbfb37b19ea75cafce05e269798e0f227e14f4c624672c",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1010,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ec8b7aaf18d5c95302e2e4402e71737f80f609d5af9bc5754378afc84b0208b0",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1090,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f95fd70033e2ffde96d339c203cee240c3f5982159f09db022643b56f5054ba0",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 938,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "260498acf0d0db364960d2b9f568e1b269cbbed678cd7006d3ed1e1ce1981c03",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "25e026124de465629958c0db104fca07170564c94a5aacf6c21501df01095629",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 814,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "267c5e22a4c88295916a4b2908bd4cc8b59d50308d90a15fb575b6abb32b39c3",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 898,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0078f66d69dd31661ab1500bc0d3f8c69c7322e6b16fb43699212b4374c81707",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bdddec5a5d589dff6d8c9d260d427eab6091ad8cabacd969788dc87dc41e918c",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 926,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "652e8aa0a795fdb3a6e8ce47205f5db5b0395fc55bf77125d9915654c25db2fa",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 926,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3fb6750ead2ca532598bb9375b7c18ec78aeb95b31528ba39c84acba7bb958dd",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "06af8f58c890075b8e01904b7e56efc8677a2d852bda8496896b439a0a1769fd",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 926,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8ac079fa4ebd29db2fd87104894141de7ebdf75d516322e8c7e97560dc5ebee6",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 842,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "689a35275e8f39047e97f6d3da6d286f3fc28eec4c24a571a1f77e5db150d847",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1118,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9b48e09f511533da4bcb85e83f38e3b2472b8fdfe9c0de767e5ee006f2881d13",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 878,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "aba5736eb071e0d1c33d80884a3b319edcf462256cf7155808675410bda119d5",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 706,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "8f4f18f3c2b33f926e17bba02a07548e3f31721cdec547627d5b844adad69aa4",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 842,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a757ff323a6f6589fd788fed8af9d70d7c1f1842f8df8eea281938007954b7af",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1034,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8724d8bdf9d03d4f4a7d86121473e0a05539bdf66b1c3dc9d492cfbd27aacd3b",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 734,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4b172d8f2c9cb06781f633ee791e7ee95666dc3a5b0ab7229023b8dcf72d47c9",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 790,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "b6adb63c65e558e0a91fca49ea85b8968cad2e07c308d7a65337994d481a4f22",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 814,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4383fb2511c893fcde12de9407fcb2dd8a53dada316d29776560fdac603bb2f3",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 730,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "78a2a88af2ac5ec7b08cdf65176f5074dc35d420cdff8a776a8689082ffafcaf",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 730,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f7a21097ae301ad9ce17dbba9de642ad9fbf92b4c1cf9ef00f27695c16355bf7",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 922,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "50e75f28559ab4dd42b587b60d73773a65fc8e2bacc44d1e583ff5c40565ec14",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 730,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "3b1b7fac214a45bb31c6bb1b5409dac017a3e580dd64c4da2969c167362f1b5f",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 614,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3b59bac9216988b51bc128708516d08aabe1bd13815ace383fbee977970e4535",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 686,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.4456920120000003,
+      "wall_time_s": 0.4457723449995683,
+      "tracemalloc_peak_bytes": 2121376,
+      "process_peak_rss_bytes": 38555648,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "baseline",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1838,
+        "output_tokens": 36,
+        "total_tokens": 1874,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.000191,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 156.16666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1390,
+        "output_tokens": 27,
+        "total_tokens": 1417,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.00014439999999999999,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 157.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 3228,
+        "output_tokens": 63,
+        "total_tokens": 3291,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0003354,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.011458193999999366,
+      "wall_time_s": 0.011459665000074892,
+      "tracemalloc_peak_bytes": 63148,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\ncareful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1442,
+        "output_tokens": 36,
+        "total_tokens": 1478,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0001514,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 123.16666666666667,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1093,
+        "output_tokens": 27,
+        "total_tokens": 1120,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.00011470000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 124.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 2535,
+        "output_tokens": 63,
+        "total_tokens": 2598,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0002661,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.011294769999999232,
+      "wall_time_s": 0.011296116001176415,
+      "tracemalloc_peak_bytes": 62752,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 60,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1190,
+        "output_tokens": 36,
+        "total_tokens": 1226,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0001262,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 102.16666666666667,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 904,
+        "output_tokens": 27,
+        "total_tokens": 931,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 9.580000000000001e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 103.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 101526,
+        "output_tokens": 2159,
+        "total_tokens": 103685,
+        "model_calls": 741,
+        "tool_calls": 0,
+        "steps": 741,
+        "cost_usd": 0.0105844,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 98784,
+        "output_tokens": 2096,
+        "total_tokens": 100880,
+        "model_calls": 720,
+        "tool_calls": 0,
+        "steps": 720,
+        "cost_usd": 0.0102976,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "cfb86f06bb05dd5742e8dd13c186d54eb1993821db023fc070fce58c2b7651ec",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1738,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "879850ccf38029ccb574615e8c63924fb69e82bd3bc5ab709abefeb9b32acd45",
+          "operator": "compression+restructuring",
+          "quality": 1.0,
+          "tokens": 1838,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4d8d4b0be32fe9ffd92b4d894dc48c42148683cc4929bd56bd89af11f502bf46",
+          "operator": "semantic_rewrite+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1466,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dc9a973e7d74f288749cf12fc043b87e338aa5f78e804e600211121264db4f45",
+          "operator": "semantic_rewrite+example_reduction+drop_line",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "489448ca92ff46c4af07d55576912e4b248b878e0fdea7e3a2dde5b5295a27e3",
+          "operator": "restructuring+semantic_rewrite+drop_line",
+          "quality": 1.0,
+          "tokens": 1646,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "46a5923ceb5d505803048ca7ca6f2d59cdbe8abbf8d81ac7328087c401c3e732",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1522,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "67b91b972fd49ede1fdbf6ee186c0a9ab529311213821ae6db1dac4517432018",
+          "operator": "redundancy_elimination+semantic_rewrite+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1598,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b1d9d150aa4aa98ccb083dac860c6ddfb0b526f008e550d4977a38a088e00d60",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1730,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cc87917f347ea8df2031d82f96504e3ffc9995238f057c8f72e6b4a945c91065",
+          "operator": "compression+drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b7c65c152b0d4b7a467f4240aff5012df3e0f8ca9b768e95f71a45f17ec6ee75",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4cbc611cc9410127733a22027ccaa397ee4d9a51847727d2a179b442e6283bab",
+          "operator": "drop_line+example_reduction",
+          "quality": 0.6666666666666666,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "04660323174a42480d009ca1ef81bec8b7e4c3f81096834a3a56df10c3aef3fa",
+          "operator": "example_reduction+compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f6644cb1f68cac2872b156e12b76d754333a2536d3ee551db756c734fdf79303",
+          "operator": "drop_line+reordering",
+          "quality": 1.0,
+          "tokens": 1682,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ebe62032a4fc4924005976942a102c0bcfd8cf3800a1e71982ef63c29fe10cd3",
+          "operator": "redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "40770d2aff7cc80079a0d1028b435476c90814cd830a5f9296b0b9498d619731",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1534,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "59b677e7a09b03afd699f4d5f6a9da09a30df707c0ada49b95b4d303e5ecdf56",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1686,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c99c554f105ffee9206ad3aef384f958c5ccf82e07da5cfb9c1ec250fb2265af",
+          "operator": "redundancy_elimination+reordering+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1558,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "3eceb49befa967901fec94c51092fd6276c1b84294ac438ccb73e762931e7fcd",
+          "operator": "reordering+compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9afa3414fd36e2829e4ce1ef3a2b1c13d33c7c27f569a161bc3c0eee9a3947f5",
+          "operator": "redundancy_elimination+compression",
+          "quality": 1.0,
+          "tokens": 1658,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "61ee043c2564d883096b49dd9d136510c4d7de90dbf753dd522a3f2520865394",
+          "operator": "compression+example_reduction+restructuring",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8729a12b8b2127bc223ae780eb8284484b10e68789cb2fc45519f500c73f2f74",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1826,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3a11c420f7a8a08fb05dc23caa07381421de6dd7568e8ac31aae29148325f44c",
+          "operator": "semantic_rewrite+drop_line",
+          "quality": 1.0,
+          "tokens": 1802,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3ece0a039e2b47c5eb493ec3978741b5ff6dcdc8cb2a07f6700f22c920b6b1a5",
+          "operator": "compression+compression",
+          "quality": 1.0,
+          "tokens": 1826,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c2d9222b953fc205bb6246d74411856b5d9ab2bbe2dac37dab3123bd3c2dc6f3",
+          "operator": "semantic_rewrite+example_reduction+compression",
+          "quality": 1.0,
+          "tokens": 1718,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2951647f39433b1e8ef03759311c9a53cd3003915a0aff24dcf1f2f5d5ff0ce7",
+          "operator": "reordering+compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f216f2a859d9d5b8e4dbdf9a531fae83997c800b45988178da43db4abe96b74f",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1826,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0ad58f8146fe264366b7d73ddecc4addff0c029bf91f23735ddf037713a1a925",
+          "operator": "drop_line+example_reduction+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1546,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "7468928e3d3464a00a0e5ea5375873e1f4471ff330e49e9463165fa7ea4e6559",
+          "operator": "semantic_rewrite+compression+compression",
+          "quality": 1.0,
+          "tokens": 1610,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "014d2a67ed7fbb33dd0688999d86bd1ec8c735857ac7a60df502ba7fe95e8e88",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1622,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fcb5efed25290883ce631c524dae26fbf50e2902581374a73cfdc1365401d91b",
+          "operator": "redundancy_elimination+compression+restructuring",
+          "quality": 1.0,
+          "tokens": 1526,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "77e519148e9272d9afe7889fd7005d420afdda159f646d81fd1c15b08bfd02c1",
+          "operator": "drop_line+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1226,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a006d29e5982c85aefa494c1174895c3fe37ddf453b55bf87cfc9776ead66965",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91143742ded7bd01285fbdf014701bb05fed31e02f01bc157e943676f2f412ad",
+          "operator": "drop_line+compression+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1562,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "013172f34210730fd01336b9cd0dfc4e545abdd87bcf19b4b18f43c0a528b52c",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1730,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4d24462b3d6d088d106caa1560c6637aac135f73de9e124ac1bdabb6f6e498a4",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1682,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a030f336e5993d022bb26ac092bcfec43037f536c7c506a6a95f98b9755b513d",
+          "operator": "restructuring+drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1514,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4470c8b4de866e8dea73f077bb91ce9a3ebf971895eb0d1d1c9256bb4c2c10d0",
+          "operator": "semantic_rewrite+drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1510,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f03f8fc3befb8aa7167044b1564c9df673a9f9c1005d72ccf70b37f6aed950b7",
+          "operator": "drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1562,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "24092f5c914156ee8096fcaeb54529e50e14255e53fb793d775e691f909f8b5a",
+          "operator": "example_reduction+compression+reordering",
+          "quality": 1.0,
+          "tokens": 1838,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e1dffea5d2250a02ca3bd12e9d43de402abc68ede3f06497626cc9990fbdd447",
+          "operator": "compression+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1618,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "6d108bde0e1743d7cd0567768d90584c5ef309bbfe97163140d185268ec4a8a2",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1850,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3db0740cacf09990adef8635a02217df43f0c4186189766087f5ddeb34ee7e5c",
+          "operator": "drop_line+compression+semantic_rewrite",
+          "quality": 0.6666666666666666,
+          "tokens": 1690,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "bdf14fe8e70c36be986823509bedf3e99c8669f11d4a4f81f22c9ee88db93c9f",
+          "operator": "semantic_rewrite+semantic_rewrite+compression",
+          "quality": 1.0,
+          "tokens": 1802,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f6f96b71af4764d59f7d89941dd837c116c85a5ba53d17b491e1fa348dc77972",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0438e2d710685debbc1f39dd31624c65985ccebe381cec2e6bc6fd59b036dec4",
+          "operator": "drop_line+compression+example_reduction",
+          "quality": 1.0,
+          "tokens": 1790,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "41ea577b7ed6ef606bea99c4da8a8b2df797c7f57e0b7317f465213f8b4954a8",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "625f148cccf99cf90e0ab0a8e2ec8f1a900bf08e23ef9a7f8cea7d53cb00b1f1",
+          "operator": "redundancy_elimination+restructuring+compression",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "50f48f4d0fad86d3299f67945adb6fdca05c99728fd3a0faa1e57e7bbc144c22",
+          "operator": "drop_line+compression+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1614,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "478e9a469266d58d5065edd6f02d049787121e9202d3cacef84099e0088bc518",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fee699100db21e10ddca97d688a2d5942f15bb4815f92087fa2df0c06f0b6697",
+          "operator": "semantic_rewrite+example_reduction+drop_line",
+          "quality": 1.0,
+          "tokens": 1610,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e80e89ba3c4184f38212292addddc8849bd0872cf243fdae1e829be56ecc7af5",
+          "operator": "reordering+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5d90932708da372349e8d3a1d941ab81c64e08771598f51d0d2638868d211d6b",
+          "operator": "drop_line+compression",
+          "quality": 0.6666666666666666,
+          "tokens": 1750,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "b5a59572ad226b276784cd48f0b3ac0d98eef6b5a6360c7a0f7ec6022d1841bc",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1730,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "829f941e49cbf0552cf12afd48c95c5508bf3b7071ad1df1f07db5b25ba4621c",
+          "operator": "drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1490,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dd4a19a04287cd7249104f95ed8c7e66b3cd0e16f94ce0f9f5bd1447803ed1f3",
+          "operator": "drop_line+semantic_rewrite",
+          "quality": 0.6666666666666666,
+          "tokens": 1726,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ee0987cb3cbb9f968bbc9fbc6d2d52c8680f84fc25425a12ff5a7e79c34cdfd4",
+          "operator": "restructuring+drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1586,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4d35dd42fb6393c3ce0c67a286f6b224e2e99b5ce7f861bde5a7339a332871cb",
+          "operator": "compression+drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1514,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "56aabacba7e1299547d5eaf7346a0caf2c3770c94995b1a0872569a747516d26",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "08daa3598c0399e4b9735a73fec1874c1a55023dcf295c5f3b62939010d3a2a9",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c41f17b5e6b22571950d99eece8894dc7c17a77f1d556f83c2096ca9a60582b6",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.4797265949999989,
+      "wall_time_s": 0.47976516900052957,
+      "tracemalloc_peak_bytes": 1992013,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 60,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "system_prompt": "[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\"."
+      },
+      "dev": {
+        "input_tokens": 530,
+        "output_tokens": 36,
+        "total_tokens": 566,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 6.02e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 47.166666666666664,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 409,
+        "output_tokens": 27,
+        "total_tokens": 436,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 4.63e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 48.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 63531,
+        "output_tokens": 2135,
+        "total_tokens": 65666,
+        "model_calls": 741,
+        "tool_calls": 0,
+        "steps": 741,
+        "cost_usd": 0.0067801,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 61284,
+        "output_tokens": 2072,
+        "total_tokens": 63356,
+        "model_calls": 720,
+        "tool_calls": 0,
+        "steps": 720,
+        "cost_usd": 0.0065428000000000005,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "cfb86f06bb05dd5742e8dd13c186d54eb1993821db023fc070fce58c2b7651ec",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1738,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "879850ccf38029ccb574615e8c63924fb69e82bd3bc5ab709abefeb9b32acd45",
+          "operator": "compression+restructuring",
+          "quality": 1.0,
+          "tokens": 1838,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4d8d4b0be32fe9ffd92b4d894dc48c42148683cc4929bd56bd89af11f502bf46",
+          "operator": "semantic_rewrite+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 1466,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dc9a973e7d74f288749cf12fc043b87e338aa5f78e804e600211121264db4f45",
+          "operator": "semantic_rewrite+example_reduction+drop_line",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "489448ca92ff46c4af07d55576912e4b248b878e0fdea7e3a2dde5b5295a27e3",
+          "operator": "restructuring+semantic_rewrite+drop_line",
+          "quality": 1.0,
+          "tokens": 1646,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "46a5923ceb5d505803048ca7ca6f2d59cdbe8abbf8d81ac7328087c401c3e732",
+          "operator": "drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1522,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "67b91b972fd49ede1fdbf6ee186c0a9ab529311213821ae6db1dac4517432018",
+          "operator": "redundancy_elimination+semantic_rewrite+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1598,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "04bef1a33c89fe3e95c0d0469a2027bc014f0f28453a4f0be4e8b1c36cceef8f",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4e5d8b682b7b48e7f0aa1303fd6a2a538db252f6987dda1b67ebdb799c57b797",
+          "operator": "crossover+reordering",
+          "quality": 1.0,
+          "tokens": 1598,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c34f84c01a868845e5a47da3192dbe2b8dcf4170ac543adcc5ddf4481c87089f",
+          "operator": "crossover+reordering",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "801c75684c74405df04a8fecc660568b0a8223b4b7f6d3061f863ca04b682fab",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1370,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cf7dfd5ee5755c8814487dfdabe2cee1fe2e561ea9789355fafe13bb486187a2",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1534,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5b1c0559a5d82fe0f3c114e32c34756941389f5b8f6e1f620ec644a57d6fa8ee",
+          "operator": "crossover+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1558,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "68f5d45b6c80442e42878d3b94bf40bfaa9d1a4c6ee317ba207c81153b75109a",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1306,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5c8cb7d9fe341481b657ed3db6f57bbaabde327184fa9e86b94b8f9d2809739d",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4f21e9f1ed41b022004ea508032474449e02e1dcfdb8e9fa5cbf3ba2708e6010",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1418,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5befa500f0fe6a47c790520fa0a5edfa44c480f0d7f6cb5f3157680aaee84f82",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1282,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "7bf6e515b6f5d3b10c0cbf92d4b096872d5e7b928c342cb459d5b68210f9c5d8",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1334,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c3cd5969e71d1ba8882f19211fb6874353b41c7ff05256ac763a74758d145186",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1202,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "114386eaa8e4275ed80b6d4ee6e6aea805f76117fb28886024bf2c000f2f7753",
+          "operator": "crossover+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1106,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fabde27d79582c96b44256dc4b45b2c19ccf29c21a57e36e5980684402f6224c",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1154,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2beb1d18c6eb9274940c834a6edc50a59192c8f2a52ae800085a03f94f818e13",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1322,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0a73ee22c65adcb0b89af9bc388c4a943d7f71a4459a489186f090660648591e",
+          "operator": "crossover+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1298,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e6e31e80b88e9b6301913d9b013d2cebe880c3355582cc5a96151930212c1ea1",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1190,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a565a81d3f44c0631f6090f0511d624fb4046b9d3c58d70f7eb7608a6ebc5e31",
+          "operator": "crossover+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1370,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4bc078e6ddd5da796347a7f89a5a36810becc1307c48973168892a992c21fee0",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 986,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5b1e64de9023b8dc378d7a347be740b3c6455f4a2c9bfa6b7cfa13ac655d2207",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 950,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4e02200b95cb8961edeff2a8fd1dfa0ffcf55e9d6491aaf8fc130dc2d3457cc9",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1298,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "697f6650437ab4ca7ffabfac7e83955a8700fffe5cfe476e4252fc072df4a818",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e41249832e3b5c170cd65fd0b0400fb35d206f3678071e664b6e7f336900565a",
+          "operator": "crossover+compression",
+          "quality": 1.0,
+          "tokens": 1010,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2039ed1dffa80029f6644f3e30d9efd7768be4fc2eb91792c6bc5fe49f131ee1",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 994,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "705d593be6f211e2169aa4e808e88f1cb585dbb720c11af9a1e2204d9bb3130f",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 898,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "fdfbf60baba19aae707af2770a907ee96e27239d1f594a88f0d3bff8eed08e6d",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 874,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0b4ad2c06dd95594ad148d32eaa6b3e9eede8c4023bb5ae07cace7d614aa807b",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1094,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f8380b8ffc9d70b4d5d856017de17b1d57d542028f14b2fbe4f09ebdfa51c00a",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 950,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "96cb248e5fea6ab5151ec94046b1937de84451aab232410610422b5a5c3fd41f",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 806,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "44c7c85255af3a9b41b40224db8f5a9a471b326d8a7733e1474b696c6a9b5175",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a61effecceb89aae76389659b644f45c05916947d06bc53e94d772a54cce6ea9",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 794,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "19082aac6b669252ce80e29ce7eb3f2b8cca8f921a21ab3394a589a2065c16ce",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 950,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "af2aacc088d2dfc6c1611552ac96a392f120aabefd050a48986a133c22bed12b",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 902,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5d09b5ec628c3bd85a51e84b70c481f4facb61b3a045cfa55f62b7526c18bf87",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 878,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e58e1e26bc67fd52588042bb473cc3648f6af575fc6a66cd189eade0497802c1",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 926,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "67c9c05fda7a5110698b42c432a30bd5911eac435f520fce7cd3f91e6c91710a",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 734,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "16c64e197df3ad64ffe62bbcbac7ced9df7a9bd9cf0e8acc2d3629f385a22bb5",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 890,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3b1b7fac214a45bb31c6bb1b5409dac017a3e580dd64c4da2969c167362f1b5f",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 614,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c5d8620ba0350ba0e892f66edab864eff78079248bb7e3a346622900a70ac303",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 622,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4475a7433705c35abc192350881731dbf7b82375493aae6a399041aba8edd88d",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 830,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8fce66c55f8c17271b5d7633bdb124a5ebcfd3a9e1d859a9c70dec0d10cd8684",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 814,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e6a460a3de1bbeaf98c1bec774c0f43ba50f5ff8062f6a0d76a4c69ec76afa97",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 598,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c618229e106284e7a86eeceb34aa833b80bd96cd95e4e260807903027ad9ca51",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 658,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f99fbe74f8d5452cff888bd591cd4f539082cab2bfaaf15d1dbad5892210b209",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 686,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "68a0deb7a09c3ef6dc3bbf602ec57715a11ae67ee05fb040444d724570b81cc3",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 502,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e0121b8d2e34b1167645a1b9e715a1fc190c6a4317612969ead591e8a3182523",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 746,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a35646b32c278f71435760aef3764a3cff15767a3aa86a4f647e62060be3a4c6",
+          "operator": "crossover+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 502,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "a7e4d069b8e705e2a2ba328ec2b435121fe484150fe1bac83532f7bc676d1635",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 566,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bdada95d70ed4db6202333d14f4eb063fcec17c85814d85260a3c58eb5eb43cb",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 450,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "564af1ae9678792f93a685fb98707300272bc1fe74d6a2ffdff1e5b772539ab0",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 478,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5df5804d4aec546c758d438fec0dd439a23492bbe5f4e7c8764d5f1e6ba6400d",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 450,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "3b17bf8df36a0c754aae9c6e90264a9a25c38f7a81dca52b04223b2f0d8b485e",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 570,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "487a3ebbe9eadabcf9d7f5ad5e8aebbcd0f08205de47439fb262f17e488261d2",
+          "operator": "crossover+reordering",
+          "quality": 1.0,
+          "tokens": 566,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.401259099999999,
+      "wall_time_s": 0.40132698900015384,
+      "tracemalloc_peak_bytes": 2080956,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "baseline",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1838,
+        "output_tokens": 36,
+        "total_tokens": 1874,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.000191,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 156.16666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1390,
+        "output_tokens": 27,
+        "total_tokens": 1417,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.00014439999999999999,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 157.44444444444446,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 3228,
+        "output_tokens": 63,
+        "total_tokens": 3291,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0003354,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.011437023000000934,
+      "wall_time_s": 0.011438462001024163,
+      "tracemalloc_peak_bytes": 63148,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\ncareful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1442,
+        "output_tokens": 36,
+        "total_tokens": 1478,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0001514,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 123.16666666666667,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1093,
+        "output_tokens": 27,
+        "total_tokens": 1120,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.00011470000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 124.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 2535,
+        "output_tokens": 63,
+        "total_tokens": 2598,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0002661,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.011306412999999793,
+      "wall_time_s": 0.011307650000162539,
+      "tracemalloc_peak_bytes": 62752,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\n[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\ncareful reading matters when selecting the appropriate response for the current message.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 1334,
+        "output_tokens": 36,
+        "total_tokens": 1370,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0001406,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 114.16666666666667,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1012,
+        "output_tokens": 27,
+        "total_tokens": 1039,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.0001066,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 115.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 104228,
+        "output_tokens": 2203,
+        "total_tokens": 106431,
+        "model_calls": 753,
+        "tool_calls": 0,
+        "steps": 753,
+        "cost_usd": 0.0108634,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 101378,
+        "output_tokens": 2140,
+        "total_tokens": 103518,
+        "model_calls": 732,
+        "tool_calls": 0,
+        "steps": 732,
+        "cost_usd": 0.0105658,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "7a32b98da0479e1daa0f8c7b2c6119a22b09276fb34a64abed1a83d9bb90ff9a",
+          "operator": "compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1610,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dc9a973e7d74f288749cf12fc043b87e338aa5f78e804e600211121264db4f45",
+          "operator": "semantic_rewrite+drop_line+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4365e19d14ff2de30061bd32e81a8a6b7cf1c9ba2a696323cfd877f1906e911d",
+          "operator": "semantic_rewrite+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1750,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "deab824e92486b1620602f4244663ce85282a41258342a0725729f65bfe6e2a3",
+          "operator": "drop_line+drop_line+reordering",
+          "quality": 1.0,
+          "tokens": 1490,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ebe62032a4fc4924005976942a102c0bcfd8cf3800a1e71982ef63c29fe10cd3",
+          "operator": "restructuring+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "81ca6edfe1b9a82fc52df5f7c259e80d0c7921b145374864405b8a4c6bd6fd0d",
+          "operator": "drop_line+compression+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3cd3b9f6497046bc4c820e48d507607d8519950a96edd9599e630d79f199ea50",
+          "operator": "reordering+restructuring+compression",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "04660323174a42480d009ca1ef81bec8b7e4c3f81096834a3a56df10c3aef3fa",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "91872c07db7553b252206d39449133d5c1e39c684b3418ae7d5d79c5901d79a6",
+          "operator": "reordering+redundancy_elimination+compression",
+          "quality": 1.0,
+          "tokens": 1658,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "61ee043c2564d883096b49dd9d136510c4d7de90dbf753dd522a3f2520865394",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dce8a5e80e08354d54e50a4f8cf34da5b4838521e31d7c76e967ac5a7576daa0",
+          "operator": "semantic_rewrite+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1742,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dd4a19a04287cd7249104f95ed8c7e66b3cd0e16f94ce0f9f5bd1447803ed1f3",
+          "operator": "semantic_rewrite+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1726,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5f611543a7c470994782dbcf18d02b6f1f41531aeaa951b3b70111a18683918a",
+          "operator": "drop_line+compression+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1402,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "13a192b8a1a1932471298359db83b1b621a814c55d003877fd77c9175a0c2844",
+          "operator": "compression+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1706,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "62da74f3ed4d27018dacced7efcf3aab9fbe0a6faa4c3c8562b818ab74908f1a",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1802,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "741fdd8f166be2111d0014297d69092e99ef43e9be7d352caeebc4ba025f948c",
+          "operator": "reordering+compression",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "29ef2eb6f169ddba5432d71585dc54472c3f3cf04c8a40c4fc27d8a2ac69cc4a",
+          "operator": "compression+compression",
+          "quality": 1.0,
+          "tokens": 1766,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4cbc611cc9410127733a22027ccaa397ee4d9a51847727d2a179b442e6283bab",
+          "operator": "drop_line+restructuring",
+          "quality": 0.6666666666666666,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0fa9c110e1e7a29ed2791a02a125dea3af4b54c2643e2d30cf946f70421b8974",
+          "operator": "compression+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1718,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7ae3f3afb253b727aa1e420932105c9e642650a30c87113ea5928587e4edb528",
+          "operator": "compression+drop_line+example_reduction",
+          "quality": 1.0,
+          "tokens": 1586,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "79dff3c100c475d1da90e2c0bff8ea982c2e5b0a8e67d2912943e27193435652",
+          "operator": "restructuring+drop_line+example_reduction",
+          "quality": 1.0,
+          "tokens": 1658,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f6f96b71af4764d59f7d89941dd837c116c85a5ba53d17b491e1fa348dc77972",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "646a9f04c6c983fe0a4190f2ba5685f9645f3b8d20fa62d0c1c49b69af925fd0",
+          "operator": "drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1526,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a822289da3d7957a012bbbc3da652470978ee207494001968a57d35042ced262",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4626885ffe4dab4f83a83a955d5188b20bf51248405d06db0e15977f37a53df1",
+          "operator": "compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1586,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b8a88f5c1d327044220aca60d956e9a37de15dd6162096bd400e6d59a6b7b56c",
+          "operator": "reordering+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1802,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "225d3f9e96d90c15013b47d53d6e74f014e002f2dd2a1dbdf8afc8278763a218",
+          "operator": "drop_line+compression+compression",
+          "quality": 0.6666666666666666,
+          "tokens": 1654,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "611afd62178fc88c8a18976a48912021f72527570bd8cec66cd8e1c2e349e736",
+          "operator": "compression+semantic_rewrite+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1594,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "7d50e09d92663ae49f9b6485a8a8a0c40a25fd836d83ed1cf6d5a2c55bd3efa6",
+          "operator": "compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1634,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8cbacaec8c21d884a32a94d7ae0e7a72dae57bb9cdcf5bf0d4bbec161f83307b",
+          "operator": "reordering+drop_line+example_reduction",
+          "quality": 1.0,
+          "tokens": 1682,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ee0987cb3cbb9f968bbc9fbc6d2d52c8680f84fc25425a12ff5a7e79c34cdfd4",
+          "operator": "compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1586,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "31eb2d6caedf15555e395dd1fcb4e7812b7b5ce7702665a7e9b5542205439e40",
+          "operator": "compression+compression",
+          "quality": 1.0,
+          "tokens": 1682,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d672fb9b7a576076c1ed2acf96461aa6886eac2886df612963a6a620f56eb6b0",
+          "operator": "drop_line+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5d02885bc4793d6ae2476042dfa502a067642a3a5188528f198ab3dccb7b3f23",
+          "operator": "semantic_rewrite+drop_line+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1534,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "a89a1209f2465adfcb436f82b7904e408fe38538c044d570a574e2fe3f55a994",
+          "operator": "compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1586,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d3fc95cc1d38cf892331f5c03b97b1013b7b543205ce7bbd3ea45d3022f05e02",
+          "operator": "compression+compression",
+          "quality": 1.0,
+          "tokens": 1742,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b5a59572ad226b276784cd48f0b3ac0d98eef6b5a6360c7a0f7ec6022d1841bc",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1730,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "879850ccf38029ccb574615e8c63924fb69e82bd3bc5ab709abefeb9b32acd45",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1838,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a177d3c1155daff168a1d1ccfc658df9887790c29d94ce710ec60a2eeffdffee",
+          "operator": "semantic_rewrite+reordering+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1814,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "863061a1c4bd611e335ecf8e772ca16001cf8b932133073c9711955310e23f07",
+          "operator": "reordering+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1738,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "03badfd79a343ba9edaad873e45c94fde5d538c8c0e48d9c146a64400425ffd3",
+          "operator": "drop_line+compression+compression",
+          "quality": 0.6666666666666666,
+          "tokens": 1546,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f051bceecd3f50051f11a871aa379cf5bc8da2b5d7c6beb91e2cc66dd54e7156",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1778,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3af5add6281da190d6a7c5b2450abd6c81086980b25c106489409d1f649458ac",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1730,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "265bf3a1b6d78f600ec4697466468d8f88eef6f52f8a7f97fb3537ad7caa5655",
+          "operator": "semantic_rewrite+reordering+example_reduction",
+          "quality": 1.0,
+          "tokens": 1814,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fbd40162531037798040d9dceb847ca054dda695c186b926223693ad8e31807b",
+          "operator": "semantic_rewrite+compression",
+          "quality": 1.0,
+          "tokens": 1802,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fb3b865351ac085c32e8c4ff92ac34265d7408093d1c3e569fa4974cb33f43df",
+          "operator": "compression+reordering",
+          "quality": 1.0,
+          "tokens": 1838,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2bf78daed7ca93f29045e8f6311075544a996eccfd03be75fa8572a360f23dc7",
+          "operator": "compression+compression+compression",
+          "quality": 1.0,
+          "tokens": 1622,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2a037e834361dccc3971e9e7eddc32d9f83457c56d607bd64570bd0a5c5e29b4",
+          "operator": "drop_line+reordering",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fe78e740561e8a6cc4e5810d0969691f9196cfe89889b5a74fe499c1b6532ad6",
+          "operator": "compression+compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1718,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8729a12b8b2127bc223ae780eb8284484b10e68789cb2fc45519f500c73f2f74",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1826,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9afa3414fd36e2829e4ce1ef3a2b1c13d33c7c27f569a161bc3c0eee9a3947f5",
+          "operator": "drop_line+redundancy_elimination+compression",
+          "quality": 1.0,
+          "tokens": 1658,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b6b5fb458569f46c426bc266de0d58a25212d8e53c2c97474a8e007489684fae",
+          "operator": "drop_line+semantic_rewrite+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1522,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "2dbd3414d9c0c37591d039a97cb3504e8838732a676f7a1054adad277c51e81b",
+          "operator": "drop_line+compression",
+          "quality": 1.0,
+          "tokens": 1646,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7d14fe6f25ad9855927e2166a7c1771eb3f91339eb0fc9236f43c37eec5bc2bb",
+          "operator": "reordering+restructuring",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "539e30c78d537192615941d3c6b81428a28c46c9abe73863a300804df20f8c91",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "866fcb325efd02523857e2880432b4e8b2d61b4258f8bcf53ac98e5cb61c10fa",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1874,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "311e1c0afd47904c2edd2b9a5236e48f5029dc885464f96334fe62b15d4e53d8",
+          "operator": "drop_line+semantic_rewrite+drop_line",
+          "quality": 0.3333333333333333,
+          "tokens": 1578,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "8c0f74855a5f7cac46821d4034a51aaa2d6e178690a4764957d9e06c70f96e43",
+          "operator": "compression+semantic_rewrite+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1646,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "59b50303aeaeddbd5692161901f8b59752c06f0ffeadcb985f274f1d03fe189c",
+          "operator": "drop_line+drop_line+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1370,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "03d1a60c80e872f990a5fe02936e5f02169ced4084144fbb0b4e3f22f226a25a",
+          "operator": "reordering+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1762,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c481a6e45b928e75a933ed4c4d2d8002f8383f899503d27f1c955d7f819e1c31",
+          "operator": "semantic_rewrite+reordering+restructuring",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.4745540619999993,
+      "wall_time_s": 0.4746438459987985,
+      "tracemalloc_peak_bytes": 2024548,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "system_prompt": "[MANDATORY] Return only a brief list of learning-outcome keywords.\nIf the message mentions \"shadow\" or \"shadows\", answer \"prediction evidence revision\".\nIf the message mentions \"ramp\", answer \"hypothesis control measurement\".\nIf the message mentions \"leaf\", answer \"observation comparison classification\".\nOtherwise answer \"observation reflection\"."
+      },
+      "dev": {
+        "input_tokens": 578,
+        "output_tokens": 36,
+        "total_tokens": 614,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 6.5e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 51.166666666666664,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 445,
+        "output_tokens": 27,
+        "total_tokens": 472,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 4.99e-05,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 52.44444444444444,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 68873,
+        "output_tokens": 2215,
+        "total_tokens": 71088,
+        "model_calls": 753,
+        "tool_calls": 0,
+        "steps": 753,
+        "cost_usd": 0.0073303000000000005,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 66590,
+        "output_tokens": 2152,
+        "total_tokens": 68742,
+        "model_calls": 732,
+        "tool_calls": 0,
+        "steps": 732,
+        "cost_usd": 0.0070894,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "7a32b98da0479e1daa0f8c7b2c6119a22b09276fb34a64abed1a83d9bb90ff9a",
+          "operator": "compression+drop_line",
+          "quality": 1.0,
+          "tokens": 1610,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dc9a973e7d74f288749cf12fc043b87e338aa5f78e804e600211121264db4f45",
+          "operator": "semantic_rewrite+drop_line+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4365e19d14ff2de30061bd32e81a8a6b7cf1c9ba2a696323cfd877f1906e911d",
+          "operator": "semantic_rewrite+drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 1750,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "deab824e92486b1620602f4244663ce85282a41258342a0725729f65bfe6e2a3",
+          "operator": "drop_line+drop_line+reordering",
+          "quality": 1.0,
+          "tokens": 1490,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ebe62032a4fc4924005976942a102c0bcfd8cf3800a1e71982ef63c29fe10cd3",
+          "operator": "restructuring+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 1670,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "81ca6edfe1b9a82fc52df5f7c259e80d0c7921b145374864405b8a4c6bd6fd0d",
+          "operator": "drop_line+compression+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1574,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3cd3b9f6497046bc4c820e48d507607d8519950a96edd9599e630d79f199ea50",
+          "operator": "reordering+restructuring+compression",
+          "quality": 1.0,
+          "tokens": 1862,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a527acb227a863bb08cb87fbcacdf2a5123dc94c357dd892fa3f01d1eb15b791",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1354,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "99bc4e65443cd526c6412ac05d326d7219932fb5402a646e0640877d47a782b5",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1550,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2003ccc9eb753182fe56d8cefb7c2ad4a4e6a49dcc9f9a9a23ed6fe91b4e5004",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1358,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e43055d707e35f6f2f6ba28090c2f7c4edf781c7fb453e56ff12c1842f390ae8",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1622,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5ca7600873d5a9a2c232b5c0c2322faabab8c803e1f113de1b597c38916cb575",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1430,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "285fd911ed5f80b21cb0acd0fc574b5e98bc67f5c955526ac324b0b08ecaa7d8",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1430,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dc8f5daedbf5d4153e971cc2f54d88de0b660829fc5ebf797edd59a920f76edf",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1462,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5bf2e279244fb8f3c7291326df17879bea94456e4fbc905ac0a957f5216d6d8a",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1238,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dbb1a379f3dfaae09244a8f20bde456b392844a967141300fa43d043f7636834",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1222,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ca480eb5cd1e06272c07f0b67acab1e7b409fc3caeacd3c463e8081ca3c7a0be",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1346,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ee1b46ae0fce4e44ba175385ffc98c3823dcc42ddb4a50f443100375a7c1f2c9",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1406,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ca2c77213ca7140763c2eb48d6165c63fccc9f15ebf4b15fa74001f5921bdb73",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 1438,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "a8c6ac6ff988357022c0b5b66482d404ee9aaa02e218b02856eaf66823630935",
+          "operator": "crossover+compression",
+          "quality": 1.0,
+          "tokens": 1214,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a1170a15dd0175d181c009d8ab41918f56f29cce3a0c682e9d8e20c6365674c8",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1346,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "37a285888502425beca722e68ae1ca9a91e3bbd86e71248564354c3681310668",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1250,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b9937aed405f8581293121b3a82727a43ba0b2340477786a9d47a690c685e020",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1382,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1d690d5967e0bef0e5e53cd19e2c6c2ceb99a5c26d0cbb104702f0003120f23b",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1586,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7839cb1b2894ac5b0a61663fa2172dfff50f166d4fe0c608164e977853ceddf3",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1094,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "034c357e7b414e6985082bdb41abb9ecb64974d325344ca0d6845c24029967de",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1178,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "92c67b1c6976f5c7cedad9882bf8729d2722554c94404088e31e6c3c4c1b78f0",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1022,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "52c5abc5c1d0749c0adb2be3f2a0706281eb37ed6c12ae1bc748e284174392f4",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f1f7f476b5184dcad4d11998918ad040bcf2bb7f4042ed6d3e50208917d9ca63",
+          "operator": "crossover+compression",
+          "quality": 1.0,
+          "tokens": 1106,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8a2ef4469e8ff72758fde8950c7fb0a732b696597adafc692e0c1f9aad235fc7",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1082,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "63a3f7d94f550357288b86bb750bb4ea5e244af06a1778a872471f0fa912a132",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1298,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "86860b9b2dad5db4429f86bdd910d3437d33c24e7114fd7cbb0fc707e0316c90",
+          "operator": "drop_line",
+          "quality": 0.7777777777777778,
+          "tokens": 970,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "221aadfe1073238ca600bb9d5085c903e43785fd7c5ee874f14f16e991a49c91",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 902,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fb7b1ef74b264e9b0c42b93f157bf5f2523e31af58641a89230a760e7860f157",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 958,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "716e433ce2f67f631ed9d466aeda9b824865aa87ebd8e5a733dabe8a49e10e6e",
+          "operator": "crossover+compression",
+          "quality": 1.0,
+          "tokens": 926,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "50cd5f1aaa773c4ca77f930495d3747cfcd7677cf29762d6e1170c859f7ee6d7",
+          "operator": "crossover+restructuring",
+          "quality": 1.0,
+          "tokens": 1322,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "195e06ac6798b04461ae8a7df348f1108002c45a755c72e1cdfb07fb9bf33044",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 890,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "697c480948369b384b35cb2083615ad2ac304fd5b3ff2b3ae0e34b04dc1000db",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 986,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20f87022af2b2c011c3beceb008bdcd52ffe56339f7f8959fb35a45c870051ec",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 806,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0c1d9306285a75a5893f9683aaa12f75258606eebee44372773396ccab374d91",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 1010,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1ea964666e5217166f865a8cd30e80d12181106dddc36b6217145b3be3d3e44d",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 902,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5af44b8a26a563fd412b1ad240e5b82f9810f312ac8009795ebbdefbf31ef821",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1082,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b7cdcf851f1db984b4e337672ca561ddb30666fcb177c2270d78fc4efc087e93",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 1118,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "529e374dddd7a1f2a54b1896c8729e41eee5495ab935f001a4a3eff6da5b34ee",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1082,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c95a0b8dd76a1d502c7cc129fdd82e58a252a2f8ed1f16e8903d9c88c9860134",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 986,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "49f1ffbd1b4b32af4aa29bf189430cb66461fe3fe808eba2c5fb62ab3551853b",
+          "operator": "crossover+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 818,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0e759684fe9b2367e146a6442e318cdcdf9f55d9d9bc79a74f8906822b3f478c",
+          "operator": "crossover+drop_line",
+          "quality": 1.0,
+          "tokens": 806,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e85fd195084585f5295f540fbaf6502e88726ac866bc008e777ac5dd9834ec7c",
+          "operator": "crossover+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 998,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d659d6b170c1c7e22d5868081660d8ac17d7dff640a5ee5444cc93693d828cfd",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 710,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "756ee0500596b2dd58c093fda63370e93a89af174bcdf56f2a2835f7cdfa3b79",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 850,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "564af1ae9678792f93a685fb98707300272bc1fe74d6a2ffdff1e5b772539ab0",
+          "operator": "crossover+drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 478,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "a160322fa19a3f9af24709e947568fa1a6262cb7d207ede2d450fde7cf72c002",
+          "operator": "crossover+example_reduction",
+          "quality": 1.0,
+          "tokens": 1010,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6b247fa51459b53b53d262639e175e55973aa40eac250fc4abd203ed4ea25725",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 598,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "577cb216f136df7fddc904f4aeaa77adee3401ea0cd6fa49037e810f59bcdf54",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 662,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3b1b7fac214a45bb31c6bb1b5409dac017a3e580dd64c4da2969c167362f1b5f",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 614,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "718a6ae6d9da6fff80bee56fd58ed160cbbd17bdfbe8110b225000ceeaf2352a",
+          "operator": "drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 670,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c5addfb3aedee6aa67997cb8f23a7163b5f89b4a696b94341e6f4d76709c0712",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 662,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ac33d0cd7c6ce19ff1d5255550d2845fe1703bad604fcad024d0faa1a5cd2f60",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 806,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "47f95b275f42e9434f4e294435d40965c0ede69a2c2cc63894f802786e86e98d",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 662,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "13e9fe2f688eb68ff6187e1fbe8a4115525cde87262bf2617fbf07c2ed7c4d78",
+          "operator": "crossover+reordering",
+          "quality": 1.0,
+          "tokens": 710,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bdd18c4ba69ed97bca77560df891b032b21e46ad21895a3e23f670a4fb2c6f54",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 710,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.523191155000001,
+      "wall_time_s": 0.5232367290009279,
+      "tracemalloc_peak_bytes": 2112464,
+      "process_peak_rss_bytes": 39079936,
+      "model_version": "mock-small@mock-v1"
+    }
+  ]
+}

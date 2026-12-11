@@ -1,0 +1,33 @@
+{
+  "name": "structured_extraction",
+  "engine": "prompt",
+  "baseline": {
+    "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Output only a JSON object with string fields \"answer\" and \"reference\".\nCopy the exact object type (kit, card, or token) into \"answer\" and its exact reference code into \"reference\".\nIf the message mentions \"kit\", answer \"kit\".\nIf the message mentions \"card\", answer \"card\".\nIf the message mentions \"token\", answer \"token\".\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+  },
+  "evaluator": {
+    "scorer": "benchmark_field_match",
+    "params": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "answer",
+          "reference"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "kit",
+              "card",
+              "token"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

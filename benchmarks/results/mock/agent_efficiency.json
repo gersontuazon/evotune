@@ -1,0 +1,4279 @@
+{
+  "benchmark": "agent_efficiency",
+  "synthetic": true,
+  "experimental": false,
+  "provider": "mock",
+  "model": "mock-small",
+  "model_version": "mock-small@mock-v1",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cores_per_socket": 8,
+    "logical_cpus_visible": 8,
+    "logical_cpus_available": 8,
+    "ram_bytes": 16779681792,
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "evotune_version": "0.1.0",
+  "created_at_utc": "2026-12-11T17:53:13.517345+00:00",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config": {
+    "name": "agent_efficiency",
+    "engine": "agent",
+    "provider": "mock",
+    "model": "mock-small",
+    "baseline": {
+      "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+      "memory_policy": "all",
+      "memory_k": 2,
+      "reasoning_budget": 128,
+      "tools": [
+        "kb_lookup",
+        "order_status"
+      ],
+      "tool_call_limit": 1,
+      "retry_limit": 0
+    },
+    "dataset_id": null,
+    "dataset_path": null,
+    "holdout_dataset_id": null,
+    "holdout_dataset_path": null,
+    "holdout_fraction": 0.3,
+    "population_size": 8,
+    "generations": 10,
+    "elite_count": 2,
+    "mutation_probability": 0.3,
+    "crossover_probability": 0.2,
+    "tournament_size": 3,
+    "early_stopping_patience": 3,
+    "objectives": {
+      "token_efficiency": 0.5,
+      "cost_efficiency": 0.5
+    },
+    "constraints": {
+      "minimum_quality_retention": 0.95,
+      "minimum_quality_absolute": null,
+      "max_workers": 1,
+      "must_keep": [],
+      "tool_allowlist": [
+        "kb_lookup",
+        "order_status"
+      ],
+      "allowed_models": [],
+      "mandatory_nodes": []
+    },
+    "budget": {
+      "max_cost_usd": 0.0,
+      "max_total_tokens": null,
+      "max_model_calls": 969,
+      "max_runtime_seconds": null
+    },
+    "allow_remote": false,
+    "evaluator": {
+      "scorer": "contains",
+      "params": {}
+    },
+    "generation_params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 64
+    },
+    "provider_options": {
+      "simulated_pricing": true
+    },
+    "llm_mutation": {
+      "enabled": false,
+      "probability": 0.2,
+      "model": null
+    }
+  },
+  "dataset": {
+    "dev": {
+      "records": 12,
+      "sha256": "49498ead0cfac6ce65278be57c6e492e38aa9fd74465efbc9cc6b310a2dfe57d"
+    },
+    "holdout": {
+      "records": 9,
+      "sha256": "3b17d536d2f45eb962b95d1a43b5fb255da8735d4b4f33c2fdf008782b205726"
+    }
+  },
+  "summary": {
+    "baseline": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 225.66666666666666,
+        "min": 225.66666666666666,
+        "max": 225.66666666666666
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 5.0,
+        "min": 5,
+        "max": 5
+      },
+      "holdout_steps": {
+        "mean": 14.0,
+        "min": 14,
+        "max": 14
+      },
+      "input_tokens": {
+        "mean": 4703.0,
+        "min": 4703,
+        "max": 4703
+      },
+      "output_tokens": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "model_calls": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "cost_usd": {
+        "mean": 0.00047449999999999993,
+        "min": 0.0004745,
+        "max": 0.0004745
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.02438284033333345,
+        "min": 0.018584894000000074,
+        "max": 0.027657704000000116
+      },
+      "wall_seconds": {
+        "mean": 0.02438521300003534,
+        "min": 0.018587585000204854,
+        "max": 0.027660020999974222
+      },
+      "process_peak_rss_bytes": {
+        "mean": 37956266.666666664,
+        "min": 37806080,
+        "max": 38031360
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 69683.0,
+        "min": 69131,
+        "max": 70547
+      }
+    },
+    "compression": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 192.66666666666666,
+        "min": 192.66666666666666,
+        "max": 192.66666666666666
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 5.0,
+        "min": 5,
+        "max": 5
+      },
+      "holdout_steps": {
+        "mean": 14.0,
+        "min": 14,
+        "max": 14
+      },
+      "input_tokens": {
+        "mean": 4010.0,
+        "min": 4010,
+        "max": 4010
+      },
+      "output_tokens": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "model_calls": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "cost_usd": {
+        "mean": 0.00040519999999999993,
+        "min": 0.0004052,
+        "max": 0.0004052
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.021325665666666604,
+        "min": 0.017378390000000188,
+        "max": 0.027457644999999697
+      },
+      "wall_seconds": {
+        "mean": 0.021331728332976734,
+        "min": 0.0173799259991938,
+        "max": 0.027472873000078835
+      },
+      "process_peak_rss_bytes": {
+        "mean": 37956266.666666664,
+        "min": 37806080,
+        "max": 38031360
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 74333.66666666667,
+        "min": 68723,
+        "max": 85355
+      }
+    },
+    "random": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 199.33333333333334,
+        "min": 196.66666666666666,
+        "max": 203.66666666666666
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 4.0,
+        "min": 2,
+        "max": 5
+      },
+      "holdout_steps": {
+        "mean": 13.0,
+        "min": 11,
+        "max": 14
+      },
+      "input_tokens": {
+        "mean": 157509.0,
+        "min": 147178,
+        "max": 163222
+      },
+      "output_tokens": {
+        "mean": 729.0,
+        "min": 681,
+        "max": 753
+      },
+      "model_calls": {
+        "mean": 729.0,
+        "min": 681,
+        "max": 753
+      },
+      "cost_usd": {
+        "mean": 0.0158967,
+        "min": 0.014854,
+        "max": 0.0164728
+      },
+      "search_tokens": {
+        "mean": 153751.0,
+        "min": 143387,
+        "max": 159449
+      },
+      "search_calls": {
+        "mean": 708.0,
+        "min": 660,
+        "max": 732
+      },
+      "search_candidates": {
+        "mean": 59.0,
+        "min": 55,
+        "max": 61
+      },
+      "cpu_seconds": {
+        "mean": 0.8724527006666666,
+        "min": 0.6413168499999999,
+        "max": 1.039691307
+      },
+      "wall_seconds": {
+        "mean": 0.8725878843330671,
+        "min": 0.6415664779997314,
+        "max": 1.0397486889996799
+      },
+      "process_peak_rss_bytes": {
+        "mean": 37956266.666666664,
+        "min": 37806080,
+        "max": 38031360
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 1919719.6666666667,
+        "min": 1788938,
+        "max": 1987608
+      }
+    },
+    "evolution": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 167.66666666666666,
+        "min": 161.66666666666666,
+        "max": 170.66666666666666
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 3.0,
+        "min": 2,
+        "max": 5
+      },
+      "holdout_steps": {
+        "mean": 12.0,
+        "min": 11,
+        "max": 14
+      },
+      "input_tokens": {
+        "mean": 142488.0,
+        "min": 130087,
+        "max": 149065
+      },
+      "output_tokens": {
+        "mean": 729.0,
+        "min": 681,
+        "max": 753
+      },
+      "model_calls": {
+        "mean": 729.0,
+        "min": 681,
+        "max": 753
+      },
+      "cost_usd": {
+        "mean": 0.0143946,
+        "min": 0.0131449,
+        "max": 0.0150571
+      },
+      "search_tokens": {
+        "mean": 139015.0,
+        "min": 126539,
+        "max": 145589
+      },
+      "search_calls": {
+        "mean": 708.0,
+        "min": 660,
+        "max": 732
+      },
+      "search_candidates": {
+        "mean": 59.0,
+        "min": 55,
+        "max": 61
+      },
+      "cpu_seconds": {
+        "mean": 0.67546206,
+        "min": 0.6290527349999997,
+        "max": 0.7341602000000003
+      },
+      "wall_seconds": {
+        "mean": 0.6755477463332985,
+        "min": 0.6291832879996946,
+        "max": 0.7342213350002567
+      },
+      "process_peak_rss_bytes": {
+        "mean": 37956266.666666664,
+        "min": 37806080,
+        "max": 38031360
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 2044611.0,
+        "min": 1880674,
+        "max": 2171735
+      }
+    }
+  },
+  "runs": [
+    {
+      "method": "baseline",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2681,
+        "output_tokens": 12,
+        "total_tokens": 2693,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.00027049999999999996,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 224.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2022,
+        "output_tokens": 9,
+        "total_tokens": 2031,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.000204,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 225.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4703,
+        "output_tokens": 21,
+        "total_tokens": 4724,
+        "model_calls": 21,
+        "tool_calls": 12,
+        "steps": 33,
+        "cost_usd": 0.0004745,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.018584894000000074,
+      "wall_time_s": 0.018587585000204854,
+      "tracemalloc_peak_bytes": 70547,
+      "process_peak_rss_bytes": 37806080,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\ncareful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2285,
+        "output_tokens": 12,
+        "total_tokens": 2297,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.0002309,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 191.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1725,
+        "output_tokens": 9,
+        "total_tokens": 1734,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.0001743,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 192.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4010,
+        "output_tokens": 21,
+        "total_tokens": 4031,
+        "model_calls": 21,
+        "tool_calls": 12,
+        "steps": 33,
+        "cost_usd": 0.0004052,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.019140961999999928,
+      "wall_time_s": 0.019142385999657563,
+      "tracemalloc_peak_bytes": 85355,
+      "process_peak_rss_bytes": 37806080,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 0,
+        "tools": [
+          "kb_lookup"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 1
+      },
+      "dev": {
+        "input_tokens": 2417,
+        "output_tokens": 12,
+        "total_tokens": 2429,
+        "model_calls": 12,
+        "tool_calls": 3,
+        "steps": 15,
+        "cost_usd": 0.0002441,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 202.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1824,
+        "output_tokens": 9,
+        "total_tokens": 1833,
+        "model_calls": 9,
+        "tool_calls": 2,
+        "steps": 11,
+        "cost_usd": 0.0001842,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 203.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 163222,
+        "output_tokens": 753,
+        "total_tokens": 163975,
+        "model_calls": 753,
+        "tool_calls": 344,
+        "steps": 1097,
+        "cost_usd": 0.0164728,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 158717,
+        "output_tokens": 732,
+        "total_tokens": 159449,
+        "model_calls": 732,
+        "tool_calls": 335,
+        "steps": 1067,
+        "cost_usd": 0.016018099999999997,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "0b0379a91cc56868e50500c40f0906e84b6020e2c949eb502a61a4c0f203d24d",
+          "operator": "drop_tool+model+restore_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bcfac3afc0cb49dc1d6a9b44460d61e97df735e21b473ea29139460fe05e0e3f",
+          "operator": "retry_limit+reasoning_budget+prompt.drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 2537,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "af6bac1fea87e44718640775b0eaa6dfd42791fe826b524fc6e91d953369fc07",
+          "operator": "reasoning_budget+model+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "02a920c87d29b9e3c605781eefd05a941c41edcb1beeaf84d2aeb0dc3b1d05f6",
+          "operator": "max_output_tokens+restore_tool+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "206b3853df039a9d5a5c8f001bb212eaf57b75b08c75cf475578b17cf0d7e587",
+          "operator": "restore_tool+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ff0fe513e660b5032fd2eae2f0267adfacadebf74036438d236e0e1cef87fad0",
+          "operator": "context_utilisation+prompt.reordering",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c78c8b659a68dd18a40a689be3a117d7859706c906880859e937dd2b93755a4e",
+          "operator": "drop_tool+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "90678628b5219e0d04cf542b5f6ba384b835dff88db5c6f61279f9fd377ed55f",
+          "operator": "drop_tool+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "846a91092eeee8bd9cf78e005a4e94da70e5bf1884a3df25ddb08e09ee268c78",
+          "operator": "temperature+restore_tool",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c4ed412cdb4e14f71781b52320b7ff0f6149334cda1d818edca2fa9d830197e4",
+          "operator": "context_utilisation+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2065cad7ccf0e957491ef9fb94a660668a7fd54237652215c2a038e83f72db37",
+          "operator": "temperature+reasoning_budget+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ddbd87b7d8ef4181cbef3c25b4494e4edfc6800ff4dbd16b87c49676cd8b768c",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b1ab83ef62f496735bf7f4370bab921969f613eff1b1f7cd7c4434d92629acb3",
+          "operator": "retry_limit+temperature+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2501,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "616d575ed9b681895a4af5e3285ad3bca74a6e1b3f1bb1ec1b6de67910b8c1fc",
+          "operator": "tool_call_limit+drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "94c7e6a61b98ed150cd75ba91c156c68ff42e7a86dd32b080bc59698cc9096c3",
+          "operator": "reasoning_budget+reasoning_budget+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "85414644177f5332a586de4f8552ca4522b1830267533ece835ba47f331f2e5b",
+          "operator": "memory+drop_tool+temperature",
+          "quality": 0.875,
+          "tokens": 2321,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "db7f070be305cc8f145598b481b932aad1863329e39b51de938e896e42491b2b",
+          "operator": "drop_tool+reasoning_budget+retry_limit",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a634de321503b19b9b2f7afd4a16fae620b570a9d6d882fd2e8d315bcdda7b9e",
+          "operator": "prompt.restructuring+drop_tool+drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "d63ec2782fd9516c142adf317961f7285c87ae6545388552a985a27616e11055",
+          "operator": "restore_tool+memory",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f902c933c1b1bc2fe5aae4a1e95109b6db3f9a2f23470e156419c72a536c95ec",
+          "operator": "retry_limit+restore_tool+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9508535b4f4a2ecb35b2883df9a2ac99a6faca44f09d38370398a5ce188150e4",
+          "operator": "retry_limit+reasoning_budget+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2609,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6282a67a52db09307252df1f8313e94b7ada8f62f587fe2bd43d2e5751b590d1",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2e4cea1858a85107e070a919f6a69c4676652b71c7e1fb646702cdbf8bf07d02",
+          "operator": "restore_tool+max_output_tokens+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "20e1abf3038db25b52465277f53eafd327fad2cc866f9d9b28a6912e22e2bca6",
+          "operator": "max_output_tokens+temperature+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6dd0386062abd2b971d08a5cb930cfc1ffe99fc39dfd54fda0ddf3afdbfb19c8",
+          "operator": "retry_limit+reasoning_budget+drop_tool",
+          "quality": 0.875,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "0bb513b70a30356418a10fa227be0c3447237018adf69d0fded4c88403a3b84d",
+          "operator": "prompt.semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2621,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6aa42b4b093bfb7fe1c0615bfe9131ffe653da3ab0a7761b2f7bd211e9ee2aa4",
+          "operator": "reasoning_budget+model+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "72ba57bf8425134342cf48a9f8945b18854c4f71b074eb8f00314ab100a50444",
+          "operator": "drop_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cb6ed6a04a453063c39140a05481e3d645b88731e4598cae70094901a2f6aeba",
+          "operator": "tool_call_limit+prompt.restructuring",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5dbd2466f900cbf2167c7f486bf0ef82029643b0629ed9e757ba43a4a123f303",
+          "operator": "drop_tool+context_utilisation+model",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "dcf265ca4eeabf5053ad688849607532e453394794e6b79098cf0b2920ef9116",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "10d7ac9f93411817988c356f77df46924f71667e78b205be6480a8489a73c601",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "33e3c8edf809017433d67c8ab2a74460b45e648a8f10bbb505efd4b1ebce696e",
+          "operator": "memory+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6dffb0eacacad4601431943b5931d0532b088603cb514bf8a561617b0a49dcbe",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "68b027d301a67310a15955a24c4e373d90b1d5dad32f38a6073da7002eea282b",
+          "operator": "memory+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "8952427ee7cdf6dbec295bbb75405fa51ac69accb73d191f57269b566563632c",
+          "operator": "max_output_tokens+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7d15e6ef4aec1f823c0520aba9757c60ef64ce65d7096b6f15b514f11a532095",
+          "operator": "retry_limit+restore_tool+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5c31971d8b745cbaee6a34210d01fd6fd11c80f9631395debbbe659113533857",
+          "operator": "prompt.redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cb961054653a79c5c430104f80d943eded572849950c07421e44688e6b2d58da",
+          "operator": "prompt.reordering+reasoning_budget+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "291ebf3f308e5049cca2aa01aeab5379275318fa76af853f6c1b2a09492fb12f",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "76b35ade222dcff2b745113a7a7b4839e7f5df3328adcfc2192dfa4c36d503e9",
+          "operator": "reasoning_budget+context_utilisation+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "226942ab790f1bc320a50ae4dbc8b3a526274bab1a13d28675d63eafdad4f889",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0b510d542d6d60321cff46c65d1a22c4f8513e0db1c759e55bf310593dd36f00",
+          "operator": "context_utilisation+prompt.compression",
+          "quality": 1.0,
+          "tokens": 2681,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a0b219082c93885e0f91fe995d2e6898eb7da2a65d712a41cf6a2f891f2022d0",
+          "operator": "restore_tool+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "202f57194e48e3296cbd2a4280e7a0f7586d5bb15e28b23aa4c138b71f6212f4",
+          "operator": "max_output_tokens+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e5b32e5493f19766706ee8791dc6cb491dc8d52ab2f5e07ecbd6e379644d7349",
+          "operator": "memory+drop_tool+prompt.drop_line",
+          "quality": 0.7916666666666666,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e1e9b180341c985b7c407115b7f991e355a53878b7d143ec9ef39a728bf6bf24",
+          "operator": "max_output_tokens+memory+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bcc2e3560227825cbf869d0902651df95a66db1f52e39201492d73d9c69291c0",
+          "operator": "reasoning_budget+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "deed80419b90da95aa8c5ee652aeb1802f68081de9d6820231dc7c5f3c0c32e6",
+          "operator": "model+context_utilisation+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d8bf66eec52c517df20654683b5660e64c34a9a26603b026830a08de2d63b448",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "27e9a6f933ff6b5f18aab5774f061ada4f96c297a8c64e79bb819746f4ecb31e",
+          "operator": "model+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a6dc89bac40c2971cb0934e03ce2bf2b4c32b22e592d7b75f63cf3c606792a0f",
+          "operator": "model+context_utilisation+drop_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5101f596f6c2e7adba08affc456a6383c1e8ff10a50d7e8f132c1b9726ac14da",
+          "operator": "retry_limit+temperature+prompt.drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 2525,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "fb06a274eb4b9fd6f904e3e7e0f722ce7f578ffb10f2adc7248fed17fe5ae757",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1f0c3137682d79732898515b9dafacb92f7f156e1fb92687dfef12dd52d2e5d0",
+          "operator": "prompt.drop_line+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d681d14ca9ab83a2e3743f3920f6506b83814253c4ea09c715c1d32393fb7eac",
+          "operator": "prompt.reordering+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "31bfa2ff87fef06f050de1d85671c42b65e072bcb640c0109743d1dc4f964d54",
+          "operator": "tool_call_limit+temperature",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "6c9c62fd40c4c9f4f1f6524646c356f1c12cb92f3f433dac5a588b837ad6c127",
+          "operator": "context_utilisation+max_output_tokens+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9b8ad342daeaafeeef14cb05ed4b7bdf10c15214f8a472561016b4ce22876d79",
+          "operator": "context_utilisation+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "75c09546e11d69ae33c45f149362b1940ef6f694a50548a0331dad1847622bf8",
+          "operator": "memory+retry_limit",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1382f88b398780a95147dde6e2d261acd94d02765bf63f066ea1244e97c487f7",
+          "operator": "restore_tool+temperature+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.6413168499999999,
+      "wall_time_s": 0.6415664779997314,
+      "tracemalloc_peak_bytes": 1982613,
+      "process_peak_rss_bytes": 37806080,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 42,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nit is important that you consider the message at this point in time for the purpose of this exercise.",
+        "memory_policy": "none",
+        "memory_k": 1,
+        "reasoning_budget": 0,
+        "tools": [
+          "kb_lookup"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0,
+        "temperature": 0.0
+      },
+      "dev": {
+        "input_tokens": 1913,
+        "output_tokens": 12,
+        "total_tokens": 1925,
+        "model_calls": 12,
+        "tool_calls": 3,
+        "steps": 15,
+        "cost_usd": 0.0001937,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 160.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1446,
+        "output_tokens": 9,
+        "total_tokens": 1455,
+        "model_calls": 9,
+        "tool_calls": 2,
+        "steps": 11,
+        "cost_usd": 0.0001464,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 161.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 148312,
+        "output_tokens": 753,
+        "total_tokens": 149065,
+        "model_calls": 753,
+        "tool_calls": 212,
+        "steps": 965,
+        "cost_usd": 0.0149818,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 144185,
+        "output_tokens": 732,
+        "total_tokens": 144917,
+        "model_calls": 732,
+        "tool_calls": 203,
+        "steps": 935,
+        "cost_usd": 0.014564899999999999,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "0b0379a91cc56868e50500c40f0906e84b6020e2c949eb502a61a4c0f203d24d",
+          "operator": "drop_tool+model+restore_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bcfac3afc0cb49dc1d6a9b44460d61e97df735e21b473ea29139460fe05e0e3f",
+          "operator": "retry_limit+reasoning_budget+prompt.drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 2537,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "af6bac1fea87e44718640775b0eaa6dfd42791fe826b524fc6e91d953369fc07",
+          "operator": "reasoning_budget+model+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "02a920c87d29b9e3c605781eefd05a941c41edcb1beeaf84d2aeb0dc3b1d05f6",
+          "operator": "max_output_tokens+restore_tool+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "206b3853df039a9d5a5c8f001bb212eaf57b75b08c75cf475578b17cf0d7e587",
+          "operator": "restore_tool+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ff0fe513e660b5032fd2eae2f0267adfacadebf74036438d236e0e1cef87fad0",
+          "operator": "context_utilisation+prompt.reordering",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c78c8b659a68dd18a40a689be3a117d7859706c906880859e937dd2b93755a4e",
+          "operator": "drop_tool+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d747684fe938130f68dc8caa3df375dba23e37a66ade8f0bcd29bf475db383a7",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "562298358545a218c6a3e247eecf3d4e140822ed3f32e88d53418ad8994e293c",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fb06a274eb4b9fd6f904e3e7e0f722ce7f578ffb10f2adc7248fed17fe5ae757",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c889fbb2fb446c84d2a751fad008853d6ff6ebfb81a34f13823a8623126a3341",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "185194b52fccb7b9fa8928c9b797e762b5d4186be74873aadb4ddeac292fdce7",
+          "operator": "crossover+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a25cee65d99e2e1507324e7585cca5fbffa2384552cf760279604545d084b2f1",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a49c55ae7a774349933fb145e2c315f1382b989e1aea03cd07c315a387264e55",
+          "operator": "drop_tool",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a6dc89bac40c2971cb0934e03ce2bf2b4c32b22e592d7b75f63cf3c606792a0f",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "af02f54dc6edc75c3aecee138c3fc4dfcf76558157e1b16e7e5ebaf9557b0945",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "714fb6993bcfecd4a09a03c4dae4221042a3a716cc885a1bc0a3539964d76693",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "39d83f18650650b18162347fbd143366846c08e1228ab9e9d132c87f8512162c",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "036ce0e7ebb7b8806c8e8ebc5c967c6f4ccd2b543020496ef5825c07e5ce9aee",
+          "operator": "crossover+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b3c538bacc50481eecab69c282cdea2000349e5a39b3a1e3787d1f7bf4c104fb",
+          "operator": "prompt.semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2417,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a9b6b4a2d2858ed050ea046a2f61330db43f58c5525affbcb6f3c924f4e97e79",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3aeac74c194b01fd1b50794ad49e4ef2a8daa10b68182c0306e9c2638aea644b",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "db7f070be305cc8f145598b481b932aad1863329e39b51de938e896e42491b2b",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9fa55a5cbb1b7d2ccea248e2eec35b1a3aac38a9bf77f16b643fc098b765102c",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3e9f0a9578149e95ed20c0189e671db18faaeb66bb126fe260f6ed56c62d53eb",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c9dedb53a735deaa7257228f795df8510e051c5e39ebbd2a812a8f49f1936463",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2417,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4b80e5606636e2406ba01e2b2ee902e7bdf72b57aca22aa047ba2147dd9a7f33",
+          "operator": "prompt.semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2393,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "24f3d81b79ba60d7ec76be9aaa03cc48f93578013b25147a54add036cd4c3b58",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7ff00bcb01c7afa3379cb7b8e311da32391865be38a29fe7103b653cdfb70807",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "bd82183979f65018c87fdce390b53fd7ee79e519353ee43d0da5bc670f0c10e9",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6b405bbd2c681cbce18ccde50c33c62d4402f5383268da48d2a76f51174bcaa0",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fc701463fc938bc672da9e6978a08f527072770118943fc7444e3aece264ab02",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2417,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d9f7e5269e5c78d69c489f63dfe630f7ad03981017d8caa2659390010d6a6710",
+          "operator": "temperature",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "d37bc5c24f03ea662ecda858f2be9ece4c650451695a15b3783ccebe22e33260",
+          "operator": "crossover+memory",
+          "quality": 1.0,
+          "tokens": 2261,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5d843e551dcaee13cce73f61303936de857c83085f53d22f464af3ed17bb1a1d",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "406c466913467588145209f45037458e879c78fb4594fd1f0e39eea21fca1958",
+          "operator": "temperature",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "1b79d1b8bd75d85515997d9c1d969d1d0d8ce613ad5b72f5539ca29fadee1985",
+          "operator": "crossover+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2393,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c1b22163ce5057d721428d5080cbf99f88b48b9b94361a9f1fc6622543aecc72",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2393,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "dcf4027fdbe7b76e6c959e8723a06d8ddbe66bc32c127ae3c8a9e5b1d608f4f3",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2261,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e8eeb1cb8c65a077a758828fd33ca49080cfe0b812931f2af9c7ed81e3ed811e",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8b8b6a6d1609494bc64ae5ddad3d7209ed8ac3cee1e004258d65547aede64ac2",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5490f2a08ea5839249605c5b6947b076609c80e109fa47ee089631753a72d9bd",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2261,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "68b4894ab553cc7aed0a09311727ba673bc15bfdbad365c8720c8c24b7730f18",
+          "operator": "crossover+drop_tool",
+          "quality": 0.875,
+          "tokens": 2249,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "3681d8593192265f6b7dd7291b16e21704dabba5aca44510e4c068921e420962",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "deb5c5aaaf7a32879bfe3f27341fa7448070d25f5588b339855991024a223c79",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a6f83a6010cdbfab39503047a81f55fdb7e6f0ae2ae68c1b2b2e59678314cec4",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2261,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9897cdb68cfc17c256dbe0a0dc1f83238428ca10a0cf5f91d820a60978d516af",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "56c34c180fbb87e291f5c2a6025f266ad587c06b93f1ff72399efda6a08bc8f5",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "de0083dd2ac3012df839e64a24ae360367a5afb83bc31b3f4cca88a6f5578378",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ece66d9643505c83f9638833475f7a4538f29400bc66db88155ad7e584dcde2b",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3e0169faae3e5fb00a6c47d07f1fe08137bf4b332947bb263d110e0b14123308",
+          "operator": "crossover+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e4b724993352aee2b61ff7c5e1264584e5c386d811c9410736bdb7977cf54e55",
+          "operator": "restore_tool",
+          "quality": 1.0,
+          "tokens": 2261,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e78e8599a25cdd1721523ce8180f90a596aa53bd85df28d89f8163dfdebfc4be",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "158be43680a7be61441020bf9c6f74b867575fed56f6cf70c51c06a320479b38",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2165,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a83664fee2fa74d41b2d6e5d3f1ec3eb725b2ec8f348baf4a8e167fcfb95ff3f",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "59c51b71243ab70da3505e0bcaaa3eedefd100feb8a2fc82a0403eb678701b3d",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "096c2f431898658ea0353a9677123755300e958cbeac22ff6cd0181a80772c23",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 1925,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7e1ef16613533f6a0ce17b546fcc843e6e42efe825cfa7307b4abc78be735674",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2321,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "619837d637192b699208544d959489ee4da7e44b9a70b3642a9ec637e61640c3",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ad27c24f294c9ac199e0d8c8298957b793653c03b50c2af289cca1f89f8ab3ce",
+          "operator": "crossover+drop_tool",
+          "quality": 0.875,
+          "tokens": 1997,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "7c22baaa38481de46cb3f16ae3adf4b446d89fd4759622f8da0f4a38b652ed7c",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2021,
+          "model_calls": 12,
+          "feasible": false
+        }
+      ],
+      "cpu_time_s": 0.663173245,
+      "wall_time_s": 0.6632386159999442,
+      "tracemalloc_peak_bytes": 2171735,
+      "process_peak_rss_bytes": 37806080,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "baseline",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2681,
+        "output_tokens": 12,
+        "total_tokens": 2693,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.00027049999999999996,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 224.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2022,
+        "output_tokens": 9,
+        "total_tokens": 2031,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.000204,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 225.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4703,
+        "output_tokens": 21,
+        "total_tokens": 4724,
+        "model_calls": 21,
+        "tool_calls": 12,
+        "steps": 33,
+        "cost_usd": 0.0004745,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.026905923000000165,
+      "wall_time_s": 0.026908032999926945,
+      "tracemalloc_peak_bytes": 69371,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\ncareful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2285,
+        "output_tokens": 12,
+        "total_tokens": 2297,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.0002309,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 191.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1725,
+        "output_tokens": 9,
+        "total_tokens": 1734,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.0001743,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 192.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4010,
+        "output_tokens": 21,
+        "total_tokens": 4031,
+        "model_calls": 21,
+        "tool_calls": 12,
+        "steps": 33,
+        "cost_usd": 0.0004052,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.017378390000000188,
+      "wall_time_s": 0.0173799259991938,
+      "tracemalloc_peak_bytes": 68923,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nCarefully read the customer's message to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "none",
+        "memory_k": 3,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2333,
+        "output_tokens": 12,
+        "total_tokens": 2345,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.00023569999999999998,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 195.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1761,
+        "output_tokens": 9,
+        "total_tokens": 1770,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.0001779,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 196.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 162127,
+        "output_tokens": 753,
+        "total_tokens": 162880,
+        "model_calls": 753,
+        "tool_calls": 339,
+        "steps": 1092,
+        "cost_usd": 0.016363299999999997,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 157685,
+        "output_tokens": 732,
+        "total_tokens": 158417,
+        "model_calls": 732,
+        "tool_calls": 327,
+        "steps": 1059,
+        "cost_usd": 0.0159149,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "010c40b134d85e0f897b17548b547614f6d5d8fd283b867a853f177302181878",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "028266d5ea825e125c67f815e2cab5f06031b4119544c6d5a6a60d022787cd0a",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8bb9686448739455dd2790aa528f81dbeec742ba94393a56377f84034771ec8a",
+          "operator": "reasoning_budget+prompt.compression",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a634de321503b19b9b2f7afd4a16fae620b570a9d6d882fd2e8d315bcdda7b9e",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "cb6ed6a04a453063c39140a05481e3d645b88731e4598cae70094901a2f6aeba",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b1c1c8d3108412dae075b767a3d3702229120a77bf96b11c7d47ea5801727a79",
+          "operator": "restore_tool+tool_call_limit+prompt.redundancy_elimination",
+          "quality": 0.875,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "226942ab790f1bc320a50ae4dbc8b3a526274bab1a13d28675d63eafdad4f889",
+          "operator": "max_output_tokens+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b8c78631d0c4c58ca01258b173dbc9da385ca05c1fa5bf575a314f5b6179891b",
+          "operator": "temperature+drop_tool+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f902c933c1b1bc2fe5aae4a1e95109b6db3f9a2f23470e156419c72a536c95ec",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "85ca7c1e518731d0c0d09102869d3405682acf3fd2785ff7f67a84686389e591",
+          "operator": "max_output_tokens+restore_tool+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "892a70d21336c4d2cd64a14b91eb9249b24ea1ad32c24479bd4bd9deece86073",
+          "operator": "temperature+max_output_tokens+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6dffb0eacacad4601431943b5931d0532b088603cb514bf8a561617b0a49dcbe",
+          "operator": "restore_tool+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a49c55ae7a774349933fb145e2c315f1382b989e1aea03cd07c315a387264e55",
+          "operator": "restore_tool+reasoning_budget+drop_tool",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "715f6c2cee4bf625ca84b34989dfb1b1e9143a3e32de5d82b8b46c24b20bf8bf",
+          "operator": "prompt.drop_line+drop_tool+context_utilisation",
+          "quality": 0.875,
+          "tokens": 2369,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f00825beef04a9a635307d103d7d831db73ccfa8889f1f140a9a3bb77489b920",
+          "operator": "retry_limit+max_output_tokens+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e68d6f03ef9d80035ef2dd1f431d894d4db39930bb0072367e06e130587a9b2f",
+          "operator": "prompt.drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 2537,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "847af83851373e3449fa3460dc465f9b985c7b0611f839fd3499524ed319696d",
+          "operator": "tool_call_limit+temperature+max_output_tokens",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "1c9270196117ed7a8936a0d2425214fc05f48e83f00db120246467dd9c353bea",
+          "operator": "tool_call_limit+tool_call_limit+prompt.drop_line",
+          "quality": 0.7916666666666666,
+          "tokens": 2537,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "206b3853df039a9d5a5c8f001bb212eaf57b75b08c75cf475578b17cf0d7e587",
+          "operator": "model+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b52404959e17f5d6610961a7cebf15b14d7a1badbd32307d2e8ced650cb1f082",
+          "operator": "tool_call_limit+prompt.compression",
+          "quality": 0.875,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c7babf8d1c73917f99883bb2d251f988ae6fa40aa9343427cf865b4ab17f0564",
+          "operator": "model+memory",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9e848e026f911ed04193470d0657a504edd4bbb1e5951dce05368e0c9d91f5f5",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "36b2d0322d5f60f5bf55963032fae8d362e75b4f7810871c9a980c8eda8a46b5",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d8bf66eec52c517df20654683b5660e64c34a9a26603b026830a08de2d63b448",
+          "operator": "context_utilisation+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "af6bac1fea87e44718640775b0eaa6dfd42791fe826b524fc6e91d953369fc07",
+          "operator": "reasoning_budget+model+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c82d7b8fe0fa3185bbbe4b55455521bfc1104dcfcbb76149a2e080aac07370d5",
+          "operator": "prompt.reordering",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2e4cea1858a85107e070a919f6a69c4676652b71c7e1fb646702cdbf8bf07d02",
+          "operator": "reasoning_budget+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6bd00ecf31252ba090c16fd75b78468bf84b61bee55d963358ea264155862fcf",
+          "operator": "memory+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "68dff622cbb5c941750945002edeca7fba724d7f0861b61eb0e570eec2c2782a",
+          "operator": "tool_call_limit+model+reasoning_budget",
+          "quality": 0.875,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4e728b4cdd468f844f62ba5255c68f553ddb3c234fbe0e0b47863565274e1d06",
+          "operator": "drop_tool+model+reasoning_budget",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "f0d45420f372b2a1d9a543b628f93589ba5fda12eaf1ce848494a7805b49976d",
+          "operator": "prompt.drop_line+memory+drop_tool",
+          "quality": 1.0,
+          "tokens": 2381,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "55138f4bc7283009b9272993fb3f904b732f37cb7b86e23ac080dc89aaba17c1",
+          "operator": "context_utilisation+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "77502f35d1c7cbe3d4637411a2e968a4bed04d63f64a77f96032dcdedf6c49d3",
+          "operator": "max_output_tokens+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "072f378acce5a219e36d4ec58dc466ee7a90a20a2e52dbb916a2896c632a306b",
+          "operator": "memory+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8df8510f05b9143bb9b7c97af801a1c9042ebe9d521da7a2ec95d8bf2bd9aae0",
+          "operator": "retry_limit+restore_tool+drop_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4f5355dc6ff634904e78d772c03ccb19f5d516b07d73ecf7b2128d40824c627a",
+          "operator": "max_output_tokens+restore_tool+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e0c9adbf5bf48a4343d93db697489ec3409b4341f16069be506e06df5b91d43e",
+          "operator": "prompt.compression+memory",
+          "quality": 1.0,
+          "tokens": 2345,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5105643cacc744b0e8959e16c93b1eea67db3148f9cc33585f83c64a93852744",
+          "operator": "prompt.drop_line+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2393,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "4ab04daff4a9f816f9f0433b42379bc2aaa26c4398a5ce1d06f954eb2b6fe666",
+          "operator": "memory+temperature",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "291ebf3f308e5049cca2aa01aeab5379275318fa76af853f6c1b2a09492fb12f",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "10d7ac9f93411817988c356f77df46924f71667e78b205be6480a8489a73c601",
+          "operator": "tool_call_limit+restore_tool",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5e6effd6ee52e7dedab7528fabb1371832fe4f1048bdf6f8fb628041fcb86ef2",
+          "operator": "context_utilisation+reasoning_budget+temperature",
+          "quality": 0.8333333333333334,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "960c4ae52bf5488db2380af4c8448d278cc26820e393bb09a5997381fbc896f9",
+          "operator": "context_utilisation+context_utilisation+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5716bbd115a652a5f4f23be4b685e4cdc2b42ffc6b6c67ea5c1b5646cb02e097",
+          "operator": "prompt.semantic_rewrite+temperature",
+          "quality": 1.0,
+          "tokens": 2645,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e5c1a7c245c470e1fec71324ad2be2c1867f97bf25b80dcd12e826ac4199a21f",
+          "operator": "temperature+model+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2609,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "55e1fee1e986256bb4cdf4a55bf1f01070c6a2f2fcca3d4070cdf88e26b4d425",
+          "operator": "prompt.semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2645,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ea490173caaef97a00be4810259c7b81f18e4b93666a69bfb927ac31b1b7fe67",
+          "operator": "max_output_tokens+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "b5be4aca342d9395fad57337e2328641e9035f0f1906afc784890a74c45caf18",
+          "operator": "drop_tool+prompt.drop_line",
+          "quality": 0.5416666666666666,
+          "tokens": 2405,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "bff6aa87c44fe8ba6cab0b74313459c33b18b9482173e0313d47af424a713235",
+          "operator": "retry_limit+prompt.compression",
+          "quality": 1.0,
+          "tokens": 2597,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f7a5cf724ad2e1c9a87d752681c0c57b70c1b49ae9be5422043023e21aa96334",
+          "operator": "context_utilisation+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ddbd87b7d8ef4181cbef3c25b4494e4edfc6800ff4dbd16b87c49676cd8b768c",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b606fe8f2d135fe814fcc146866cedd173c3854367386779ac848c7478ebb6c9",
+          "operator": "memory+drop_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d70188d5cda31e7e7a7e6bfff39d8ec6617f1f355ef9d6da34f3da89fdf47afa",
+          "operator": "drop_tool+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dcf265ca4eeabf5053ad688849607532e453394794e6b79098cf0b2920ef9116",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2065cad7ccf0e957491ef9fb94a660668a7fd54237652215c2a038e83f72db37",
+          "operator": "reasoning_budget+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8ccaf10712b1dcce1a9e7c3c85bfc47584c2388f2fe2c09e8c5fb5f3c387ad58",
+          "operator": "context_utilisation+reasoning_budget+prompt.redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 2345,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2398e8e179ba376f40a352b0f3a2653887a54239d62bb1ae3b274dfbb078bd5d",
+          "operator": "restore_tool+prompt.drop_line+drop_tool",
+          "quality": 0.7916666666666666,
+          "tokens": 2417,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "4a72a975ac6d1b5b5a6ef26a58296c9b5d71a9a0fc22f3cbcd792c258d5e6541",
+          "operator": "prompt.semantic_rewrite+drop_tool+temperature",
+          "quality": 1.0,
+          "tokens": 2501,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "846a91092eeee8bd9cf78e005a4e94da70e5bf1884a3df25ddb08e09ee268c78",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1a6df82148ac8e098ac35350c93a4fef4e1045c9d6d62b79ed053e39b9c96f59",
+          "operator": "max_output_tokens+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "9c8b20cb0262c2787a9f3375f284ad1bbe427a6840afa0407500a14629de3e36",
+          "operator": "memory+context_utilisation+restore_tool",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.039691307,
+      "wall_time_s": 1.0397486889996799,
+      "tracemalloc_peak_bytes": 1987608,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 43,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 61,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 10,
+      "selected_config": {
+        "system_prompt": "[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 64,
+        "tools": [
+          "kb_lookup"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0,
+        "max_output_tokens": 128
+      },
+      "dev": {
+        "input_tokens": 2021,
+        "output_tokens": 12,
+        "total_tokens": 2033,
+        "model_calls": 12,
+        "tool_calls": 3,
+        "steps": 15,
+        "cost_usd": 0.0002045,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 169.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1527,
+        "output_tokens": 9,
+        "total_tokens": 1536,
+        "model_calls": 9,
+        "tool_calls": 2,
+        "steps": 11,
+        "cost_usd": 0.00015450000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 170.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 149065,
+        "output_tokens": 753,
+        "total_tokens": 149818,
+        "model_calls": 753,
+        "tool_calls": 254,
+        "steps": 1007,
+        "cost_usd": 0.0150571,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 144857,
+        "output_tokens": 732,
+        "total_tokens": 145589,
+        "model_calls": 732,
+        "tool_calls": 245,
+        "steps": 977,
+        "cost_usd": 0.0146321,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "010c40b134d85e0f897b17548b547614f6d5d8fd283b867a853f177302181878",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "028266d5ea825e125c67f815e2cab5f06031b4119544c6d5a6a60d022787cd0a",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8bb9686448739455dd2790aa528f81dbeec742ba94393a56377f84034771ec8a",
+          "operator": "reasoning_budget+prompt.compression",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a634de321503b19b9b2f7afd4a16fae620b570a9d6d882fd2e8d315bcdda7b9e",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "cb6ed6a04a453063c39140a05481e3d645b88731e4598cae70094901a2f6aeba",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b1c1c8d3108412dae075b767a3d3702229120a77bf96b11c7d47ea5801727a79",
+          "operator": "restore_tool+tool_call_limit+prompt.redundancy_elimination",
+          "quality": 0.875,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "226942ab790f1bc320a50ae4dbc8b3a526274bab1a13d28675d63eafdad4f889",
+          "operator": "max_output_tokens+retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d8bf66eec52c517df20654683b5660e64c34a9a26603b026830a08de2d63b448",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dcf265ca4eeabf5053ad688849607532e453394794e6b79098cf0b2920ef9116",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "33e3c8edf809017433d67c8ab2a74460b45e648a8f10bbb505efd4b1ebce696e",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "779a22b3c53fa283dcec7521f7c1b8675c79150e7aaa130ae241b72f530f6ab6",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b17bc364df968502522118482044dd27a9eb8182ef2c7c745322d3bce535c477",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "206b3853df039a9d5a5c8f001bb212eaf57b75b08c75cf475578b17cf0d7e587",
+          "operator": "crossover+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5e233cd5fe2b003ce2c5a0625deca0828c6e390f4fdd1411c4e287b7630b9217",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "26020f549c5af6f2e97f20980666d29476bcfc52c44eee449782528e188fe31a",
+          "operator": "crossover+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ac14537480fd24937f12d0763abb1d175c09a3a1c3bdcb04ae53a4df8e65401b",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8fbf36cd4985ee96effa17e811d9cf6fb9672b4cfe888ac6a9a023a01931dc48",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "57ca49a5d5788747916330f84803340da61d6d909ea59fa8ab53aa9c3da60a31",
+          "operator": "drop_tool",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c56e1b2f66c757b06d65f7a1a4ae12715b1546404dbf04dfac9d541d1da63112",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "b2e4c0302c4dcd064ec1e5fddaa9d4e7cb2cadf9d2d24810f4c075fe9c6601c6",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "53509ab2c66535d3ad0acfa3c1c0e3b9d37e672487e099c2e1afeb0af0c14080",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "05f7a4bd75aebdbeb9c9e72066a25a42112f7c0b3d8c767da18ae1f98da35b6a",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "b2bf6ba24b0022c0e35ee48bb4ba1f8b2989113015a2d21fc6ac116504ee08a9",
+          "operator": "temperature",
+          "quality": 0.9166666666666666,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "53c0693ff172c0eae83bd3ecf10496ab05e06a13d20e89f59b829b1bf1daa833",
+          "operator": "prompt.semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2537,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8f7282d3c68b9b23396181a5d6b29ae63e52c4dcd3277d8db96eaaf9e09937a7",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e285e46a03b82b76075151c3a8bb6edbedc7176b087e26e992f8bdeb699e7d88",
+          "operator": "restore_tool",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6b41dda01a873ed0d6a818f38b70757e0872a9d2b40b99115a0b676bb716ceb3",
+          "operator": "temperature",
+          "quality": 0.9166666666666666,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "1b8aa097511852ae7030fc4c064dbb5feb78a6ae5546f053213dc9c239c7dcb9",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "f6deca167b121336ac440227836c441c2baff399b3c5b7933ae57ede267bbc55",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c2d4f945401bf1f8e401cb5d9e4d50ad9031cf5b61a83128b7ed5726af5cc533",
+          "operator": "crossover+temperature",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a52f256469d5d0528453b0c2982bac4f2b0a4bc439dca6c20b58bd0d04ada863",
+          "operator": "drop_tool",
+          "quality": 0.9166666666666666,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ac6e22313a89ca80ba29ca9bdb08a741093cf3cf5db7df61ae6ad81ea6eab5a6",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "5eb1a249474453ad34a3793383b6c3be2cc91806291e88422bdba791579c97fc",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "1a427f07b49f3a6d1f924622d31e41c698d5cb241a9dd2de66fd3d781d93be40",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2237,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1ff38f57fbae49511767a523db2fc5aadc3a97858dfa1c507be7fb08748e54b7",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "a81ab1b6a341a80338070beed1ce5e822618b33c26f0a1b673c2c85a2676aa71",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8ebf77676135e95455c365d7423dc9c9fa7c131197319b4a05ce5a01237eaf4e",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7962eca3ffa6b6c7335bfe716d56f91cf7d6f6f7047d0d2e191b7dd976ea06d1",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "03d70706eb9df81dcddabd87632dbd9ce84f93be710a72ec8d66d66e9979b26f",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8b7f29e3a0efee4b02f9b251215b22aae9b6962561e2f29e2ec74a158d555c32",
+          "operator": "crossover+drop_tool",
+          "quality": 0.875,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "62a6cfcdf1d9809a3713e08fd0ca627ee16b600d1a8ae2a43ac06073a6f68a10",
+          "operator": "prompt.compression",
+          "quality": 1.0,
+          "tokens": 2333,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "fa8cfa38f64a57a587829211f6eeb7d11da6dab45e047ca614d0005210880b8a",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2177,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cffeaf4811aedd67e1529e68934f1aaf77ced31ce102bd670a3f2d612fba3409",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e2fe17e4b1a7785e000ee5bf14fd5145a0289f60d19124991b887acc147a8796",
+          "operator": "restore_tool",
+          "quality": 1.0,
+          "tokens": 2357,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0c4108e95e05e9e8237d6958299723548ec864126e81c57b21172b8f8ad1a53b",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3e5fc925a7167e8533a97b9edb2a5c7538443761a6483e0c10c417685b3e7cf7",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2177,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8738d306741c882fe539f519aee34f16e6b7d43c63d48376327460620852c8dd",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2297,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "18d41438890552ea24b5a1a6994e5d6cd74535b5c020ada353a2fb9d357461fb",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8ad1d17bf8b64877fc9ca5a07b10133cfe3c51d32de661943cbfca56a3e78f43",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2141,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "122a5377b8a7889e0727209369e1333c1da2cc3bc1ccf26e1fc00db6293d6635",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "73efe252907368fce88d4dd85b63b935f9cddd8cf70a15c483e93fe058b92cc0",
+          "operator": "model",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9da4f3ae65cb61d830f2e955812c167df83e55f165b5cd3726b47269279a53b6",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 1889,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "68bba14ac179cc2f0c533c6d02c8a5c8036fd167a5108ea464146de6b95a77f2",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "acea61e9cc1f55f473f87045afcbb8d6425221f37e7ecc8a64cb869b176c1abc",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2237,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2570386360ff5307e7037c70aa3c09579424d1ba01c02b2d1a6e195b89e7c32c",
+          "operator": "crossover+restore_tool",
+          "quality": 1.0,
+          "tokens": 2153,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dae8928975a55afa72c201bd1f3c46bfd1fb2873eeb12926db4892eba42a8110",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2177,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d4543769df3bcb811c6ef17addd90421def7496ae273096b91db15b37178199e",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6d095167a28eb19c1d86a129b34f1d1eaeb240c78cc1c12f670cac2b7ffd53cc",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e78f2a3c566e533cbeb65f0dd2e0cf851f7aaac2315517e8e5ee5e056d9585ad",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a5a33fef21988c60bb6e096503a2e6f6d95adbe4052f782700f68bf615cbb6fd",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2237,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5e7cd2ddabcaac2052a9dd83c42225f4ffb30850fd6b72b9da1d7c4bbe0c9f9a",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.7341602000000003,
+      "wall_time_s": 0.7342213350002567,
+      "tracemalloc_peak_bytes": 2081424,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "baseline",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2681,
+        "output_tokens": 12,
+        "total_tokens": 2693,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.00027049999999999996,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 224.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2022,
+        "output_tokens": 9,
+        "total_tokens": 2031,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.000204,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 225.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4703,
+        "output_tokens": 21,
+        "total_tokens": 4724,
+        "model_calls": 21,
+        "tool_calls": 12,
+        "steps": 33,
+        "cost_usd": 0.0004745,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.027657704000000116,
+      "wall_time_s": 0.027660020999974222,
+      "tracemalloc_peak_bytes": 69131,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "compression",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\ncareful reading matters when selecting the appropriate response for the current message.\nNote that consider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0
+      },
+      "dev": {
+        "input_tokens": 2285,
+        "output_tokens": 12,
+        "total_tokens": 2297,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.0002309,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 191.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1725,
+        "output_tokens": 9,
+        "total_tokens": 1734,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.0001743,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 192.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4010,
+        "output_tokens": 21,
+        "total_tokens": 4031,
+        "model_calls": 21,
+        "tool_calls": 12,
+        "steps": 33,
+        "cost_usd": 0.0004052,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.027457644999999697,
+      "wall_time_s": 0.027472873000078835,
+      "tracemalloc_peak_bytes": 68723,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 55,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "Please make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+        "memory_policy": "all",
+        "memory_k": 2,
+        "reasoning_budget": 0,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0,
+        "model": "mock-small"
+      },
+      "dev": {
+        "input_tokens": 2345,
+        "output_tokens": 12,
+        "total_tokens": 2357,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.00023689999999999998,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 196.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1770,
+        "output_tokens": 9,
+        "total_tokens": 1779,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.0001788,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 197.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 147178,
+        "output_tokens": 681,
+        "total_tokens": 147859,
+        "model_calls": 681,
+        "tool_calls": 337,
+        "steps": 1018,
+        "cost_usd": 0.014854,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 142727,
+        "output_tokens": 660,
+        "total_tokens": 143387,
+        "model_calls": 660,
+        "tool_calls": 325,
+        "steps": 985,
+        "cost_usd": 0.0144047,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "43a2df34cdb5b22598669e1fcba79433768676a7c681c2fb9cf7b25870cd0c58",
+          "operator": "model+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2477,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a634de321503b19b9b2f7afd4a16fae620b570a9d6d882fd2e8d315bcdda7b9e",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e88100045b9b415f6399c29518f67011e1ee0279442c3e0f85d4e5670f9d798c",
+          "operator": "temperature+reasoning_budget+temperature",
+          "quality": 0.8333333333333334,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c78c8b659a68dd18a40a689be3a117d7859706c906880859e937dd2b93755a4e",
+          "operator": "drop_tool+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "40c05594caf259acb6ef67270540ea2af6cd0e945cbc93b7a74cde56e67e2078",
+          "operator": "drop_tool+context_utilisation+temperature",
+          "quality": 0.7916666666666666,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "d8bf66eec52c517df20654683b5660e64c34a9a26603b026830a08de2d63b448",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "028266d5ea825e125c67f815e2cab5f06031b4119544c6d5a6a60d022787cd0a",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "206b3853df039a9d5a5c8f001bb212eaf57b75b08c75cf475578b17cf0d7e587",
+          "operator": "model+prompt.restructuring",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "871a8c0084b80bc4d6d36c9c3f61cca751d0ee16c2b409675279fd0738959a09",
+          "operator": "tool_call_limit+temperature+context_utilisation",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "1b58b158a312020a1476c59b3dd4e2fc96cd8dba7f7859fd6a79ba91e86bc490",
+          "operator": "prompt.drop_line+model+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2357,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0f152545d6f9a336d6f316cfdd949b0904c428fdbb03315f1e58087707d89e8d",
+          "operator": "retry_limit+context_utilisation+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "b7dc919b06fca6c3c308ea2fac6030727e25b6fb0112512d654b0aca622596de",
+          "operator": "context_utilisation+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6282a67a52db09307252df1f8313e94b7ada8f62f587fe2bd43d2e5751b590d1",
+          "operator": "prompt.restructuring+memory",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6dffb0eacacad4601431943b5931d0532b088603cb514bf8a561617b0a49dcbe",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "85ca7c1e518731d0c0d09102869d3405682acf3fd2785ff7f67a84686389e591",
+          "operator": "temperature+temperature+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cb6ed6a04a453063c39140a05481e3d645b88731e4598cae70094901a2f6aeba",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "226942ab790f1bc320a50ae4dbc8b3a526274bab1a13d28675d63eafdad4f889",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "02a920c87d29b9e3c605781eefd05a941c41edcb1beeaf84d2aeb0dc3b1d05f6",
+          "operator": "max_output_tokens+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "003cf94c9dd216be6de0d68235408ae6609b6d880f2732869082a40380d28460",
+          "operator": "memory+max_output_tokens+restore_tool",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a37455aad5f471f626e75e610a14e8d276b6e0846b09526f115a3d1176082cf3",
+          "operator": "restore_tool+drop_tool+temperature",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "010c40b134d85e0f897b17548b547614f6d5d8fd283b867a853f177302181878",
+          "operator": "drop_tool+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7d15e6ef4aec1f823c0520aba9757c60ef64ce65d7096b6f15b514f11a532095",
+          "operator": "retry_limit+model+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dcf265ca4eeabf5053ad688849607532e453394794e6b79098cf0b2920ef9116",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9e848e026f911ed04193470d0657a504edd4bbb1e5951dce05368e0c9d91f5f5",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "5c31971d8b745cbaee6a34210d01fd6fd11c80f9631395debbbe659113533857",
+          "operator": "restore_tool+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "af6720e4df5de82f0b51bf9238b97de0ee98144fa1f07df40c09cfd474701923",
+          "operator": "temperature+tool_call_limit+model",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "06e09f21f25f3654a10c809eca3c55fce884500bfa8987f490ac124f495d8a96",
+          "operator": "prompt.compression+drop_tool+tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2537,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "51e79f9bc8dea4760d2d3de2382d8cbae371d0c7eefd4342311f128bf3d6ea32",
+          "operator": "max_output_tokens+restore_tool+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "091a63d0eeb1873b8e3e706f0f7747de5f56f5d3bf19c41ef4293ef1fab7109b",
+          "operator": "retry_limit+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "291ebf3f308e5049cca2aa01aeab5379275318fa76af853f6c1b2a09492fb12f",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "fb0b5ea3a4c79d41899d2443c93197f7ecb914178acac7bf9c8dcb2183d144f1",
+          "operator": "context_utilisation+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "19cd71e6422cab945230d5139276ff7eecaa9d1f01b53ebf9ac087432b9fd543",
+          "operator": "memory+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2549,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "928fc89054c40c46feb8cd8318782335ad8804abff5d7498b7410be6ad3c75da",
+          "operator": "tool_call_limit+memory",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "562298358545a218c6a3e247eecf3d4e140822ed3f32e88d53418ad8994e293c",
+          "operator": "model+model+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ec5a3177c6b61cfc10840e803243086c0f8f3f19648087b24dbebf5b8043000f",
+          "operator": "prompt.compression+model",
+          "quality": 1.0,
+          "tokens": 2597,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e640512dbbc883716e4c991d37b39908d1fc8ff7075c2be2960dca607f196b1c",
+          "operator": "model+temperature+memory",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2065cad7ccf0e957491ef9fb94a660668a7fd54237652215c2a038e83f72db37",
+          "operator": "reasoning_budget+restore_tool+temperature",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "adc8efd0d11a0a0dc988227d1fc901dc32cc89b2355931fe073543d9a3d5fa44",
+          "operator": "context_utilisation+context_utilisation+prompt.example_reduction",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cc3ae0404553cccc7a14321dca8f25b79227f7d68b8068c5fbcbcab1d7e7d69b",
+          "operator": "prompt.semantic_rewrite+retry_limit",
+          "quality": 1.0,
+          "tokens": 2669,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "01d3f2779015a0c757261a1497d4522bdc399d9e33a96ccc5e8f019568867115",
+          "operator": "drop_tool+prompt.redundancy_elimination",
+          "quality": 0.875,
+          "tokens": 2369,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c52ff53258080c79ea2a123ee1f4cc71a089762842a79ffd36211677be594237",
+          "operator": "retry_limit+temperature+drop_tool",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "53a5e34fbefcbdca293bd7dbe1eac5307bf8e25b61cdbf47d0d5a01b787fe3eb",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2501,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "33e3c8edf809017433d67c8ab2a74460b45e648a8f10bbb505efd4b1ebce696e",
+          "operator": "memory+drop_tool",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "77502f35d1c7cbe3d4637411a2e968a4bed04d63f64a77f96032dcdedf6c49d3",
+          "operator": "retry_limit+model+max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3a26dab362b355db1de06b58868fc4eae7a8d55edfdb007ee876e8c948e89bb6",
+          "operator": "model+prompt.reordering",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "05e4316357c0c9d03b298b5f8b681c67927c637a0af44f74269f003aac438e0f",
+          "operator": "prompt.compression",
+          "quality": 1.0,
+          "tokens": 2597,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7d7af99c0d741dd9b3f1b997336f0684509961083a1565903379ca4ef6eeb393",
+          "operator": "memory+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "72ceb018a5fff97db70786b9fd84db50e0ed8e5acf3cbfe4b13615582c64a39a",
+          "operator": "retry_limit+memory+model",
+          "quality": 1.0,
+          "tokens": 2441,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d11c65a41308e0376a65b699efef7312864f81b6726bf27279ab3ea13d435823",
+          "operator": "prompt.drop_line+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2489,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a248afa1188356577e33912be92aec1c7ec7f9198ad59b99f1902f4a2e74c9fc",
+          "operator": "reasoning_budget+model+memory",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8362f0e528d51f4cb1cce5464b6dbc7ebf915ffe8204c622dce4fe52fdd140d8",
+          "operator": "retry_limit+context_utilisation+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "dddaf87e57a61ab249961c041aa6fcafca307de451e9656f759a6fbbea055624",
+          "operator": "context_utilisation+tool_call_limit+context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a0b219082c93885e0f91fe995d2e6898eb7da2a65d712a41cf6a2f891f2022d0",
+          "operator": "memory+prompt.example_reduction",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "790127beace20d17310a714ae897360e5e43c4535cbab52ce0746d93462364d8",
+          "operator": "drop_tool+tool_call_limit+prompt.drop_line",
+          "quality": 0.875,
+          "tokens": 2237,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "8952427ee7cdf6dbec295bbb75405fa51ac69accb73d191f57269b566563632c",
+          "operator": "max_output_tokens+max_output_tokens+prompt.example_reduction",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.9363499449999999,
+      "wall_time_s": 0.9364484859997901,
+      "tracemalloc_peak_bytes": 1788938,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    },
+    {
+      "method": "evolution",
+      "seed": 44,
+      "provider": "mock",
+      "model": "mock-small",
+      "max_model_calls": 969,
+      "search_candidate_evaluations": 55,
+      "search_stop_reason": "early_stopping",
+      "generations_completed": 9,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.",
+        "memory_policy": "none",
+        "memory_k": 1,
+        "reasoning_budget": 128,
+        "tools": [
+          "kb_lookup",
+          "order_status"
+        ],
+        "tool_call_limit": 1,
+        "retry_limit": 0,
+        "model": "mock-small"
+      },
+      "dev": {
+        "input_tokens": 2021,
+        "output_tokens": 12,
+        "total_tokens": 2033,
+        "model_calls": 12,
+        "tool_calls": 7,
+        "steps": 19,
+        "cost_usd": 0.0002045,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 169.41666666666666,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1527,
+        "output_tokens": 9,
+        "total_tokens": 1536,
+        "model_calls": 9,
+        "tool_calls": 5,
+        "steps": 14,
+        "cost_usd": 0.00015450000000000001,
+        "cost_source": "estimated",
+        "token_source": "estimated",
+        "quality": 1.0,
+        "mean_tokens_per_record": 170.66666666666666,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 130087,
+        "output_tokens": 681,
+        "total_tokens": 130768,
+        "model_calls": 681,
+        "tool_calls": 329,
+        "steps": 1010,
+        "cost_usd": 0.0131449,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "optimisation": {
+        "input_tokens": 125879,
+        "output_tokens": 660,
+        "total_tokens": 126539,
+        "model_calls": 660,
+        "tool_calls": 317,
+        "steps": 977,
+        "cost_usd": 0.0127199,
+        "cost_source": "estimated",
+        "token_source": "estimated"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "43a2df34cdb5b22598669e1fcba79433768676a7c681c2fb9cf7b25870cd0c58",
+          "operator": "model+prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2477,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a634de321503b19b9b2f7afd4a16fae620b570a9d6d882fd2e8d315bcdda7b9e",
+          "operator": "drop_tool",
+          "quality": 0.875,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e88100045b9b415f6399c29518f67011e1ee0279442c3e0f85d4e5670f9d798c",
+          "operator": "temperature+reasoning_budget+temperature",
+          "quality": 0.8333333333333334,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c78c8b659a68dd18a40a689be3a117d7859706c906880859e937dd2b93755a4e",
+          "operator": "drop_tool+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "40c05594caf259acb6ef67270540ea2af6cd0e945cbc93b7a74cde56e67e2078",
+          "operator": "drop_tool+context_utilisation+temperature",
+          "quality": 0.7916666666666666,
+          "tokens": 2429,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "d8bf66eec52c517df20654683b5660e64c34a9a26603b026830a08de2d63b448",
+          "operator": "context_utilisation",
+          "quality": 1.0,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "028266d5ea825e125c67f815e2cab5f06031b4119544c6d5a6a60d022787cd0a",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "82896af081c4c0d65e015c745ef22df3c0b8895b4b50779eb5df54e4e771c55a",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "715a268a39d1d47854958b1124a7d3d3971a5547652107c4d5e212b6535d632d",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c889fbb2fb446c84d2a751fad008853d6ff6ebfb81a34f13823a8623126a3341",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0b936a9e9371e511a7534f8b403039076ae027377db5f4d5e998e25b68da4818",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2477,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "92a184bea3ee12728660c3096d7a403723b563e62cb9d7ca4426003ead64266f",
+          "operator": "prompt.drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 2309,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "353f78dce9ced062219abd7aebd4eff5944653421a0045606670134a6ee70dc9",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2477,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3569f2bda3ef3218cd6ef15f946d16b92b405193c4dbf16f1deb803590af331e",
+          "operator": "crossover",
+          "quality": 0.875,
+          "tokens": 2693,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "872063d92f1430dbee117d52041e2537184f6086194da58f38b1349a32834b65",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "046843928d1e1dea9c293f82d787c57f314cbafbb587a9e7c8f0a0da22270b35",
+          "operator": "prompt.compression",
+          "quality": 1.0,
+          "tokens": 2525,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "8bca3ee5e2efe0a3eeeefd3b4d699e096ee368cf4d9fc38c26c458fa1a786f0a",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "49b00dd1997d6327b41d5b9557b979424f9457fee3fd96ac6390ad1986151fea",
+          "operator": "prompt.drop_line",
+          "quality": 0.7916666666666666,
+          "tokens": 2321,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "914a050c75efb732f24d0f33be3175fb400724b1714879a26f2a64698a8398ff",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2621,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "47e1dc67dc92a89a8b4430f6d61633f8d70332673394588935cf95256b9c44b8",
+          "operator": "crossover+tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2621,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3e24feeff8571178d71bdbded138b15ee1734fa67d0a3299d9102161fc4f1590",
+          "operator": "prompt.drop_line",
+          "quality": 0.6666666666666666,
+          "tokens": 2321,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "ac0279abc2e7d08559c93b4f038962aa4d0580f6444101c241cae27f83c49e3a",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c3fc2e2e3212fe32f659e5655c428463e1ce441ea3ea2b3f4952855a7f2eba76",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2477,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "35fd7a7f5021cca59fe2184b1e868253eacd61947dab0957356dcb23dcfa9458",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2273,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7b6fd4acb45c728ee37c9fb4015646f8ccb0220a84b24e81be022f188199e729",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d864f60daa764ec8db6a6f3cda238e15302a270aa8e490bca28fbbd9655bb47d",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "c3c02a5c27be007123203c9c686c814973c3032df5ef3be0f33544b925869a68",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "08237e7d2c84a630b57d01aadfa1ca8d3f2715797e6758b6af54b421d96ddf53",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e571b30154e826d3632ffd8a1f867564ec83da72f1fdbe99979ae7047546810f",
+          "operator": "prompt.compression",
+          "quality": 1.0,
+          "tokens": 2213,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "da3607348c808a0ac422773010905988b9e8237c88429fc36a1bef373e9cbc67",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a1096d2a95a34c99531c09d2aa443127655cde4837adbbb64907757ee2084740",
+          "operator": "reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2561,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "98f8c3bcb866f2155dfaeeb6b52402fae038e181e8d72cb8d5681fc7fd829da0",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "e33d236bccce13a04a6ea4a036d523625047a1cfd4029784a6635fbf82f425fe",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2213,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3277c8635acf66183969aff171a8e540b77ab12667a14fa84077d862a158fe22",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6f8420a0f7e1cf7dd2f51ee063db664517e7c88193febddc10ff253818810d3a",
+          "operator": "prompt.drop_line",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2df38963fb3982b8f9da016cc52a1352ae0d4c15c62dbb2ce3a4c4f5ae950c17",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2225,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6ac9dc06b2832c28377c789614c147ca2e84341c64f148aa7e0ab5f20c124bb6",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2477,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d39de1b584b64f375d2f8966ca8d2f80c076731e9a8162a5bcca6dad7c6b2402",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c7d673ac88c4ee0c6a39d41e98261e9bb12790deea8f88ae0467f026c0477a97",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2213,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2c09d27ecba0de1b1e09cc9d62a68740ac2c86a20414e37e227a2032c5988f1d",
+          "operator": "drop_tool",
+          "quality": 1.0,
+          "tokens": 2093,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "a8aec00a1aec075a636b937615a4141cbd14cc917e9e2c5a153dca3c29a74fd8",
+          "operator": "temperature",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "65157052e6e649bb68f38756c381fdfbbc1a01a658075ebc986880a44abfac60",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2213,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "40739b982e45e181d32b86719afa0679aa3d29e2deb73f135a3594178bce8277",
+          "operator": "prompt.compression",
+          "quality": 1.0,
+          "tokens": 2069,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "69e2c38d239390c78faf4da65a81d676b17e1f6d7edfaf6bfe4daf4029b35b85",
+          "operator": "crossover+temperature",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "2eac0626b4b0fe9239ee37bfa938e8af228d4683c4cf6ca8947b0b02e3e0eab6",
+          "operator": "max_output_tokens",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3ed7153acf60286daeb915cc8e46f28a475f2aabc954dcf62d64c59a1bef96e7",
+          "operator": "tool_call_limit",
+          "quality": 0.875,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "e861c1f7d6047b107b2b59a5b6f7f31fcbbcb31e4adf967a505c6ebd0e63a1ac",
+          "operator": "crossover+reasoning_budget",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "3a92ee0ce70baec63f1e4967417468c6affb3412a0c1ff193dd78d095ed0dec7",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "9f97271c2bc7a6e32531efe6fb74a3cc4eb6392486ad84f1c255072bd0d11241",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2213,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "1c746720bb5106436ffd4eaaedf4613fb52c577f3d68d425435c859b413c05e8",
+          "operator": "crossover+drop_tool",
+          "quality": 0.875,
+          "tokens": 1769,
+          "model_calls": 12,
+          "feasible": false
+        },
+        {
+          "fingerprint": "714728d3dbdd23212253b7483b47b1cc1dd68d4e6e75d364ef1dff373c7b2fc0",
+          "operator": "tool_call_limit",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "881b6304dadf538ce29e1d33ecf0e70237ff1a68f7e6a269465adae661658068",
+          "operator": "retry_limit",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "78fbd2852123ade0d1bee99209321055c6eaae15340c7ec7633855380192cbd7",
+          "operator": "crossover+temperature",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "317c87b5bdee9bd77f6aaf20bb091107aa137ecca7b005e99ed62089f71b5b5a",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 2033,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "94082f37747d3e51de1cb0b00ca58cf63773d1271e6f132ba4ecb84b657ecb4a",
+          "operator": "memory",
+          "quality": 1.0,
+          "tokens": 2285,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 0.6290527349999997,
+      "wall_time_s": 0.6291832879996946,
+      "tracemalloc_peak_bytes": 1880674,
+      "process_peak_rss_bytes": 38031360,
+      "model_version": "mock-small@mock-v1"
+    }
+  ]
+}

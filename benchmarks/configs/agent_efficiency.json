@@ -1,0 +1,25 @@
+{
+  "name": "agent_efficiency",
+  "engine": "agent",
+  "baseline": {
+    "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Answer with only the label billing, delivery, access, or general.\nIf the message mentions \"refund\" or \"invoice\" or \"charge\" or \"payment\", answer \"billing\".\nIf the message mentions \"parcel\" or \"shipping\" or \"tracking\" or \"courier\", answer \"delivery\".\nIf the message mentions \"password\" or \"login\" or \"locked\" or \"sign in\", answer \"access\".\nOtherwise answer \"general\" for all other messages.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent.",
+    "memory_policy": "all",
+    "memory_k": 2,
+    "reasoning_budget": 128,
+    "tools": [
+      "kb_lookup",
+      "order_status"
+    ],
+    "tool_call_limit": 1,
+    "retry_limit": 0
+  },
+  "evaluator": {
+    "scorer": "contains"
+  },
+  "constraints": {
+    "tool_allowlist": [
+      "kb_lookup",
+      "order_status"
+    ]
+  }
+}

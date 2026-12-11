@@ -1,0 +1,12 @@
+{"id": "educational_simulation-dev-01", "input": "Explain a shadow investigation.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-02", "input": "Design a fair ramp test.", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-03", "input": "Organize a leaf sorting lesson.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-04", "input": "Plan a lesson about shadows.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-05", "input": "Plan a ramp experiment.", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-06", "input": "Plan a station for a leaf collection.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-07", "input": "Prepare a shadow observation for the class.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-08", "input": "Help learners test a ramp with a toy cart.", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-09", "input": "Help a learner group leaf samples.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-10", "input": "Write a shadow activity for a sunny day.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-11", "input": "Outline a ramp investigation for a lab group.", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-dev-12", "input": "Plan a leaf investigation with partners.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}

@@ -1,0 +1,9 @@
+{"id": "workflow_efficiency-holdout-01", "input": "The door no longer latches.", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-02", "input": "Send a box of white envelopes.", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-03", "input": "The next session should start later.", "expected": "schedule", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-04", "input": "Can we inspect the ceiling in room B?", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-05", "input": "Could we order spare markers?", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-06", "input": "We need a new date for the meeting.", "expected": "schedule", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-07", "input": "The corridor light is off.", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-08", "input": "The front desk needs more pens.", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-holdout-09", "input": "Which slot follows the lunch break?", "expected": "schedule", "metadata": {"synthetic": true}}

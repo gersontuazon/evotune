@@ -1,0 +1,12 @@
+{"id": "prompt_compression-dev-01", "input": "I love the new layout.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-02", "input": "I hate the new colors.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-03", "input": "The copy is on the table.", "expected": "neutral", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-04", "input": "The demo was excellent today.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-05", "input": "The printed copy looks terrible.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-06", "input": "The session starts at nine.", "expected": "neutral", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-07", "input": "We are delighted with the update.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-08", "input": "The wait was awful.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-09", "input": "Two folders arrived on Tuesday.", "expected": "neutral", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-10", "input": "That was a wonderful surprise.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-11", "input": "I am disappointed by the change.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-dev-12", "input": "Version three is available.", "expected": "neutral", "metadata": {"synthetic": true}}

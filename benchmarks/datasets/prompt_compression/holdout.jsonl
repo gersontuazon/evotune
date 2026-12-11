@@ -1,0 +1,9 @@
+{"id": "prompt_compression-holdout-01", "input": "The sound quality is excellent.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-02", "input": "That crackling noise is terrible.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-03", "input": "The desk is next to the entrance.", "expected": "neutral", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-04", "input": "The replacement fits, and I love it.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-05", "input": "I hate how this feels in my hand.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-06", "input": "The demo lasts twelve minutes.", "expected": "neutral", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-07", "input": "Our club is delighted with the display.", "expected": "positive", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-08", "input": "The workshop left me disappointed.", "expected": "negative", "metadata": {"synthetic": true}}
+{"id": "prompt_compression-holdout-09", "input": "The blue kit has four pieces.", "expected": "neutral", "metadata": {"synthetic": true}}

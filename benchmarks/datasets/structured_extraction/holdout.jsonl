@@ -1,0 +1,8 @@
+{"id": "structured_extraction-holdout-01", "input": "Item type kit was returned, reference MY-28.", "expected": {"answer": "kit", "reference": "MY-28"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-02", "input": "VQ-79 is the reference on the card.", "expected": {"answer": "card", "reference": "VQ-79"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-03", "input": "Log the token from tray three under reference XL-32.", "expected": {"answer": "token", "reference": "XL-32"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-04", "input": "Fetch the kit whose reference is ZA-90.", "expected": {"answer": "kit", "reference": "ZA-90"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-05", "input": "A card labeled with reference GP-71 is ready.", "expected": {"answer": "card", "reference": "GP-71"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-06", "input": "In this record, reference RD-65 identifies a token.", "expected": {"answer": "token", "reference": "RD-65"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-07", "input": "Read the reference YO-49 printed below the kit barcode.", "expected": {"answer": "kit", "reference": "YO-49"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-holdout-08", "input": "Object type: card; the reference on the reverse is IN-36.", "expected": {"answer": "card", "reference": "IN-36"}, "metadata": {"synthetic": true}}

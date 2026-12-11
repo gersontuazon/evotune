@@ -1,0 +1,9 @@
+{"id": "educational_simulation-holdout-01", "input": "Coach a student measuring a shadow.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-02", "input": "What should a ramp worksheet cover?", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-03", "input": "Set goals for a lesson on leaf features.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-04", "input": "Suggest a shadow lesson for a small group.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-05", "input": "Help a learner compare two ramp angles.", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-06", "input": "Draft a guide for a leaf detective activity.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-07", "input": "Outline how a moving shadow can be studied.", "expected": ["prediction", "evidence", "revision"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-08", "input": "Explain how to investigate a ramp safely in class.", "expected": ["hypothesis", "control", "measurement"], "metadata": {"synthetic": true}}
+{"id": "educational_simulation-holdout-09", "input": "Help a student compare unfamiliar leaf samples.", "expected": ["observation", "comparison", "classification"], "metadata": {"synthetic": true}}

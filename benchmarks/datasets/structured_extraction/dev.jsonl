@@ -1,0 +1,12 @@
+{"id": "structured_extraction-dev-01", "input": "Intake sheet: kit; reference KF-17.", "expected": {"answer": "kit", "reference": "KF-17"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-02", "input": "Reference TR-62 belongs to the card.", "expected": {"answer": "card", "reference": "TR-62"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-03", "input": "A token is logged; its reference is JJ-31.", "expected": {"answer": "token", "reference": "JJ-31"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-04", "input": "The card's reference code: EB-83.", "expected": {"answer": "card", "reference": "EB-83"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-05", "input": "For the kit, copy reference UC-16.", "expected": {"answer": "kit", "reference": "UC-16"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-06", "input": "Under reference BN-58, file the token.", "expected": {"answer": "token", "reference": "BN-58"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-07", "input": "New reference WJ-24 on the kit inventory card sleeve label: type is kit.", "expected": {"answer": "kit", "reference": "WJ-24"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-08", "input": "Issued object: card. Reference: FD-37.", "expected": {"answer": "card", "reference": "FD-37"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-09", "input": "Record the token as reference CA-97 in the index.", "expected": {"answer": "token", "reference": "CA-97"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-10", "input": "Inventory is updated for a kit with reference SA-40.", "expected": {"answer": "kit", "reference": "SA-40"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-11", "input": "Use HT-53 as the reference for the scanned card.", "expected": {"answer": "card", "reference": "HT-53"}, "metadata": {"synthetic": true}}
+{"id": "structured_extraction-dev-12", "input": "Reference NV-21 (object type: token) was checked.", "expected": {"answer": "token", "reference": "NV-21"}, "metadata": {"synthetic": true}}

@@ -1,0 +1,12 @@
+{"id": "customer_support-dev-01", "input": "Can I get a refund for the duplicate item?", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-02", "input": "The parcel is still missing.", "expected": "delivery", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-03", "input": "I forgot my password.", "expected": "access", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-04", "input": "What are your opening hours?", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-05", "input": "Where can I download the invoice?", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-06", "input": "How much does shipping cost?", "expected": "delivery", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-07", "input": "My login fails after the update.", "expected": "access", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-08", "input": "Which languages are supported?", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-09", "input": "This charge appeared on Friday.", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-10", "input": "The tracking page has stopped updating.", "expected": "delivery", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-11", "input": "I am locked out of my account.", "expected": "access", "metadata": {"synthetic": true}}
+{"id": "customer_support-dev-12", "input": "Where can I send feedback?", "expected": "general", "metadata": {"synthetic": true}}
