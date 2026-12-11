@@ -130,5 +130,4 @@ def test_registry_provider():
     assert get_provider("mock").name == "mock" and "ollama" in available_providers()
     with pytest.raises(ProviderUnavailable):
         get_provider("nope")
-    with pytest.raises(ProviderUnavailable):
-        get_provider("ollama")
+    assert get_provider("ollama").name == "ollama"  # module now installed (T04); construction makes no network call
