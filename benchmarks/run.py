@@ -9,6 +9,7 @@ import json
 import os
 import platform
 import random
+import re
 import resource
 import sys
 import time
@@ -239,7 +240,7 @@ def evaluate_method(config, dev, holdout, provider, method, search_count):
     }
 
 
-def provider_setup(name):
+def provider_setup(name, model=OLLAMA_MODEL):
     if name == "mock":
         options = {"simulated_pricing": True}
         provider = get_provider(name, **options)
@@ -253,16 +254,16 @@ def provider_setup(name):
     provider = get_provider(name, **options)
     with httpx.Client(base_url=OLLAMA_URL, trust_env=False, timeout=10.0) as client:
         tags = client.get("/api/tags").raise_for_status().json()["models"]
-        versions = [tag for tag in tags if tag.get("model", tag.get("name")) == OLLAMA_MODEL]
+        versions = [tag for tag in tags if tag.get("model", tag.get("name")) == model]
         if not versions:
-            raise RuntimeError(f"The local Ollama server does not have {OLLAMA_MODEL}")
-        show_response = client.post("/api/show", json={"model": OLLAMA_MODEL})
+            raise RuntimeError(f"The local Ollama server does not have {model}")
+        show_response = client.post("/api/show", json={"model": model})
         show = show_response.json() if show_response.is_success else {}
         version_response = client.get("/api/version")
         server_version = version_response.json().get("version") if version_response.is_success else None
     digest = show.get("digest") or versions[0].get("digest")
-    return provider, OLLAMA_MODEL, options, {
-        "model_version": digest or provider.model_version(OLLAMA_MODEL),
+    return provider, model, options, {
+        "model_version": digest or provider.model_version(model),
         "digest_source": "/api/show" if show.get("digest") else "/api/tags" if digest else None,
         "details": show.get("details") or versions[0].get("details"),
         "server_version": server_version,
@@ -356,21 +357,36 @@ def run_benchmark(name, provider_name, *, seeds=None, record_limit=None, tiny=Fa
     }
 
 
+def parse_seeds(value):
+    try:
+        return tuple(int(seed) for seed in value.split(","))
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("expected a comma-separated list of integers") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=("mock", "ollama"), default="mock")
     parser.add_argument("--benchmark", choices=BENCHMARKS, action="append")
+    parser.add_argument("--model", help=f"Ollama model (default: {OLLAMA_MODEL})")
+    parser.add_argument("--seeds", type=parse_seeds, help="Comma-separated integers")
     args = parser.parse_args()
+    if args.model is not None and args.provider != "ollama":
+        parser.error("--model requires --provider ollama")
     names = args.benchmark or (BENCHMARKS if args.provider == "mock" else OLLAMA_BENCHMARKS)
     if args.provider == "ollama" and any(name not in OLLAMA_BENCHMARKS for name in names):
         parser.error("the Ollama profile supports the three prompt benchmarks listed in OLLAMA_BENCHMARKS")
 
-    setup = provider_setup(args.provider)
-    directory = ROOT / "results" / args.provider
+    setup = provider_setup(args.provider, args.model or OLLAMA_MODEL)
+    result_folder = args.provider
+    if args.provider == "ollama":
+        model_slug = re.sub(r"[^A-Za-z0-9._-]+", "-", setup[1])
+        result_folder = f"ollama-{model_slug}"
+    directory = ROOT / "results" / result_folder
     directory.mkdir(parents=True, exist_ok=True)
     for name in names:
-        print(f"Running {args.provider}/{name}", flush=True)
-        result = run_benchmark(name, args.provider, setup=setup)
+        print(f"Running {result_folder}/{name}", flush=True)
+        result = run_benchmark(name, args.provider, seeds=args.seeds, setup=setup)
         path = directory / f"{name}.json"
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")

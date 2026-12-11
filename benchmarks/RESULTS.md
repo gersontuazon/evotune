@@ -7,7 +7,7 @@ All datasets are synthetic. Mock-provider scores measure deterministic, rule-bas
 - Each benchmark uses distinct dev and holdout JSONL files. Deterministic scorers measure label accuracy, learning-outcome keyword coverage, schema-valid exact field matches, or required response keywords and tool evidence. The selected configuration is evaluated once on holdout after every method's dev work is complete.
 - Every method uses the same hard model-call ceiling for a benchmark and seed. The ceiling covers the population × generation upper bound on complete dev evaluations plus one holdout evaluation, multiplied by the engine's upper bound on calls per record. The fixed baseline and compression each evaluate one configuration and leave unused budget. Random and GA use the same number of fresh challenger dev evaluations per seed. Actual calls can differ when candidates execute different numbers of nodes or agents.
 - Compression applies EvoPrompt's filler compression, redundancy elimination, example reduction and semantic rewrite once each per LLM prompt, with fixed RNG seed 0. It preserves mandatory lines and leaves the engine structure in place. Random draws distinct valid configurations using 1–3 mutations of the baseline and ranks them only after sampling. GA uses the stock EvoTune selection, crossover, mutation, feasibility and stopping logic. Both searches rank with EvoTune fitness and the default 95% dev quality retention floor.
-- Mock uses seeds 42, 43, 44 and the default GA population of 8 and 10-generation limit. Ollama uses seed 42, population 4, 3 generations, temperature 0 and at most 64 generated tokens per call. The GA runs first in each seed to determine the random search count. Methods run serially against the same server, so model warm-up and server-side cache can affect wall time.
+- By default, mock uses seeds 42, 43, 44 and Ollama uses seed 42. The mock GA uses the default population of 8 and 10-generation limit. Ollama uses population 4, 3 generations, temperature 0 and at most 64 generated tokens per call. The GA runs first in each seed to determine the random search count. Methods run serially against the same server, so model warm-up and server-side cache can affect wall time.
 
 ## Measurement
 
@@ -60,6 +60,14 @@ All datasets are synthetic. Mock-provider scores measure deterministic, rule-bas
 | ollama | [structured_extraction](results/ollama/structured_extraction.json) | compression | 0.667 | 0.375 | 208.0 | 3,718.0 | 423.0 | 20.0 / 152 | unavailable | 0.0 | 0.0 | 0.225 | 26.886 |
 | ollama | [structured_extraction](results/ollama/structured_extraction.json) | random | 0.667 | 0.500 | 242.1 | 31,372.0 | 3,046.0 | 152.0 / 152 | unavailable | 29,588.0 | 132.0 | 1.523 | 121.332 |
 | ollama | [structured_extraction](results/ollama/structured_extraction.json) | evolution | 0.667 | 0.500 | 242.1 | 29,788.0 | 3,144.0 | 152.0 / 152 | unavailable | 28,095.0 | 132.0 | 1.433 | 114.434 |
+| ollama-qwen2.5-1.5b | [customer_support](results/ollama-qwen2.5-1.5b/customer_support.json) | baseline | 0.833 | 0.750 | 237.9 | 4,714.0 | 40.0 | 20.0 / 152 | unavailable | 0.0 | 0.0 | 0.170 | 4.728 |
+| ollama-qwen2.5-1.5b | [customer_support](results/ollama-qwen2.5-1.5b/customer_support.json) | compression | 0.833 | 0.750 | 202.9 | 4,014.0 | 40.0 | 20.0 / 152 | unavailable | 0.0 | 0.0 | 0.219 | 4.710 |
+| ollama-qwen2.5-1.5b | [customer_support](results/ollama-qwen2.5-1.5b/customer_support.json) | random | 0.917 | 0.750 | 198.9 | 22,115.0 | 208.0 | 104.0 / 152 | unavailable | 17,881.0 | 84.0 | 1.022 | 27.093 |
+| ollama-qwen2.5-1.5b | [customer_support](results/ollama-qwen2.5-1.5b/customer_support.json) | evolution | 0.917 | 0.875 | 190.9 | 20,659.0 | 208.0 | 104.0 / 152 | unavailable | 16,489.0 | 84.0 | 0.970 | 31.473 |
+| ollama-qwen2.5-1.5b | [prompt_compression](results/ollama-qwen2.5-1.5b/prompt_compression.json) | baseline | 1.000 | 1.000 | 235.3 | 4,885.0 | 42.0 | 21.0 / 153 | unavailable | 0.0 | 0.0 | 0.196 | 9.865 |
+| ollama-qwen2.5-1.5b | [prompt_compression](results/ollama-qwen2.5-1.5b/prompt_compression.json) | compression | 1.000 | 1.000 | 202.3 | 4,192.0 | 42.0 | 21.0 / 153 | unavailable | 0.0 | 0.0 | 0.243 | 19.776 |
+| ollama-qwen2.5-1.5b | [prompt_compression](results/ollama-qwen2.5-1.5b/prompt_compression.json) | random | 1.000 | 1.000 | 179.3 | 21,464.0 | 210.0 | 105.0 / 153 | unavailable | 17,251.0 | 84.0 | 1.118 | 87.357 |
+| ollama-qwen2.5-1.5b | [prompt_compression](results/ollama-qwen2.5-1.5b/prompt_compression.json) | evolution | 1.000 | 1.000 | 120.3 | 17,237.0 | 210.0 | 105.0 / 153 | unavailable | 13,555.0 | 84.0 | 1.036 | 52.035 |
 
 ## Evolution on holdout
 
@@ -77,6 +85,21 @@ Positive percentages indicate fewer tokens per record for evolution. Quality dif
 | ollama | customer_support | +29.0% tokens saved, -25.0 pp quality | +16.8% tokens saved, -12.5 pp quality | +11.5% tokens saved, +0.0 pp quality |
 | ollama | prompt_compression | +28.5% tokens saved, -11.1 pp quality | +16.8% tokens saved, -11.1 pp quality | +6.1% tokens saved, -11.1 pp quality |
 | ollama | structured_extraction | +0.0% tokens saved, +0.0 pp quality | -16.4% tokens saved, +12.5 pp quality | +0.0% tokens saved, +0.0 pp quality |
+| ollama-qwen2.5-1.5b | customer_support | +19.8% tokens saved, +12.5 pp quality | +5.9% tokens saved, +12.5 pp quality | +4.0% tokens saved, +12.5 pp quality |
+| ollama-qwen2.5-1.5b | prompt_compression | +48.9% tokens saved, +0.0 pp quality | +40.5% tokens saved, +0.0 pp quality | +32.9% tokens saved, +0.0 pp quality |
+
+### Qwen2.5 holdout comparison
+
+Each cell reports quality retained and tokens per record saved relative to that model's baseline, with retention assessed against the 95% target. These small holdout sets contain 8–12 records, so one binary-scored record changes quality by about 8–12 percentage points (12.5 points at 8 records).
+
+| Benchmark | Method | Qwen2.5 0.5B | Qwen2.5 1.5B |
+|---|---|---|---|
+| prompt_compression | compression | 100.0% (met), +14.0% | 100.0% (met), +14.0% |
+| prompt_compression | random | 100.0% (met), +23.8% | 100.0% (met), +23.8% |
+| prompt_compression | evolution | 85.7% (missed), +28.5% | 100.0% (met), +48.9% |
+| customer_support | compression | 80.0% (missed), +14.7% | 100.0% (met), +14.7% |
+| customer_support | random | 60.0% (missed), +19.8% | 100.0% (met), +16.4% |
+| customer_support | evolution | 60.0% (missed), +29.0% | 116.7% (met), +19.8% |
 
 ## Engine efficiency on holdout
 
@@ -114,9 +137,10 @@ These are counts per holdout split. For the swarm, each executed step is an agen
 
 - mock ran 7 benchmarks in 29.88 s summed method wall time. Model `mock-small`, version `mock-small@mock-v1`. Intel(R) Xeon(R) Processor, 8 logical CPUs available, 15.6 GiB RAM, Python 3.13.5.
 - ollama ran 3 benchmarks in 373.96 s summed method wall time. Model `qwen2.5:0.5b`, version `9806541f10f4e7af6b1d5f99fed5d4aaec4beb41907c6465d8a9144d6a0f9d19`, Ollama 0.40.22. Intel(R) Xeon(R) Processor, 8 logical CPUs available, 15.6 GiB RAM, Python 3.13.5.
+- ollama-qwen2.5-1.5b ran 2 benchmarks in 237.04 s summed method wall time. Model `qwen2.5:1.5b`, version `2304751c9569070cb5bd3ef97e4f7dd5f769cee5ed635fbd6775ceb62de6b7e6`, Ollama 0.40.22. Intel(R) Xeon(R) Processor, 8 logical CPUs available, 15.6 GiB RAM, Python 3.13.5.
 
 The stock mock emits a JSON object with a single answer field and cannot copy the arbitrary reference field required by the extraction schema. Its zero extraction scores reflect this provider limitation.
 
 Ollama gave the same structured_extraction configuration dev scores of 0.750 in the standalone baseline and 0.667 during evolution, with temperature 0 and seed 42 for both evaluations.
 
-Reproduce from the repository root with `scripts/run_benchmarks.sh` or `scripts/run_benchmarks.sh --ollama` to add local Ollama measurements.
+Reproduce from the repository root with `scripts/run_benchmarks.sh` or `scripts/run_benchmarks.sh --ollama` to add local Ollama measurements. For individual Ollama runs, pass `--model`, `--seeds` and `--benchmark` to `.venv/bin/python -m benchmarks.run --provider ollama`.

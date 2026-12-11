@@ -48,6 +48,48 @@ def _comparison(result, reference):
     return f"{evo_tokens - ref_tokens:+.1f} tokens per record, {100 * (evo_quality - ref_quality):+.1f} pp quality"
 
 
+def _qwen_comparison(results):
+    runs = {
+        (result["benchmark"], result["model"]): result
+        for _, result in results if result["provider"] == "ollama"
+    }
+    models = ("qwen2.5:0.5b", "qwen2.5:1.5b")
+    rows = []
+    for name in ("prompt_compression", "customer_support"):
+        small, large = (runs.get((name, model)) for model in models)
+        if not small or not large or small["dataset"]["holdout"] != large["dataset"]["holdout"]:
+            continue
+        for method in ("compression", "random", "evolution"):
+            cells = []
+            for result in (small, large):
+                baseline = _mean(result, "baseline", "holdout_quality")
+                quality = _mean(result, method, "holdout_quality")
+                baseline_tokens = _mean(result, "baseline", "holdout_tokens_per_record")
+                tokens = _mean(result, method, "holdout_tokens_per_record")
+                retention = quality / baseline if baseline else None
+                quality_cell = "undefined"
+                if retention is not None:
+                    target = "met" if retention >= 0.95 else "missed"
+                    quality_cell = f"{retention:.1%} ({target})"
+                cells.append(f"{quality_cell}, {1 - tokens / baseline_tokens:+.1%}")
+            rows.append("| " + " | ".join([name, method, *cells]) + " |")
+    if not rows:
+        return []
+    return [
+        "",
+        "### Qwen2.5 holdout comparison",
+        "",
+        "Each cell reports quality retained and tokens per record saved relative to that model's "
+        "baseline, with retention assessed against the 95% target. These small holdout sets "
+        "contain 8–12 records, so one binary-scored record changes quality by about 8–12 percentage points "
+        "(12.5 points at 8 records).",
+        "",
+        "| Benchmark | Method | Qwen2.5 0.5B | Qwen2.5 1.5B |",
+        "|---|---|---|---|",
+        *rows,
+    ]
+
+
 def write_report(root):
     paths = sorted((root / "results").glob("*/*.json"))
     results = [(path.relative_to(root), json.loads(path.read_text())) for path in paths]
@@ -77,8 +119,9 @@ def write_report(root):
         "and ranks them only after sampling. GA uses the stock EvoTune selection, crossover, "
         "mutation, feasibility and stopping logic. Both searches rank with EvoTune fitness "
         "and the default 95% dev quality retention floor.",
-        "- Mock uses seeds 42, 43, 44 and the default GA population of 8 and 10-generation limit. "
-        "Ollama uses seed 42, population 4, 3 generations, temperature 0 and at most 64 generated "
+        "- By default, mock uses seeds 42, 43, 44 and Ollama uses seed 42. The mock GA uses the "
+        "default population of 8 and 10-generation limit. "
+        "Ollama uses population 4, 3 generations, temperature 0 and at most 64 generated "
         "tokens per call. The GA runs first in each seed to determine the random search count. "
         "Methods run serially against the same server, so model warm-up and server-side cache can affect wall time.",
         "",
@@ -117,7 +160,7 @@ def write_report(root):
             cells[5] += f" / {rows[0]['max_model_calls']:,}"
             source = rows[0]["total"]["cost_source"]
             cells[6] = "unavailable" if source == "unavailable" else f"{cells[6]} ({source})"
-            lines.append("| " + " | ".join([result["provider"], f"[{name}]({path})", method, *cells]) + " |")
+            lines.append("| " + " | ".join([path.parent.name, f"[{name}]({path})", method, *cells]) + " |")
 
     lines += [
         "",
@@ -129,10 +172,11 @@ def write_report(root):
         "| Provider | Benchmark | vs baseline | vs compression | vs random |",
         "|---|---|---|---|---|",
     ]
-    for _, result in results:
-        cells = [result["provider"], result["benchmark"]]
+    for path, result in results:
+        cells = [path.parent.name, result["benchmark"]]
         cells += [_comparison(result, method) for method in ("baseline", "compression", "random")]
         lines.append("| " + " | ".join(cells) + " |")
+    lines += _qwen_comparison(results)
     lines += [
         "",
         "## Engine efficiency on holdout",
@@ -148,7 +192,7 @@ def write_report(root):
         for method, summary in result["summary"].items():
             cells = [_cell(summary, key, 1) for key in ("holdout_model_calls", "holdout_tool_calls", "holdout_steps")]
             lines.append("| " + " | ".join([result["benchmark"], method, *cells]) + " |")
-    extraction = [result for _, result in results if result["benchmark"] == "structured_extraction"]
+    extraction = [(path, result) for path, result in results if result["benchmark"] == "structured_extraction"]
     if extraction:
         lines += [
             "",
@@ -157,16 +201,16 @@ def write_report(root):
             "| Provider | Method | Schema-valid responses / records |",
             "|---|---|---:|",
         ]
-        for result in extraction:
+        for path, result in extraction:
             n = result["dataset"]["holdout"]["records"]
             for method in result["summary"]:
                 counts = [row["holdout"]["valid_records"] for row in result["runs"] if row["method"] == method]
                 stats = {"mean": sum(counts) / len(counts), "min": min(counts), "max": max(counts)}
                 valid = _format_stats(stats, 1)
-                lines.append(f"| {result['provider']} | {method} | {valid} / {n} |")
+                lines.append(f"| {path.parent.name} | {method} | {valid} / {n} |")
     lines += ["", "## Run context", ""]
-    for provider in sorted({result["provider"] for _, result in results}):
-        runs = [result for _, result in results if result["provider"] == provider]
+    for folder in sorted({path.parent.name for path, _ in results}):
+        runs = [result for path, result in results if path.parent.name == folder]
         wall = sum(row["wall_time_s"] for result in runs for row in result["runs"])
         first = runs[0]
         hardware = first["hardware"]
@@ -174,7 +218,7 @@ def write_report(root):
         ram = f"{ram_bytes / 1024**3:.1f} GiB RAM" if ram_bytes else "RAM unavailable"
         server = f", Ollama {first['server_version']}" if first.get("server_version") else ""
         lines.append(
-            f"- {provider} ran {len(runs)} benchmarks in {wall:.2f} s summed method wall time. "
+            f"- {folder} ran {len(runs)} benchmarks in {wall:.2f} s summed method wall time. "
             f"Model `{first['model']}`, version `{first['model_version']}`{server}. "
             f"{hardware['cpu_model']}, {hardware['logical_cpus_available']} logical CPUs available, "
             f"{ram}, Python {hardware['python']}."
@@ -201,5 +245,7 @@ def write_report(root):
                     f"evolution, with temperature 0 and seed {seed} for both evaluations.",
                 ]
     lines += ["", "Reproduce from the repository root with `scripts/run_benchmarks.sh` "
-              "or `scripts/run_benchmarks.sh --ollama` to add local Ollama measurements.", ""]
+              "or `scripts/run_benchmarks.sh --ollama` to add local Ollama measurements. "
+              "For individual Ollama runs, pass `--model`, `--seeds` and `--benchmark` to "
+              "`.venv/bin/python -m benchmarks.run --provider ollama`.", ""]
     (root / "RESULTS.md").write_text("\n".join(lines))
