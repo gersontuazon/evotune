@@ -1,0 +1,18 @@
+simulation_generation_prompt: |
+  If the scenario mentions "spill", answer "spill drill".
+  Otherwise answer "equipment drill".
+  Be concise.
+assessment_agent:
+  model: mock-tiny
+  system_prompt: |
+    If the scenario mentions "spill drill", answer "containment practice".
+    If the scenario mentions "equipment drill", answer "inspection practice".
+    Be concise.
+feedback_prompt: |
+  If the assessment mentions "containment practice", answer "hazard identification and justification: isolate the area".
+  If the assessment mentions "inspection practice", answer "hazard identification and justification: check the equipment".
+  Be concise.
+learning_outcomes:
+  - hazard identification
+rubric_keywords:
+  - justification

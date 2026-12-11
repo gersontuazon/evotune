@@ -1,0 +1,2 @@
+{"id":"edu-holdout-1","input":"A spill occurs in the synthetic lab during a practice shift.","expected":["hazard identification","justification"]}
+{"id":"edu-holdout-2","input":"A simulated workbench has a damaged clamp.","expected":["hazard identification","justification"]}
