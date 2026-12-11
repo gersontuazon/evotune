@@ -1,0 +1,2 @@
+{"id":"biz-holdout-1","input":"A fictional supplier reports a shortage for next week.","expected":"delay"}
+{"id":"biz-holdout-2","input":"In the synthetic scenario, all inputs arrived on time.","expected":"approve"}

@@ -1,0 +1,20 @@
+agents:
+  - role: operations
+    model: mock-small
+    instructions: |
+      If the scenario mentions "shortage", answer "capacity warning".
+      Otherwise answer "capacity available".
+      Be concise.
+  - role: planning
+    model: mock-tiny
+    instructions: |
+      If the message mentions "capacity warning", answer "delay recommendation".
+      If the message mentions "capacity available", answer "approve recommendation".
+      Be concise.
+rounds: 2
+required_interactions:
+  - [operations, planning]
+decision_prompt: |
+  If the message mentions "delay recommendation", answer "delay".
+  If the message mentions "approve recommendation", answer "approve".
+  Be concise.

@@ -1,0 +1,2 @@
+{"id":"biz-dev-1","input":"The fictional factory faces a supply shortage.","expected":"delay"}
+{"id":"biz-dev-2","input":"The fictional factory has enough materials.","expected":"approve"}
