@@ -1,0 +1,20 @@
+# EvoPrompt on the deterministic mock provider (no keys, no network, no cost).
+name: Customer support triage (mock)
+engine: prompt
+provider: mock
+model: mock-small
+baseline_file: baseline.yaml
+dataset_path: dev.jsonl
+holdout_dataset_path: holdout.jsonl
+population_size: 8
+generations: 10
+seed: 42
+objectives: {token_efficiency: 0.5, cost_efficiency: 0.5}
+constraints:
+  minimum_quality_retention: 0.95
+  max_workers: 1
+budget:
+  max_cost_usd: 0
+  max_total_tokens: 500000
+  max_runtime_seconds: 600
+evaluator: {scorer: classification}

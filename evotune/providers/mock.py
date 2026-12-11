@@ -127,7 +127,7 @@ class MockProvider(Provider):
         text_in = req.prompt.lower()
         label = None
         for kws, lab in rules:
-            if any(re.search(r"\b" + re.escape(k) + r"\b", text_in) for k in kws):
+            if any(re.search(r"\b" + re.escape(k), text_in) for k in kws):
                 label = lab
                 break
         if label is None:

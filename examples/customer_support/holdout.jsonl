@@ -1,0 +1,10 @@
+{"id": "h001", "input": "Please refund the extra charge", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "h002", "input": "Where can I download my invoice", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "h003", "input": "I get an error code 500", "expected": "technical", "metadata": {"synthetic": true}}
+{"id": "h004", "input": "Is this a bug or a feature?", "expected": "technical", "metadata": {"synthetic": true}}
+{"id": "h005", "input": "The package arrived damaged", "expected": "shipping", "metadata": {"synthetic": true}}
+{"id": "h006", "input": "Has my delivery shipped yet", "expected": "shipping", "metadata": {"synthetic": true}}
+{"id": "h007", "input": "Reset my password", "expected": "account", "metadata": {"synthetic": true}}
+{"id": "h008", "input": "My email address changed", "expected": "account", "metadata": {"synthetic": true}}
+{"id": "h009", "input": "Do you sell gift cards?", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "h010", "input": "What is your phone number?", "expected": "general", "metadata": {"synthetic": true}}
