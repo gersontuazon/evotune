@@ -14,3 +14,4 @@ dashboard/.next/
 dashboard/out/
 .worktrees/
 *.log
+.serena/
