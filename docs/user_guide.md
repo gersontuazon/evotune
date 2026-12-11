@@ -119,6 +119,6 @@ Open **Savings Calculator** under Tools in the sidebar to project potential mont
 ## 8. Other Sidebar Pages
 
 - **Experiments:** Filter, inspect, resume, or delete saved experiments (persisted in SQLite across restarts).
-- **Integrations:** Status overview for planned ManaEd and ManaSim adapters (synthetic adapter interfaces only; no live production integration).
+- **Integrations** shows the status of the ManaEd and ManaSim adapters for synthetic data only. Neither adapter connects to production.
 - **Settings:** Displays the configured API base URL (`NEXT_PUBLIC_EVOTUNE_API`) and optional `X-API-Key` configuration for authenticated deployments.
 - **Documentation:** In-app quick reference linking to core concepts and `/docs`.

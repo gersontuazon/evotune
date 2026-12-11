@@ -1,13 +1,11 @@
 # ManaSim Integration Guide
 
-> **Implementation Status: PLANNED (P1 Adapter Interface Only).**
-> The integration adapter (`evotune/integrations/manasim.py`) and synthetic example workspace (`examples/business_simulation/`) are **not yet present on this branch** (being developed in parallel as a P1 adapter workstream). No live ManaSim connection or production access exists.
+> **P1 adapter with synthetic data only.** The adapter has no production connection. The remote EvoTune `base_url` path is unverified.
 
 ---
 
 ## Scope & Safety Boundaries
 
-- **Adapter interface only:** When merged, `evotune/integrations/manasim.py` is designed to provide a decoupled adapter mapping synthetic business-simulation scenarios (role prompts, bounded agent configurations, multi-step decision workflows, and experimental multi-agent setups) into EvoTune experiment payloads.
 - **Synthetic data only:** All tests and examples (`examples/business_simulation/`) use synthetic scenarios, fictional company metrics, and deterministic evaluators. Confidential business data or production telemetry must never be committed or used in tests.
 - **No production system access:** EvoTune must **never** connect to, mutate, or query ManaSim production infrastructure.
 - **Human approval gate:** Optimised configurations exported from EvoTune require explicit operator review and validation in a staging environment before production use.
@@ -24,9 +22,18 @@ Once adapted to EvoTune's schema, ManaSim-style workloads map to existing engine
 
 ---
 
-## Planned Workflow (Once Adapter Is Merged)
+## Run the synthetic example
 
-1. Construct a synthetic scenario dataset (`dev` + `holdout` JSONL) and a baseline agent/flow/prompt configuration via the adapter schema.
-2. Run EvoTune with explicit resource caps (`max_total_tokens`, `max_model_calls`, `max_runtime_seconds`) and a quality retention constraint (`minimum_quality_retention >= 0.95`).
-3. Inspect holdout metrics (quality, tokens/record, model calls, steps) and project token/cost impact in the dashboard **Savings Calculator**.
-4. Export the winning configuration (`JSON` or `YAML`) for human review before any downstream deployment.
+From the repository root, run the example with the repository virtual environment.
+
+```bash
+.venv/bin/python -m examples.business_simulation.run_manasim_example
+```
+
+`ManaSimAdapter` is available from `evotune.integrations`. Its `submit(baseline, dataset)` method builds an EvoFlow workflow from agent roles and rounds. Each agent receives its own previous-round output and outputs from senders in `required_interactions`. The final decision node combines the last round’s outputs, and the classification evaluator checks the decision against the expected label.
+
+The example loads `baseline.yaml`, sets `provider="mock"` and `holdout_dataset` to the bundled `holdout.jsonl`, then calls `submit(baseline, dataset)` with `dev.jsonl`. It calls `run()` and prints the configuration returned by `validated_config()` as JSON. Validation requires results for both dev and holdout and a configuration that preserves message forwarding and meets the quality floor. The context manager calls `close()` on exit.
+
+## Experimental backend interfaces
+
+`CamelBackend` in `evotune.integrations.camel` and `OasisBackend` in `evotune.integrations.oasis` define the `run(configuration, scenario)` protocol. `CamelAdapter.run()` and `OasisAdapter.run()` raise `NotImplementedError`.

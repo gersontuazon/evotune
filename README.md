@@ -18,7 +18,7 @@
 - **Not neural network weight fine-tuning:** `EvoModel` optimises *inference parameters and routing* (`model`, `temperature`, `top_p`, `max_tokens`, `context_length`, quantisation). Model weight/adapter evolution (`evotune.engines.evo_model.evolve_weights`) is an **experimental stub** that raises `NotImplementedError`.
 - **Not a GPU-cluster Evolution Strategies trainer:** EvoTune does not reproduce full-parameter LLM weight ES (e.g., Qiu et al., 2026).
 - **Not an autonomous production deployer:** Exported configurations require explicit human review and approval before production use.
-- **Not connected to live ManaEd or ManaSim systems:** ManaEd and ManaSim integrations are **adapter interfaces + synthetic data only** (currently **planned**; no production system access).
+- **ManaEd and ManaSim:** Adapters and synthetic data only. Neither adapter connects to ManaEd or ManaSim production. The remote EvoTune `base_url` path is unverified.
 
 ---
 
@@ -74,6 +74,8 @@ Full reproducible tables (including negative/mixed results on smaller models and
   - `prompt_compression`: holdout tokens/record reduced from **`235.3 → 120.3` (`-48.9%`)** at holdout quality **`1.000 → 1.000` (`100.0%` retained)**.
   - `customer_support`: holdout tokens/record reduced from **`237.9 → 190.9` (`-19.8%`)** at holdout quality **`0.750 → 0.875` (`116.7%` retained)**.
 
+- **Negative result on `qwen2.5:0.5b`:** Evolution saved about 29% of holdout tokens per record on `prompt_compression` and `customer_support`, but holdout quality fell on both. [Benchmark results](benchmarks/RESULTS.md)
+
 ---
 
 ## MVP Acceptance Criteria Status (PRD §29)
@@ -81,7 +83,7 @@ Full reproducible tables (including negative/mixed results on smaller models and
 Copied verbatim from [TEST_RESULTS.md](TEST_RESULTS.md) (updated 2026-12-12 NZDT on 8 vCPU, 15 GB RAM, no GPU, Python 3.13, Node 24):
 
 | Criterion | Status | Evidence |
-| :--- | :--- | :--- |
+|---|---|---|
 | Installs on a CPU-based computer | PASS | fresh-venv `pip install .`; no GPU on box |
 | Backend launches | PASS | `evotune-api`; e2e fixture |
 | Dashboard launches | PASS | `npm run build && npm run start`; e2e |
@@ -104,15 +106,15 @@ Copied verbatim from [TEST_RESULTS.md](TEST_RESULTS.md) (updated 2026-12-12 NZDT
 | ≥1 benchmark shows measured efficiency gain | PASS | real Ollama qwen2.5:1.5b prompt_compression: holdout tokens/record 235.3 -> 120.3 (-48.9%) at holdout quality 1.000 -> 1.000 (seed 42, synthetic data) |
 | Python SDK executable | PASS | quickstart + test |
 | API documentation available | PASS | OpenAPI at /docs |
-| Security checks pass | PENDING T09 | bandit/pip-audit/npm audit |
+| Security checks pass | PASS | bandit 1.9.4: 0 medium/high (11 low, untriaged); pip-audit 2.10.1: no known vulns; npm audit: 0 vulns (next 15.5.29); see docs/security_assessment.md |
 | Dependency licences documented | PASS | research/dependency_audit.md, THIRD_PARTY_NOTICES.md |
-| Installation documentation complete | PENDING T08 | |
+| Installation documentation complete | PASS (native); Docker untested | docs/installation.md, docs/quickstart.md |
 | Automated tests pass | PASS (re-run after merges) | |
 
 ### Component Status Labels
 - **EvoSwarm:** Experimental prototype (mock-tested only).
 - **Model weight evolution:** Experimental stub — not implemented (`evolve_weights` raises `NotImplementedError`).
-- **ManaEd / ManaSim (P1):** Planned adapter interfaces (`evotune/integrations/`) + synthetic data only; no live integration or production access.
+- **CAMEL-AI / OASIS (experimental):** Interface stubs.
 - **llama.cpp / OpenAI-compatible providers:** Experimental HTTP adapters (unit-tested with mock transports; not yet live-benchmarked).
 - **Docker Compose:** Written, **untested** (Docker not installed on the build box).
 
@@ -123,5 +125,5 @@ Copied verbatim from [TEST_RESULTS.md](TEST_RESULTS.md) (updated 2026-12-12 NZDT
 - **Getting Started:** [Installation Guide](docs/installation.md) · [Quick Start](docs/quickstart.md) · [User Guide](docs/user_guide.md) · [Troubleshooting](docs/troubleshooting.md)
 - **Technical Reference:** [Architecture Overview](docs/architecture.md) · [Authoritative Contracts](ARCHITECTURE.md) · [REST API Reference](docs/api_reference.md) · [Python SDK Reference](docs/sdk_reference.md) · [Developer Guide](docs/developer_guide.md)
 - **Providers & Science:** [Model Providers](docs/providers.md) · [Evolutionary Algorithms](docs/algorithms.md) · [Benchmark Methodology](docs/benchmark_methodology.md) · [Benchmark Results](benchmarks/RESULTS.md) · [CPU Performance](docs/cpu_performance.md)
-- **Integrations (Adapters Only):** [ManaEd Integration (Planned)](docs/manaed_integration.md) · [ManaSim Integration (Planned)](docs/manasim_integration.md)
+- **Integrations (Adapters Only):** [ManaEd Integration](docs/manaed_integration.md) · [ManaSim Integration](docs/manasim_integration.md)
 - **Governance & Release:** [Licence Guide](docs/licence.md) · [Known Limitations](docs/known_limitations.md) · [Release Notes](docs/release_notes.md) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Publishing Guide](docs/PUBLISHING.md)

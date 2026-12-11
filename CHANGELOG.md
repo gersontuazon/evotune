@@ -33,16 +33,19 @@ Initial release candidate of EvoTune (`__version__ = "0.1.0"`).
   - Synchronous Python SDK (`evotune.EvoTune`) supporting both in-process execution and remote REST API mode, plus `examples/quickstart.py`.
 - **Web dashboard (`dashboard/`):**
   - Next.js 15 / React 19 / Tailwind CSS / Recharts UI with Overview, New Experiment wizard, Experiments list, Live Experiment view, Datasets manager, Models/Providers status, Results & export view, Savings Calculator, Integrations overview, Settings, and Docs pages, plus dark mode and mobile layout.
+- **P1 integrations.** Adapters and synthetic data only. Neither adapter connects to ManaEd or ManaSim production. The remote EvoTune `base_url` path is unverified. [ManaEd guide](docs/manaed_integration.md) · [ManaSim guide](docs/manasim_integration.md)
 - **Benchmarks & tests:**
   - Reproducible benchmark suite (`benchmarks/run.py`, `scripts/run_benchmarks.sh`) across 7 synthetic tasks comparing baseline, deterministic compression, random search, and evolutionary search on `mock`, `ollama` (`qwen2.5:0.5b`), and `ollama-qwen2.5-1.5b` (`qwen2.5:1.5b`), documented in `benchmarks/RESULTS.md`.
-  - Automated unit, integration, and Playwright E2E test suite (116 passed, 1 opt-in live Ollama test passed separately; 94% unit+integration coverage on `evotune/`).
+  - Automated unit, integration, and Playwright E2E test suite (122 passed, 1 skipped after the T09 review, with 5 additional adapter tests after the T10 merge). The opt-in live Ollama test passed separately. Combined coverage was 94% of `evotune/`.
 - **Documentation, packaging, and CI:**
   - Apache License 2.0 (`LICENSE`), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md`, `.env.example`, full `docs/` suite, and GitHub Actions workflows (`.github/workflows/ci.yml`, `.github/workflows/e2e.yml`).
   - Docker Compose configuration (`docker-compose.yml`, `docker/api.Dockerfile`, `docker/dashboard.Dockerfile`) — **untested** (Docker not installed on the build environment).
 
-### Known Experimental / Planned Items
+### Experimental Features and Limitations
 - `EvoSwarm` is an experimental prototype tested only on the mock provider.
 - Model weight/adapter evolution (`evotune.engines.evo_model.evolve_weights`) is an experimental stub raising `NotImplementedError`.
-- ManaEd and ManaSim integration adapters (`evotune/integrations/manaed.py`, `evotune/integrations/manasim.py`) are planned / synthetic-only interfaces; no live production integration exists.
+- CAMEL-AI and OASIS are experimental interface stubs.
 - Docker Compose setup is written but untested on this host.
-- Security audit checks (`bandit`, `pip-audit`, `npm audit`) are tracked in `TEST_RESULTS.md`.
+
+### Verified
+- T09 security checks passed. [Test results](TEST_RESULTS.md)
