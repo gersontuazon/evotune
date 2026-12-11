@@ -2,9 +2,9 @@
 Updated 2026-12-12 NZDT by Grok Bot. Status reflects tests actually run on this box.
 
 ## Automated tests
-- `pytest tests` (unit + integration + Playwright e2e): 116 passed, 1 skipped (live Ollama test is opt-in) — pre-review run 07:08 NZDT.
+- `pytest tests` (unit + integration + Playwright e2e) on merged main after T09 review: 122 passed, 1 skipped (live Ollama test is opt-in), 07:25 NZDT; +5 integration-adapter tests after T10 merge.
 - Live Ollama: `EVOTUNE_OLLAMA_LIVE=1 pytest tests/integration/test_ollama_live.py` — 1 passed (qwen2.5:0.5b).
-- Coverage (unit+integration): 94% of `evotune/`.
+- Coverage (unit+integration+e2e): 94% of `evotune/` (PRD target 80%).
 - SDK example `examples/quickstart.py` (PRD §15 snippet, mock provider): runs, writes optimized.yaml. Also covered by tests/integration/test_sdk.py.
 - Clean install `pip install .` into a fresh venv + `evotune-api` launch: /health, /v1/providers, /v1/engines, /docs all 200.
 
@@ -33,9 +33,9 @@ Updated 2026-12-12 NZDT by Grok Bot. Status reflects tests actually run on this 
 | ≥1 benchmark shows measured efficiency gain | PASS | real Ollama qwen2.5:1.5b prompt_compression: holdout tokens/record 235.3 -> 120.3 (-48.9%) at holdout quality 1.000 -> 1.000 (seed 42, synthetic data) |
 | Python SDK executable | PASS | quickstart + test |
 | API documentation available | PASS | OpenAPI at /docs |
-| Security checks pass | PENDING T09 | bandit/pip-audit/npm audit |
+| Security checks pass | PASS | bandit 1.9.4: 0 medium/high (11 low, untriaged); pip-audit 2.10.1: no known vulns; npm audit: 0 vulns (next 15.5.29); see docs/security_assessment.md |
 | Dependency licences documented | PASS | research/dependency_audit.md, THIRD_PARTY_NOTICES.md |
-| Installation documentation complete | PENDING T08 | |
+| Installation documentation complete | PASS (native); Docker untested | docs/installation.md, docs/quickstart.md |
 | Automated tests pass | PASS (re-run after merges) | |
 
 ## Status labels
