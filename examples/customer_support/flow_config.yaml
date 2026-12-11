@@ -1,0 +1,30 @@
+# EvoFlow: DAG workflow; optional nodes may be dropped, required ones may not.
+name: Triage workflow (mock)
+engine: flow
+provider: mock
+model: mock-small
+dataset_path: dev.jsonl
+holdout_dataset_path: holdout.jsonl
+population_size: 6
+generations: 6
+evaluator: {scorer: classification}
+constraints:
+  tool_allowlist: [kb_lookup]
+baseline:
+  output: classify
+  context: full
+  nodes:
+    - {id: normalise, type: transform, optional: true}
+    - {id: summarise, type: llm, optional: true, depends_on: [normalise], prompt: "Summarise the customer message in one sentence."}
+    - {id: kb, type: tool, tool: kb_lookup, optional: true}
+    - id: classify
+      type: llm
+      depends_on: [summarise, kb]
+      retries: 2
+      prompt: |
+        If the message mentions "refund" or "charge" or "invoice" or "billed", answer "billing".
+        If the message mentions "crash" or "error" or "bug" or "login", answer "technical".
+        If the message mentions "delivery" or "package" or "shipping" or "tracking", answer "shipping".
+        If the message mentions "password" or "username" or "account" or "email", answer "account".
+        Otherwise answer "general".
+        Reply with only the category label.

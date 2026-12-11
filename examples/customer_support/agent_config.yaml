@@ -1,0 +1,28 @@
+# EvoAgent on mock: tools are limited to the allowlist; tools never needed here cost prompt tokens.
+name: Support agent (mock)
+engine: agent
+provider: mock
+model: mock-small
+dataset_path: dev.jsonl
+holdout_dataset_path: holdout.jsonl
+population_size: 6
+generations: 6
+evaluator: {scorer: classification}
+constraints:
+  tool_allowlist: [kb_lookup, order_status]
+  allowed_models: [mock-small, mock-medium]
+baseline:
+  model: mock-medium
+  system_prompt: |
+    You are a customer support agent. Please be very polite and helpful at all times.
+    If the message mentions "refund" or "charge" or "invoice" or "billed", answer "billing".
+    If the message mentions "crash" or "error" or "bug" or "login", answer "technical".
+    If the message mentions "delivery" or "package" or "shipping" or "tracking", answer "shipping".
+    If the message mentions "password" or "username" or "account" or "email", answer "account".
+    Otherwise answer "general".
+    Reply with only the category label.
+  tools: [kb_lookup, order_status]
+  max_output_tokens: 256
+  memory_policy: none
+  reasoning_budget: 64
+  temperature: 0.0

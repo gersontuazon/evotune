@@ -1,0 +1,20 @@
+{"id": "d001", "input": "I want a refund for my last order", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "d002", "input": "Why was I charged twice this month?", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "d003", "input": "Can you resend my invoice please", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "d004", "input": "I was billed after cancelling", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "d005", "input": "The app shows an error when I open it", "expected": "technical", "metadata": {"synthetic": true}}
+{"id": "d006", "input": "The app keeps crashing, crash after crash", "expected": "technical", "metadata": {"synthetic": true}}
+{"id": "d007", "input": "I found a bug in the checkout page", "expected": "technical", "metadata": {"synthetic": true}}
+{"id": "d008", "input": "login fails on my phone", "expected": "technical", "metadata": {"synthetic": true}}
+{"id": "d009", "input": "Where is my package?", "expected": "shipping", "metadata": {"synthetic": true}}
+{"id": "d010", "input": "The delivery is three days late", "expected": "shipping", "metadata": {"synthetic": true}}
+{"id": "d011", "input": "My tracking number does not work", "expected": "shipping", "metadata": {"synthetic": true}}
+{"id": "d012", "input": "How much is shipping to Canada?", "expected": "shipping", "metadata": {"synthetic": true}}
+{"id": "d013", "input": "I forgot my password", "expected": "account", "metadata": {"synthetic": true}}
+{"id": "d014", "input": "How do I change my username?", "expected": "account", "metadata": {"synthetic": true}}
+{"id": "d015", "input": "Please update the email on my account", "expected": "account", "metadata": {"synthetic": true}}
+{"id": "d016", "input": "Delete my account please", "expected": "account", "metadata": {"synthetic": true}}
+{"id": "d017", "input": "What are your opening hours?", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "d018", "input": "Do you have a store in Berlin?", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "d019", "input": "I love your products, thanks!", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "d020", "input": "Can I talk to a human?", "expected": "general", "metadata": {"synthetic": true}}
