@@ -95,7 +95,8 @@ class AgentEngine(BaseEngine):
             c, sub = self._prompt.mutate(c, rng)
             op = f"prompt.{sub}"
         elif op == "drop_tool" and c.get("tools"):
-            c["tools"] = [t for t in c["tools"] if t != rng.choice(c["tools"])]
+            target = rng.choice(c["tools"])  # pick once: drop exactly one tool
+            c["tools"] = [t for t in c["tools"] if t != target]
         elif op == "restore_tool":
             missing = [t for t in self.allowed_tools() if t not in c.get("tools", [])]
             if missing:

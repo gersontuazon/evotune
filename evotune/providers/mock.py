@@ -11,7 +11,7 @@ Behaviour (rules are read from the *system prompt*):
 
 Other knobs: temperature>0 occasionally (seeded hash) degrades the answer; max_tokens truncates;
 context_length truncates the prompt from the start; models differ in rule capacity and price.
-Tokens: whitespace tokenizer, labelled "estimated". Cost: 0 (labelled measured: local, free)
+Tokens: whitespace tokenizer, labelled "estimated". Cost: simulated, always labelled "estimated" (0 unless simulated_pricing)
 unless `simulated_pricing=True`, then per-1k prices labelled "estimated".
 """
 from __future__ import annotations
@@ -80,7 +80,7 @@ class MockProvider(Provider):
 
     def capabilities(self) -> ProviderCapabilities:
         return ProviderCapabilities(structured_output=True, token_reporting="estimated",
-                                    cost_reporting="estimated" if self.simulated_pricing else "measured",
+                                    cost_reporting="estimated",
                                     local=True)
 
     def list_models(self) -> list[ModelInfo]:
@@ -90,7 +90,7 @@ class MockProvider(Provider):
                 id=mid, context_length=4096,
                 input_price_per_1k=pin if self.simulated_pricing else 0.0,
                 output_price_per_1k=pout if self.simulated_pricing else 0.0,
-                price_source="estimated" if self.simulated_pricing else "measured",
+                price_source="estimated",
                 quantizations=list(QUANTS), local=True))
         return out
 
@@ -158,7 +158,7 @@ class MockProvider(Provider):
             cost = (in_tok * pin + out_tok * pout) / 1000 * qmul
             cost_source = "estimated"
         else:
-            cost, cost_source = 0.0, "measured"
+            cost, cost_source = 0.0, "estimated"  # mock prices are simulated, never "measured"
         latency = round((in_tok + 3 * out_tok) * lat * qmul, 6)
         return GenerateResponse(text=text, model=req.model, input_tokens=in_tok, output_tokens=out_tok,
                                 token_source="estimated", cost_usd=cost, cost_source=cost_source,

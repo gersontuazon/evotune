@@ -38,6 +38,8 @@ function SavingsCalculatorInner() {
   const [prefillNote, setPrefillNote] = React.useState<string | null>(null);
   const [prefillError, setPrefillError] = React.useState<string | null>(null);
   const [costsMeasured, setCostsMeasured] = React.useState<boolean>(false);
+  const [costSource, setCostSource] = React.useState<string | null>(null);
+  const costBadge = !costsMeasured ? "Hypothetical" : costSource === "estimated" ? "Estimated" : "Measured";
 
   // PRD §17 inputs
   const [monthlyRequests, setMonthlyRequests] = React.useState<number>(100000);
@@ -87,9 +89,10 @@ function SavingsCalculatorInner() {
           setOptimisedCost(cmp.best_mean_cost_usd);
           setOptimisationExpenditure(met.expenditure?.total?.cost_usd ?? 0);
           setCostsMeasured(true);
+          setCostSource(cmp.cost_source ?? null);
           const splitLabel = met.comparison?.holdout ? "holdout" : "dev";
           setPrefillNote(
-            `Prefilled baseline cost, optimised cost, and one-time optimisation expenditure from measured ${splitLabel} split results (${cmp.cost_source ?? "unknown"} cost source). Monthly volume, maintenance, and duration remain hypothetical.`
+            `Prefilled baseline cost, optimised cost, and one-time optimisation expenditure from ${splitLabel} split results (${cmp.cost_source ?? "unknown"} cost source; "estimated" means simulated or non-billed prices). Monthly volume, maintenance, and duration remain hypothetical.`
           );
         } else {
           setCostsMeasured(false);
@@ -245,10 +248,10 @@ function SavingsCalculatorInner() {
                   Baseline cost per request (USD)
                 </Label>
                 <Badge
-                  variant={costsMeasured ? "success" : "outline"}
+                  variant={costsMeasured && costSource !== "estimated" ? "success" : "outline"}
                   className="text-[10px]"
                 >
-                  {costsMeasured ? "Measured" : "Hypothetical"}
+                  {costBadge}
                 </Badge>
               </div>
               <Input
@@ -271,10 +274,10 @@ function SavingsCalculatorInner() {
                   Optimised cost per request (USD)
                 </Label>
                 <Badge
-                  variant={costsMeasured ? "success" : "outline"}
+                  variant={costsMeasured && costSource !== "estimated" ? "success" : "outline"}
                   className="text-[10px]"
                 >
-                  {costsMeasured ? "Measured" : "Hypothetical"}
+                  {costBadge}
                 </Badge>
               </div>
               <Input
@@ -301,10 +304,10 @@ function SavingsCalculatorInner() {
                   <InfoTooltip content={GLOSSARY.optimisation_expenditure} />
                 </Label>
                 <Badge
-                  variant={costsMeasured ? "success" : "outline"}
+                  variant={costsMeasured && costSource !== "estimated" ? "success" : "outline"}
                   className="text-[10px]"
                 >
-                  {costsMeasured ? "Measured" : "Hypothetical"}
+                  {costBadge}
                 </Badge>
               </div>
               <Input

@@ -164,6 +164,7 @@ def test_selection_and_elitism():
     cs = [_c(1, 1.0, 0.1), _c(2, 1.0, 0.5), _c(3, 0.2, 0.9, feas=False), _c(4, 0.9, 0.3)]
     assert [c.id for c in rank(cs)] == ["c2", "c4", "c1", "c3"]
     assert [c.id for c in select_elites(cs, 2)] == ["c2", "c4"]
+    assert select_elites(cs, 0) == [] and select_elites(cs, -1) == []
     assert tournament_select(cs, len(cs) * 10, random.Random(0)).id == "c2"
     with pytest.raises(ValueError):
         tournament_select([], 2, random.Random(0))
@@ -176,3 +177,24 @@ def test_state_transitions():
         validate_transition("completed", "running")
     with pytest.raises(InvalidTransition):
         validate_transition("draft", "running")
+
+
+def test_holdout_untouched_during_search_and_exports_have_no_secrets(records, prompt_baseline, monkeypatch, tmp_path):
+    """PRD §9.4 / §21: holdout inputs reach the model only after all dev work; exports carry no env secrets."""
+    from evotune.report import write_outputs
+    secret = "sk-test-SECRET-1234567890abcdef"
+    monkeypatch.setenv("OPENAI_API_KEY", secret)
+    seen: list[str] = []
+
+    class Spy(MockProvider):
+        def generate(self, req):
+            seen.append(req.prompt)
+            return super().generate(req)
+
+    dev, hold = records[:6], records[6:]
+    r = EvolutionRunner(cfg(prompt_baseline), dev, hold, provider=Spy()).run()
+    dev_idx = [i for i, p in enumerate(seen) if p in {x.input for x in dev}]
+    hold_idx = [i for i, p in enumerate(seen) if p in {x.input for x in hold}]
+    assert dev_idx and hold_idx and min(hold_idx) > max(dev_idx)
+    out = write_outputs(r, str(tmp_path))
+    assert out and all(secret not in open(p).read() for p in out.values())

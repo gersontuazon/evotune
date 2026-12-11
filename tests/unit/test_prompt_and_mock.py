@@ -18,7 +18,7 @@ def test_mock_rules_and_filler():
     p = MockProvider()
     full = "Filler words here.\n" + RULES + "Be concise."
     r = p.generate(GenerateRequest(model="mock-small", system=full, prompt="refund please"))
-    assert r.text == "billing" and r.token_source == "estimated" and r.cost_source == "measured"
+    assert r.text == "billing" and r.token_source == "estimated" and r.cost_source == "estimated"
     no_filler = p.generate(GenerateRequest(model="mock-small", system=RULES + "Be concise.", prompt="refund please"))
     assert no_filler.text == "billing" and no_filler.input_tokens < r.input_tokens
     no_rule = RULES.split("\n", 1)[1] + "Be concise."
@@ -105,3 +105,13 @@ def test_crossover_keeps_mandatory(prompt_baseline):
     for _ in range(10):
         child = e.crossover(a, b, rng)
         assert e.validate(child) == []
+
+
+def test_mock_cost_never_measured():
+    for sim in (False, True):
+        p = MockProvider(simulated_pricing=sim)
+        assert p.capabilities().cost_reporting == "estimated"
+        assert all(m.price_source == "estimated" for m in p.list_models())
+        model = p.list_models()[0].id
+        r = p.generate(GenerateRequest(model=model, system=RULES, prompt="billing issue"))
+        assert r.cost_source == "estimated"
