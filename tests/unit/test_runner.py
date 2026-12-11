@@ -164,6 +164,7 @@ def test_selection_and_elitism():
     cs = [_c(1, 1.0, 0.1), _c(2, 1.0, 0.5), _c(3, 0.2, 0.9, feas=False), _c(4, 0.9, 0.3)]
     assert [c.id for c in rank(cs)] == ["c2", "c4", "c1", "c3"]
     assert [c.id for c in select_elites(cs, 2)] == ["c2", "c4"]
+    assert select_elites(cs, 0) == [] and select_elites(cs, -1) == []
     assert tournament_select(cs, len(cs) * 10, random.Random(0)).id == "c2"
     with pytest.raises(ValueError):
         tournament_select([], 2, random.Random(0))

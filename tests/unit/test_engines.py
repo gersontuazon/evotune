@@ -175,3 +175,13 @@ def test_swarm_engine_e2e(records):
     for _ in range(40):
         cfg, op = e.mutate(cfg, rng)
         assert e.validate(cfg) == [], op
+
+
+def test_drop_tool_removes_at_most_one():
+    e = get_engine("agent", ExperimentConfig(engine="agent"))
+    base = {**AGENT_BASE, "tools": ["kb_lookup", "order_status"]}
+    for seed in range(200):
+        rng = random.Random(seed)
+        new, op = e.mutate(base, rng)
+        if op == "drop_tool":
+            assert len(new["tools"]) == 1

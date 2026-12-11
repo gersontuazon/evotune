@@ -20,6 +20,8 @@ def rank(cands: list[Candidate]) -> list[Candidate]:
 
 def select_elites(cands: list[Candidate], n: int) -> list[Candidate]:
     """Top-n feasible, evaluated candidates (unique by config fingerprint)."""
+    if n <= 0:
+        return []
     out: list[Candidate] = []
     seen: set[str] = set()
     for c in rank([c for c in cands if c.feasible and c.dev is not None]):
