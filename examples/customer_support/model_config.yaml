@@ -1,0 +1,27 @@
+# EvoModel: INFERENCE CONFIGURATION optimisation (not weight fine-tuning). Simulated pricing
+# (labelled "estimated") exercises the cost term.
+name: Inference config (mock)
+engine: model
+provider: mock
+provider_options: {simulated_pricing: true}
+model: mock-large
+dataset_path: dev.jsonl
+holdout_dataset_path: holdout.jsonl
+population_size: 6
+generations: 6
+evaluator: {scorer: classification}
+constraints:
+  allowed_models: [mock-tiny, mock-small, mock-medium, mock-large]
+baseline:
+  model: mock-large
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 512
+  context_length: 4096
+  quantization: f16
+  system_prompt: |
+    If the message mentions "refund" or "charge" or "invoice" or "billed", answer "billing".
+    If the message mentions "crash" or "error" or "bug" or "login", answer "technical".
+    If the message mentions "delivery" or "package" or "shipping" or "tracking", answer "shipping".
+    If the message mentions "password" or "username" or "account" or "email", answer "account".
+    Otherwise answer "general".
