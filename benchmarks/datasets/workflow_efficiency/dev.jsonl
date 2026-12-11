@@ -1,0 +1,12 @@
+{"id": "workflow_efficiency-dev-01", "input": "A ceiling panel came loose.", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-02", "input": "We used the last of the printer paper.", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-03", "input": "Move the talk to Thursday.", "expected": "schedule", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-04", "input": "The entry door sticks.", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-05", "input": "Please restock the blue pens.", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-06", "input": "Change the workshop start to ten.", "expected": "schedule", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-07", "input": "The heater is making a noise.", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-08", "input": "The black markers have dried out.", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-09", "input": "Can I reserve the room tomorrow?", "expected": "schedule", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-10", "input": "One light is flickering.", "expected": "facilities", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-11", "input": "Do we have large envelopes?", "expected": "supplies", "metadata": {"synthetic": true}}
+{"id": "workflow_efficiency-dev-12", "input": "Put a break after the first session.", "expected": "schedule", "metadata": {"synthetic": true}}

@@ -1,0 +1,12 @@
+{"id": "swarm_efficiency-dev-01", "input": "The speaker pops at low volume.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-02", "input": "The projector shows green stripes.", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-03", "input": "The battery drains overnight.", "expected": "power", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-04", "input": "The microphone sounds distant.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-05", "input": "The screen is blank again.", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-06", "input": "The charger light stays dark.", "expected": "power", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-07", "input": "My headphones keep cutting out.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-08", "input": "The display dims every minute.", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-09", "input": "The unit shuts down when unplugged.", "expected": "power", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-10", "input": "The left speaker makes a buzz.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-11", "input": "The projector image is upside down.", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-dev-12", "input": "The charging cable is loose.", "expected": "power", "metadata": {"synthetic": true}}

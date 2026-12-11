@@ -1,0 +1,8 @@
+{"id": "customer_support-holdout-01", "input": "The invoice has the old address.", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-02", "input": "The courier missed our building.", "expected": "delivery", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-03", "input": "Where do I reset the password?", "expected": "access", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-04", "input": "What time does the desk close today?", "expected": "general", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-05", "input": "My payment went through twice.", "expected": "billing", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-06", "input": "Can I change the shipping address?", "expected": "delivery", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-07", "input": "I cannot sign in from my tablet.", "expected": "access", "metadata": {"synthetic": true}}
+{"id": "customer_support-holdout-08", "input": "Where is the product manual?", "expected": "general", "metadata": {"synthetic": true}}

@@ -1,0 +1,9 @@
+{"id": "swarm_efficiency-holdout-01", "input": "The microphone is silent in the test call.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-02", "input": "The screen shows a pink border.", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-03", "input": "The battery pack will not hold charge.", "expected": "power", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-04", "input": "My speaker rattles after moving it.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-05", "input": "Can the projector image be centered?", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-06", "input": "The adapter is disconnected.", "expected": "power", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-07", "input": "The new headphones have a hiss.", "expected": "audio", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-08", "input": "The display has several dead pixels.", "expected": "display", "metadata": {"synthetic": true}}
+{"id": "swarm_efficiency-holdout-09", "input": "The portable unit dies at forty percent.", "expected": "power", "metadata": {"synthetic": true}}
