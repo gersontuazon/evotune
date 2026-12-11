@@ -1,0 +1,60 @@
+# STATUS: UNTESTED — Docker is not installed on the EvoTune build/test machine.
+# Native Python + Node.js installation (see docs/installation.md) is the tested
+# setup for v0.1.0-rc.
+#
+# Important security note:
+# Inside Docker, the API binds EVOTUNE_HOST=0.0.0.0 so host port forwarding works.
+# Because EvoTune requires EVOTUNE_API_KEY whenever EVOTUNE_HOST is non-local,
+# set EVOTUNE_API_KEY in your local .env file before running:
+#   docker compose up --build
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    ports:
+      - "127.0.0.1:${EVOTUNE_PORT:-8000}:8000"
+    environment:
+      EVOTUNE_HOST: "0.0.0.0"
+      EVOTUNE_PORT: "8000"
+      EVOTUNE_DB_URL: "sqlite:////app/data/evotune.db"
+      EVOTUNE_CORS_ORIGINS: "${EVOTUNE_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      EVOTUNE_API_KEY: "${EVOTUNE_API_KEY:?Set EVOTUNE_API_KEY in .env when running EvoTune API in Docker}"
+      EVOTUNE_RATE_LIMIT_PER_MINUTE: "${EVOTUNE_RATE_LIMIT_PER_MINUTE:-60}"
+      EVOTUNE_MAX_UPLOAD_MB: "${EVOTUNE_MAX_UPLOAD_MB:-5}"
+      OLLAMA_HOST: "${OLLAMA_HOST:-http://host.docker.internal:11434}"
+      LLAMACPP_HOST: "${LLAMACPP_HOST:-http://host.docker.internal:8080}"
+      OPENAI_COMPAT_BASE_URL: "${OPENAI_COMPAT_BASE_URL:-http://host.docker.internal:8080}"
+      OPENAI_COMPAT_API_KEY: "${OPENAI_COMPAT_API_KEY:-}"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; req = urllib.request.Request('http://127.0.0.1:8000/health', headers={'X-API-Key': os.environ['EVOTUNE_API_KEY']}); urllib.request.urlopen(req, timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+      args:
+        NEXT_PUBLIC_EVOTUNE_API: "${NEXT_PUBLIC_EVOTUNE_API:-http://127.0.0.1:8000}"
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NEXT_PUBLIC_EVOTUNE_API: "${NEXT_PUBLIC_EVOTUNE_API:-http://127.0.0.1:8000}"
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

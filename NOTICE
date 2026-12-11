@@ -1,0 +1,15 @@
+EvoTune
+Copyright 2026 EvoTune Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+EvoTune includes and depends on third-party open-source software components
+distributed under their respective licences (MIT, BSD-3-Clause, Apache-2.0,
+and compatible permissive licences). See THIRD_PARTY_NOTICES.md and
+research/dependency_audit.md for the verified dependency inventory, SPDX
+identifiers, and upstream attribution notices.
+
+Note on excluded reference projects:
+Academic research references studied during design (such as ES-at-Scale,
+GEPA, DSPy, and OpenAI ES) are not vendored, linked, or distributed as part
+of EvoTune.
