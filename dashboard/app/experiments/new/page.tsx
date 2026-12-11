@@ -303,7 +303,7 @@ export default function NewExperimentWizardPage() {
     try {
       const dsName =
         uploadName.trim() || uploadFile.name.replace(/\.[^.]+$/, "");
-      const created = await uploadDataset(uploadFile, dsName, "dev");
+      const created = await uploadDataset(uploadFile, dsName);
       setDatasets((prev) => [created, ...prev]);
       setDatasetId(created.id);
       setUploadName("");
