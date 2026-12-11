@@ -4,3 +4,10 @@
 - 06:39 T02 core engine (Claude Code, Opus) done: 5 engines, mock provider, fitness/budget/evaluator, runner, CLI, 62 unit tests, 96% coverage; mock CLI: tokens/request 182.1 -> 87.0 (-52%) at quality 1.0 on dev and holdout. Merged.
 - 06:45 Ollama 0.40.22 running locally with qwen2.5:0.5b/1.5b (GGUF import). Playwright Chromium installed.
 - 06:46 Launched in parallel: T03 API/storage/SDK (Codex), T04 providers (Codex), T05 dashboard (Antigravity).
+- 06:58 T03 API/storage/SDK (Codex) merged; 06:55 T05 dashboard (Antigravity) merged; 06:48 T04 providers merged (live Ollama run OK).
+- 07:01 T06 benchmarks merged (mock 7 benchmarks x 3 seeds; Ollama 0.5b on 3 benchmarks: token savings but holdout quality loss — reported as negative result).
+- 07:06 T07 e2e (12 Playwright/API tests) + 10 real screenshots merged; T06b qwen2.5:1.5b: prompt_compression holdout tokens -48.9% at quality 1.000, customer_support -19.8% at 0.875 vs 0.750.
+- 07:08 Fixed conftest name clash (tests are packages now); clean `pip install .` verified in a fresh venv.
+- 07:12 T09 security/QA review (Claude Sonnet) merged: drop_tool + select_elites fixes, mock cost labelled estimated, next 15.5.29 (npm audit 0), fake-paid-provider budget tests, docs/security_assessment.md.
+- 07:19 T08 docs/LICENSE/CI/Docker(untested) merged; T10 integration adapters merged; 07:21 T11 docs sync merged.
+- 07:24 Final: pytest tests 127 passed / 1 skipped (opt-in live Ollama, run separately: passed); dashboard lint/build OK; quickstart OK. Tagged v0.1.0-rc1.

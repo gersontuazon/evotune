@@ -8,3 +8,6 @@
 - D007 LiteLLM is an optional extra (`evotune[litellm]`), pinned; 2026 supply-chain incidents (1.82.7/1.82.8 Mar 2026; 1.107.0 21 Oct 2026, verified against LiteLLM's own incident post) make it unsuitable as a core dependency. Local venv (1.113.2) checked for known IOCs (cook.pth, sitecustomize.py): none found.
 - D008 Ollama installed in user space (~/opt/ollama, v0.40.22, CPU libs only). `ollama pull` failed on this box (registry redirect to a host resolving to a non-public IP through the box proxy), so the official Qwen2.5 0.5B/1.5B Instruct Q4_K_M GGUFs were downloaded from Hugging Face and registered with `ollama create` as qwen2.5:0.5b / qwen2.5:1.5b.
 - D009 Provider lookup lives in evotune/runtime/registry.py (lazy imports) so provider modules stay optional.
+- D010 Dashboard upgraded to next 15.5.29 (15.3.2 had critical advisories); a nested-postcss npm override is scoped to next and must be re-checked when next is upgraded.
+- D011 Mock-provider costs are labelled "estimated" (simulated prices); local providers with no price report cost "unavailable". Fitness then drops the cost term and renormalises the weights (PRD §9.2).
+- D012 Added T10 (P1 adapters) and T11 (docs sync) after P0 passed; neither delayed P0.
