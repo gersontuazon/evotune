@@ -104,7 +104,8 @@ def multipart_dataset(content_type, body, limit):
     elif extension == ".json":
         records = json.loads(extracted)
     elif extension in {".yaml", ".yml"}:
-        records = yaml.load(extracted, Loader=DatasetYamlLoader)  # nosec B506 - DatasetYamlLoader subclasses yaml.SafeLoader (plain data only, aliases rejected)
+        # Justification: loader subclasses yaml.SafeLoader (plain data only) and rejects aliases.
+        records = yaml.load(extracted, Loader=DatasetYamlLoader)  # nosec B506
     else:
         raise ValueError("Supported dataset extensions are .jsonl, .csv, .json, .yaml and .yml")
     if isinstance(records, dict):
