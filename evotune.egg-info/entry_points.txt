@@ -1,0 +1,3 @@
+[console_scripts]
+evotune = evotune.cli:main
+evotune-api = evotune.api.main:main

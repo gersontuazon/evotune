@@ -11,7 +11,7 @@ from evotune.core.types import DatasetRecord
 from evotune.providers.mock import MockProvider
 from evotune.report import export_config, metrics_csv, render_markdown, savings_calculator
 
-from conftest import EX
+from tests.unit.conftest import EX
 
 
 def S(scorer_name, out, exp, **params):

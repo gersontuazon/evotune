@@ -10,7 +10,7 @@ from evotune.engines.evo_flow import load_flow, topo_order
 from evotune.engines.evo_model import evolve_weights
 from evotune.engines.tools import calculator, run_tool
 
-from conftest import RULES
+from tests.unit.conftest import RULES
 
 CONCISE = RULES + "Reply with only the label."
 

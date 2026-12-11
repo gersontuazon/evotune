@@ -1,0 +1,25 @@
+Metadata-Version: 2.4
+Name: evotune
+Version: 0.1.0
+Summary: CPU-first evolutionary optimisation of prompts, agents, model inference configs and workflows
+License: Apache-2.0
+Requires-Python: >=3.11
+Requires-Dist: pydantic<3,>=2.5
+Requires-Dist: pyyaml<7,>=6.0
+Requires-Dist: numpy<3,>=1.26
+Requires-Dist: fastapi<1,>=0.110
+Requires-Dist: uvicorn<1,>=0.29
+Requires-Dist: sqlalchemy<3,>=2
+Requires-Dist: alembic<2,>=1.13
+Requires-Dist: httpx<1,>=0.27
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-cov>=5; extra == "dev"
+Requires-Dist: playwright>=1.45; extra == "dev"
+Requires-Dist: pytest-playwright>=0.5; extra == "dev"
+Requires-Dist: bandit>=1.7; extra == "dev"
+Requires-Dist: pip-audit>=2.7; extra == "dev"
+Provides-Extra: litellm
+Requires-Dist: litellm==1.113.2; extra == "litellm"
+Provides-Extra: nevergrad
+Requires-Dist: nevergrad<2,>=1.0; extra == "nevergrad"

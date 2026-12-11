@@ -5,7 +5,7 @@ from evotune.engines.evo_prompt import PromptEngine
 from evotune.providers.base import GenerateRequest
 from evotune.providers.mock import MockProvider, parse_rules
 
-from conftest import RULES
+from tests.unit.conftest import RULES
 
 
 def eng(baseline, **c):
