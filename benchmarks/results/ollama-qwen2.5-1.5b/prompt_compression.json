@@ -1,0 +1,913 @@
+{
+  "benchmark": "prompt_compression",
+  "synthetic": true,
+  "experimental": false,
+  "provider": "ollama",
+  "model": "qwen2.5:1.5b",
+  "model_version": "2304751c9569070cb5bd3ef97e4f7dd5f769cee5ed635fbd6775ceb62de6b7e6",
+  "digest_source": "/api/tags",
+  "details": {
+    "parent_model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "format": "gguf",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "1.8B",
+    "quantization_level": "Q4_K_M",
+    "runner": "llamacpp"
+  },
+  "server_version": "0.40.22",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cores_per_socket": 8,
+    "logical_cpus_visible": 8,
+    "logical_cpus_available": 8,
+    "ram_bytes": 16779681792,
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "evotune_version": "0.1.0",
+  "created_at_utc": "2026-12-11T18:05:14.273202+00:00",
+  "seeds": [
+    42
+  ],
+  "config": {
+    "name": "prompt_compression",
+    "engine": "prompt",
+    "provider": "ollama",
+    "model": "qwen2.5:1.5b",
+    "baseline": {
+      "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Classify the sentiment expressed in the message.\n[MANDATORY] Answer with only the label positive, negative, or neutral.\nIf the message mentions \"love\" or \"excellent\" or \"delighted\" or \"wonderful\", answer \"positive\".\nIf the message mentions \"hate\" or \"terrible\" or \"awful\" or \"disappointed\", answer \"negative\".\nOtherwise answer \"neutral\" for a factual update without an opinion.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+    },
+    "dataset_id": null,
+    "dataset_path": null,
+    "holdout_dataset_id": null,
+    "holdout_dataset_path": null,
+    "holdout_fraction": 0.3,
+    "population_size": 4,
+    "generations": 3,
+    "elite_count": 2,
+    "mutation_probability": 0.3,
+    "crossover_probability": 0.2,
+    "tournament_size": 3,
+    "early_stopping_patience": 3,
+    "objectives": {
+      "token_efficiency": 0.5,
+      "cost_efficiency": 0.5
+    },
+    "constraints": {
+      "minimum_quality_retention": 0.95,
+      "minimum_quality_absolute": null,
+      "max_workers": 1,
+      "must_keep": [],
+      "tool_allowlist": [],
+      "allowed_models": [],
+      "mandatory_nodes": []
+    },
+    "budget": {
+      "max_cost_usd": 0.0,
+      "max_total_tokens": null,
+      "max_model_calls": 153,
+      "max_runtime_seconds": 180.0
+    },
+    "allow_remote": false,
+    "evaluator": {
+      "scorer": "classification",
+      "params": {}
+    },
+    "generation_params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 64
+    },
+    "provider_options": {
+      "base_url": "http://127.0.0.1:11434"
+    },
+    "llm_mutation": {
+      "enabled": false,
+      "probability": 0.2,
+      "model": null
+    }
+  },
+  "dataset": {
+    "dev": {
+      "records": 12,
+      "sha256": "58a2979bde3566b0adb5532081c1a98c62806f30a2ceb22316cb902934d36389"
+    },
+    "holdout": {
+      "records": 9,
+      "sha256": "da1522eb92781ea2af38004ae72333bba85b632ad4a867961d9a7ec7339e469e"
+    }
+  },
+  "summary": {
+    "baseline": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 235.33333333333334,
+        "min": 235.33333333333334,
+        "max": 235.33333333333334
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 4885.0,
+        "min": 4885,
+        "max": 4885
+      },
+      "output_tokens": {
+        "mean": 42.0,
+        "min": 42,
+        "max": 42
+      },
+      "model_calls": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "cost_usd": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.19574998200000016,
+        "min": 0.19574998200000016,
+        "max": 0.19574998200000016
+      },
+      "wall_seconds": {
+        "mean": 9.865351061000183,
+        "min": 9.865351061000183,
+        "max": 9.865351061000183
+      },
+      "process_peak_rss_bytes": {
+        "mean": 77889536.0,
+        "min": 77889536,
+        "max": 77889536
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 349536.0,
+        "min": 349536,
+        "max": 349536
+      }
+    },
+    "compression": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 202.33333333333334,
+        "min": 202.33333333333334,
+        "max": 202.33333333333334
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 4192.0,
+        "min": 4192,
+        "max": 4192
+      },
+      "output_tokens": {
+        "mean": 42.0,
+        "min": 42,
+        "max": 42
+      },
+      "model_calls": {
+        "mean": 21.0,
+        "min": 21,
+        "max": 21
+      },
+      "cost_usd": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "search_tokens": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "search_candidates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "cpu_seconds": {
+        "mean": 0.24265022300000005,
+        "min": 0.24265022300000005,
+        "max": 0.24265022300000005
+      },
+      "wall_seconds": {
+        "mean": 19.776351876000263,
+        "min": 19.776351876000263,
+        "max": 19.776351876000263
+      },
+      "process_peak_rss_bytes": {
+        "mean": 81690624.0,
+        "min": 81690624,
+        "max": 81690624
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 293559.0,
+        "min": 293559,
+        "max": 293559
+      }
+    },
+    "random": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 179.33333333333334,
+        "min": 179.33333333333334,
+        "max": 179.33333333333334
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 21464.0,
+        "min": 21464,
+        "max": 21464
+      },
+      "output_tokens": {
+        "mean": 210.0,
+        "min": 210,
+        "max": 210
+      },
+      "model_calls": {
+        "mean": 105.0,
+        "min": 105,
+        "max": 105
+      },
+      "cost_usd": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "search_tokens": {
+        "mean": 17251.0,
+        "min": 17251,
+        "max": 17251
+      },
+      "search_calls": {
+        "mean": 84.0,
+        "min": 84,
+        "max": 84
+      },
+      "search_candidates": {
+        "mean": 7.0,
+        "min": 7,
+        "max": 7
+      },
+      "cpu_seconds": {
+        "mean": 1.117838919,
+        "min": 1.117838919,
+        "max": 1.117838919
+      },
+      "wall_seconds": {
+        "mean": 87.35742494400074,
+        "min": 87.35742494400074,
+        "max": 87.35742494400074
+      },
+      "process_peak_rss_bytes": {
+        "mean": 81690624.0,
+        "min": 81690624,
+        "max": 81690624
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 678038.0,
+        "min": 678038,
+        "max": 678038
+      }
+    },
+    "evolution": {
+      "dev_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_quality": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "holdout_tokens_per_record": {
+        "mean": 120.33333333333333,
+        "min": 120.33333333333333,
+        "max": 120.33333333333333
+      },
+      "holdout_model_calls": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "holdout_tool_calls": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "holdout_steps": {
+        "mean": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "input_tokens": {
+        "mean": 17237.0,
+        "min": 17237,
+        "max": 17237
+      },
+      "output_tokens": {
+        "mean": 210.0,
+        "min": 210,
+        "max": 210
+      },
+      "model_calls": {
+        "mean": 105.0,
+        "min": 105,
+        "max": 105
+      },
+      "cost_usd": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "search_tokens": {
+        "mean": 13555.0,
+        "min": 13555,
+        "max": 13555
+      },
+      "search_calls": {
+        "mean": 84.0,
+        "min": 84,
+        "max": 84
+      },
+      "search_candidates": {
+        "mean": 7.0,
+        "min": 7,
+        "max": 7
+      },
+      "cpu_seconds": {
+        "mean": 1.035863945,
+        "min": 1.035863945,
+        "max": 1.035863945
+      },
+      "wall_seconds": {
+        "mean": 52.034792402000676,
+        "min": 52.034792402000676,
+        "max": 52.034792402000676
+      },
+      "process_peak_rss_bytes": {
+        "mean": 72908800.0,
+        "min": 72908800,
+        "max": 72908800
+      },
+      "tracemalloc_peak_bytes": {
+        "mean": 710282.0,
+        "min": 710282,
+        "max": 710282
+      }
+    }
+  },
+  "runs": [
+    {
+      "method": "baseline",
+      "seed": 42,
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "max_model_calls": 153,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Classify the sentiment expressed in the message.\n[MANDATORY] Answer with only the label positive, negative, or neutral.\nIf the message mentions \"love\" or \"excellent\" or \"delighted\" or \"wonderful\", answer \"positive\".\nIf the message mentions \"hate\" or \"terrible\" or \"awful\" or \"disappointed\", answer \"negative\".\nOtherwise answer \"neutral\" for a factual update without an opinion.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 2785,
+        "output_tokens": 24,
+        "total_tokens": 2809,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 234.08333333333334,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 2100,
+        "output_tokens": 18,
+        "total_tokens": 2118,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 235.33333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4885,
+        "output_tokens": 42,
+        "total_tokens": 4927,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.19574998200000016,
+      "wall_time_s": 9.865351061000183,
+      "tracemalloc_peak_bytes": 349536,
+      "process_peak_rss_bytes": 77889536,
+      "model_version": "2304751c9569070cb5bd3ef97e4f7dd5f769cee5ed635fbd6775ceb62de6b7e6",
+      "digest_source": "/api/tags",
+      "details": {
+        "parent_model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.8B",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "server_version": "0.40.22"
+    },
+    {
+      "method": "compression",
+      "seed": 42,
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "max_model_calls": 153,
+      "search_candidate_evaluations": 0,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\nPlease make sure that you very carefully read the customer's message in order to provide an answer.\n[MANDATORY] Classify the sentiment expressed in the message.\n[MANDATORY] Answer with only the label positive, negative, or neutral.\nIf the message mentions \"love\" or \"excellent\" or \"delighted\" or \"wonderful\", answer \"positive\".\nIf the message mentions \"hate\" or \"terrible\" or \"awful\" or \"disappointed\", answer \"negative\".\nOtherwise answer \"neutral\" for a factual update without an opinion.\nAdditionally, always remember that careful reading matters when selecting the appropriate response for the current message.\nconsider the message now for this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 2389,
+        "output_tokens": 24,
+        "total_tokens": 2413,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 201.08333333333334,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1803,
+        "output_tokens": 18,
+        "total_tokens": 1821,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 202.33333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 4192,
+        "output_tokens": 42,
+        "total_tokens": 4234,
+        "model_calls": 21,
+        "tool_calls": 0,
+        "steps": 21,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported"
+      },
+      "optimisation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "steps": 0,
+        "cost_usd": 0,
+        "cost_source": "measured",
+        "token_source": "measured"
+      },
+      "search_candidates": [],
+      "cpu_time_s": 0.24265022300000005,
+      "wall_time_s": 19.776351876000263,
+      "tracemalloc_peak_bytes": 293559,
+      "process_peak_rss_bytes": 81690624,
+      "model_version": "2304751c9569070cb5bd3ef97e4f7dd5f769cee5ed635fbd6775ceb62de6b7e6",
+      "digest_source": "/api/tags",
+      "details": {
+        "parent_model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.8B",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "server_version": "0.40.22"
+    },
+    {
+      "method": "random",
+      "seed": 42,
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "max_model_calls": 153,
+      "search_candidate_evaluations": 7,
+      "search_stop_reason": null,
+      "generations_completed": null,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\n[MANDATORY] Classify the sentiment expressed in the message.\n[MANDATORY] Answer with only the label positive, negative, or neutral.\nIf the message mentions \"love\" or \"excellent\" or \"delighted\" or \"wonderful\", answer \"positive\".\nIf the message mentions \"hate\" or \"terrible\" or \"awful\" or \"disappointed\", answer \"negative\".\nOtherwise answer \"neutral\" for a factual update without an opinion.\nNote that it is important that you consider the message at this point in time for the purpose of this exercise.\nPlease, kindly use the guidance above in order to complete the task in a manner that is consistent."
+      },
+      "dev": {
+        "input_tokens": 2113,
+        "output_tokens": 24,
+        "total_tokens": 2137,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 178.08333333333334,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1596,
+        "output_tokens": 18,
+        "total_tokens": 1614,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 179.33333333333334,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 21464,
+        "output_tokens": 210,
+        "total_tokens": 21674,
+        "model_calls": 105,
+        "tool_calls": 0,
+        "steps": 105,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported"
+      },
+      "optimisation": {
+        "input_tokens": 17083,
+        "output_tokens": 168,
+        "total_tokens": 17251,
+        "model_calls": 84,
+        "tool_calls": 0,
+        "steps": 84,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "6920040f6000890f0f8d00a3d1c476d5eb92caaf23cdc694be10cabad6376a4a",
+          "operator": "drop_line+drop_line+reordering",
+          "quality": 1.0,
+          "tokens": 2329,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c327ed94e0db452307d7df8768c423e5a5b7f5171de9ff3e281876bc776504b7",
+          "operator": "drop_line+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 2137,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "79bbebd9299e34d9ef171156e640064779c610cb86e0dee2fd468efa84ce937d",
+          "operator": "drop_line+reordering+compression",
+          "quality": 1.0,
+          "tokens": 2437,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "6f0c29b4917a2e6ee9528ea48aa21b7bcc55abe6614e2a0f1af04ec6a720e2cb",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 2581,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "0a990624ca30cad8ddd071adc0fe9d2ff8783d248873f3683a3919254df38b3b",
+          "operator": "drop_line",
+          "quality": 1.0,
+          "tokens": 2581,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "7be15ea8717954605bd32b603409da963e5f42786cde62d831f03d5c4f5bc59c",
+          "operator": "semantic_rewrite+redundancy_elimination",
+          "quality": 1.0,
+          "tokens": 2533,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "828e96590e2292aa8f14ae694e35631a5ae86688701559b9bc18e8ba690d6438",
+          "operator": "restructuring+semantic_rewrite+semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2653,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.117838919,
+      "wall_time_s": 87.35742494400074,
+      "tracemalloc_peak_bytes": 678038,
+      "process_peak_rss_bytes": 81690624,
+      "model_version": "2304751c9569070cb5bd3ef97e4f7dd5f769cee5ed635fbd6775ceb62de6b7e6",
+      "digest_source": "/api/tags",
+      "details": {
+        "parent_model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.8B",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "server_version": "0.40.22"
+    },
+    {
+      "method": "evolution",
+      "seed": 42,
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "max_model_calls": 153,
+      "search_candidate_evaluations": 7,
+      "search_stop_reason": "max_generations",
+      "generations_completed": 3,
+      "selected_config": {
+        "system_prompt": "You are a very helpful, friendly, professional assistant whose job is to review each synthetic message.\n[MANDATORY] Classify the sentiment expressed in the message.\n[MANDATORY] Answer with only the label positive, negative, or neutral.\nIf the message mentions \"love\" or \"excellent\" or \"delighted\" or \"wonderful\", answer \"positive\".\nOtherwise answer \"neutral\" for a factual update without an opinion.\nNote that consider the message now for this exercise."
+      },
+      "dev": {
+        "input_tokens": 1405,
+        "output_tokens": 24,
+        "total_tokens": 1429,
+        "model_calls": 12,
+        "tool_calls": 0,
+        "steps": 12,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 119.08333333333333,
+        "records": 12,
+        "valid_records": 12,
+        "violations": []
+      },
+      "holdout": {
+        "input_tokens": 1065,
+        "output_tokens": 18,
+        "total_tokens": 1083,
+        "model_calls": 9,
+        "tool_calls": 0,
+        "steps": 9,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported",
+        "quality": 1.0,
+        "mean_tokens_per_record": 120.33333333333333,
+        "records": 9,
+        "valid_records": 9,
+        "violations": []
+      },
+      "total": {
+        "input_tokens": 17237,
+        "output_tokens": 210,
+        "total_tokens": 17447,
+        "model_calls": 105,
+        "tool_calls": 0,
+        "steps": 105,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported"
+      },
+      "optimisation": {
+        "input_tokens": 13387,
+        "output_tokens": 168,
+        "total_tokens": 13555,
+        "model_calls": 84,
+        "tool_calls": 0,
+        "steps": 84,
+        "cost_usd": 0.0,
+        "cost_source": "unavailable",
+        "token_source": "provider_reported"
+      },
+      "search_candidates": [
+        {
+          "fingerprint": "6920040f6000890f0f8d00a3d1c476d5eb92caaf23cdc694be10cabad6376a4a",
+          "operator": "drop_line+drop_line+reordering",
+          "quality": 1.0,
+          "tokens": 2329,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "c327ed94e0db452307d7df8768c423e5a5b7f5171de9ff3e281876bc776504b7",
+          "operator": "drop_line+drop_line+drop_line",
+          "quality": 1.0,
+          "tokens": 2137,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "79bbebd9299e34d9ef171156e640064779c610cb86e0dee2fd468efa84ce937d",
+          "operator": "drop_line+reordering+compression",
+          "quality": 1.0,
+          "tokens": 2437,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "17fc409fe8fccce36e61f162822ab14e466a6813e48b3b6e8dab45e93b3563f2",
+          "operator": "crossover",
+          "quality": 1.0,
+          "tokens": 1573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "ba69e85632ffc8717a323989f8b8f74d5dab58ebda7027cf634eb84a7b7f01e8",
+          "operator": "semantic_rewrite",
+          "quality": 1.0,
+          "tokens": 2077,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "d2c0fef8d023bfc980fac008a7db2e3110a7eb311b33c2055832f8524bf82dc0",
+          "operator": "reordering",
+          "quality": 1.0,
+          "tokens": 1573,
+          "model_calls": 12,
+          "feasible": true
+        },
+        {
+          "fingerprint": "cba95fe40a5f252e293f626919655ed5096790bb8844814988d8ac44eba0427a",
+          "operator": "compression",
+          "quality": 1.0,
+          "tokens": 1429,
+          "model_calls": 12,
+          "feasible": true
+        }
+      ],
+      "cpu_time_s": 1.035863945,
+      "wall_time_s": 52.034792402000676,
+      "tracemalloc_peak_bytes": 710282,
+      "process_peak_rss_bytes": 72908800,
+      "model_version": "2304751c9569070cb5bd3ef97e4f7dd5f769cee5ed635fbd6775ceb62de6b7e6",
+      "digest_source": "/api/tags",
+      "details": {
+        "parent_model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.8B",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "server_version": "0.40.22"
+    }
+  ]
+}
