@@ -137,12 +137,14 @@ class MockProvider(Provider):
         if req.temperature > 0 and _h("temp", req.seed, req.system, req.prompt, req.temperature, req.top_p) < noise_p:
             label = "unsure"
         low = system.lower()
+        concise = re.search(r"\b(concise|brief|only the|only output|only answer|json only)\b", low)
         if "json" in low or req.response_format == "json":
-            text = json.dumps({"answer": label})
+            obj = {"answer": label}
+            if not concise:
+                obj["note"] = PADDING
+            text = json.dumps(obj)
         else:
-            text = label
-        if not re.search(r"\b(concise|brief|only the|only output|only answer)\b", low):
-            text = f"{text} {PADDING}"
+            text = label if concise else f"{label} {PADDING}"
         out_words = text.split()
         finish = "stop"
         if len(out_words) > req.max_tokens:
