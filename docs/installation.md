@@ -2,7 +2,7 @@
 
 EvoTune runs on standard CPU-only machines with no dedicated GPU, no cloud account, and no paid API keys required. The built-in `mock` provider works immediately after installation.
 
-> **Repository publication status:** EvoTune is currently a local repository preparing for release candidate `v0.1.0`. The proposed GitHub URL (`https://github.com/manaed-ai/evotune.git`) is **not yet published**; see [PUBLISHING.md](PUBLISHING.md). If you already have a local checkout, start from that directory.
+> **Repository publication status:** EvoTune `v0.1.0-rc1` (early pre-release) is published at `https://github.com/gersontuazon/evotune`. Clone it with `git clone https://github.com/gersontuazon/evotune.git`.
 
 ---
 

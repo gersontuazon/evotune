@@ -15,3 +15,5 @@ dashboard/out/
 .worktrees/
 *.log
 .serena/
+build/
+*.egg-info/

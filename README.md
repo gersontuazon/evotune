@@ -1,8 +1,10 @@
+<img src="docs/banner.jpg" alt="EvoTune: Evolve your prompts. Spend fewer tokens." width="100%">
+
 # EvoTune
 
 **CPU-first evolutionary optimisation for AI prompts, agents, inference configurations, and workflows — reducing token and operational costs while enforcing measurable quality and budget constraints.**
 
-> **Release status:** `v0.1.0-rc` (local repository; not yet published to GitHub — see [docs/PUBLISHING.md](docs/PUBLISHING.md)).  
+> **Release status:** `v0.1.0-rc1`, an early pre-release, published at [github.com/gersontuazon/evotune](https://github.com/gersontuazon/evotune).  
 > **Licence:** Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ---

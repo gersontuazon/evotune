@@ -35,4 +35,4 @@ This document transparently lists current limitations, untested components, and 
 
 - **Docker Compose is untested:** `docker-compose.yml`, `docker/api.Dockerfile`, and `docker/dashboard.Dockerfile` were written without Docker installed on the build box and have not been built or run.
 - **ManaEd and ManaSim.** Adapters and synthetic data only. Neither adapter connects to ManaEd or ManaSim production. The remote EvoTune `base_url` path is unverified. CAMEL-AI and OASIS are experimental interface stubs.
-- **Repository not yet published:** No GitHub remote exists yet (`docs/PUBLISHING.md`).
+- **Early release:** `v0.1.0-rc1` is an early release candidate; expect rough edges.

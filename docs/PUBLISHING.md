@@ -1,9 +1,8 @@
 # Publishing EvoTune to GitHub
 
-> **IMPORTANT — CURRENT REPOSITORY STATUS:**
-> - This repository is **local only**. No GitHub remote (`origin`) exists.
-> - `manaed-ai/evotune` is a **PROPOSED** repository name. The `manaed-ai` GitHub organisation **does not exist yet**.
-> - **Publishing requires explicit owner approval.** Do not create a remote, push branches, or publish packages without explicit authorisation from the repository owner.
+> **CURRENT REPOSITORY STATUS (updated 2026-12-13):**
+> - The repository is published at `https://github.com/gersontuazon/evotune` (owner's personal account), with `main` and tag `v0.1.0-rc1`.
+> - The owner approved making it public on 2026-12-13. The `manaed-ai` organisation was not used.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Costs below are **API list-price equivalents computed by the tools**, not amounts billed: Claude Code, Codex and Antigravity ran on existing subscriptions/sign-ins. No paid model APIs were called by EvoTune itself (benchmarks used the mock provider and local Ollama only).
 
-## Per job (job log: /workspace/claude-jobs/log.jsonl)
+## Per job (from the local build job log)
 | Job | Tool / model | Purpose | Wall time | Measured usage |
 |---|---|---|---|---|
 | T01 | Antigravity (default) | research & dependency audit | 6 min | not separable per job (see day total) |

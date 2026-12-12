@@ -1,5 +1,5 @@
 # BLOCKERS / open items
-- GitHub publication: no remote created (needs owner approval; `gh` not signed in; manaed-ai org does not exist). See docs/PUBLISHING.md.
+- GitHub publication: published to https://github.com/gersontuazon/evotune (owner-approved public release, 2026-12-13).
 - Docker Compose untested: Docker is not installed on the build box.
 - `ollama pull` fails on the build box (registry redirect to a non-public IP through the box proxy); worked around by importing official Qwen2.5 GGUFs from Hugging Face. Not a product issue.
 - Remote (LiteLLM) provider tested with mocked billing only; no live paid test (no budget approved).
